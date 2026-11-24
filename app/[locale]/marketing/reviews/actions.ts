@@ -13,12 +13,17 @@ export async function moderateReviewServerAction(
   id: number,
   decision: ModerationDecision,
   notes?: string,
+  storeResponse?: string,
 ): Promise<ActionResult> {
+  if (storeResponse !== undefined && storeResponse.trim().length > 1000) {
+    return { success: false, error: 'La respuesta puede tener hasta 1000 caracteres.' };
+  }
   const result = await moderate_product_review_action({
     id,
     moderation_status: decision,
     is_approved: decision === 'APPROVED',
     moderation_notes: notes || undefined,
+    store_response: storeResponse === undefined ? undefined : storeResponse.trim(),
   });
   return result.success ? { success: true } : { success: false, error: result.error ?? 'No se pudo moderar la reseña' };
 }

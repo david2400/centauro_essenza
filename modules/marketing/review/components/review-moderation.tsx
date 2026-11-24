@@ -156,6 +156,27 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
     }
   };
 
+  /** Respuesta pública de la tienda: se muestra bajo la reseña en la tienda cuando está publicada. Vacía la quita. */
+  const reply = async (review: IReview) => {
+    if (review.id == null) return;
+    const value = await prompt({
+      title: t("replyTitle"),
+      description: t("replyDescription"),
+      confirmLabel: t("replySave"),
+      input: { label: t("replyLabel"), multiline: true, defaultValue: review.store_response ?? "", placeholder: t("replyPlaceholder") },
+    });
+    if (value == null) return;
+    markBusy([review.id], true);
+    const response = await moderateReviewServerAction(review.id, reviewStatus(review), review.moderation_notes ?? undefined, value);
+    markBusy([review.id], false);
+    if (response.success) {
+      notify.success(value.trim() ? t("replySaved") : t("replyRemoved"), review.title || productName(review));
+      router.refresh();
+    } else {
+      notify.error(tCommon("errorTitle"), response.error || tCommon("unexpectedError"));
+    }
+  };
+
   const report = ({ ok, failed }: Outcome) => {
     if (failed === 0) notify.success(tCrud("bulkUpdated", { count: ok }));
     else notify.warning(tCrud("bulkPartial", { ok, failed }));
@@ -389,6 +410,13 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                     {t("helpful", { yes: review.helpful_count ?? 0, no: review.not_helpful_count ?? 0 })}
                   </p>
 
+                  {review.store_response ? (
+                    <div className='rounded-lg border-l-2 border-primary/50 bg-primary/5 px-3 py-2 text-sm'>
+                      <p className='text-xs font-semibold uppercase tracking-wide text-primary'>{t("storeResponse")}</p>
+                      <p className='mt-1 whitespace-pre-line text-foreground'>{review.store_response}</p>
+                    </div>
+                  ) : null}
+
                   {review.moderation_notes ? (
                     <p className='rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground'>
                       <span className='font-semibold'>{t("notes")}:</span> {review.moderation_notes}
@@ -417,6 +445,10 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                         {t("reject")}
                       </Buttons>
                     ) : null}
+                    <Buttons size='sm' variant='outline' disabled={isBusy} onClick={() => reply(review)} className='rounded-full'>
+                      <HiOutlineChatBubbleLeftRight className='h-4 w-4' aria-hidden='true' />
+                      {review.store_response ? t("replyEdit") : t("reply")}
+                    </Buttons>
                     <Buttons
                       size='sm'
                       variant='ghost'

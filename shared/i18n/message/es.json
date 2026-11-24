@@ -191,7 +191,9 @@
     "disputes": "Reclamos",
     "purchaseOrders": "Órdenes de compra",
     "payouts": "Pagos a vendedores",
-    "sellerInvoices": "Facturas a vendedores"
+    "sellerInvoices": "Facturas a vendedores",
+    "onlineStore": "Tienda en línea",
+    "pqrs": "PQRS"
   },
   "Administre": {
     "marketplace": {
@@ -3140,7 +3142,17 @@
       "selectAll": "Seleccionar todas las reseñas visibles",
       "selectedCount": "{count, plural, one {# seleccionada} other {# seleccionadas}}",
       "visibleCount": "{count, plural, one {# reseña} other {# reseñas}} en la vista",
-      "selectReview": "Seleccionar reseña {name}"
+      "selectReview": "Seleccionar reseña {name}",
+      "reply": "Responder",
+      "replyEdit": "Editar respuesta",
+      "replyTitle": "Respuesta pública de la tienda",
+      "replyDescription": "Se muestra debajo de la reseña en la tienda cuando está publicada. Déjala vacía para quitarla.",
+      "replyLabel": "Respuesta",
+      "replyPlaceholder": "Ej.: Gracias por tu opinión, Ana. Nos alegra que te haya gustado.",
+      "replySave": "Guardar respuesta",
+      "replySaved": "Respuesta guardada",
+      "replyRemoved": "Respuesta quitada",
+      "storeResponse": "Respuesta de la tienda"
     },
     "motiveDevolution": {
       "title": "Motivos de devolución",
@@ -6119,6 +6131,272 @@
           "password": "Escríbela dos veces para evitar errores. No se muestra en pantalla."
         }
       }
+    },
+    "storefrontSetup": {
+      "eyebrow": "Ventas",
+      "title": "Tienda en línea y pagos",
+      "description": "Revisa qué le falta a la tienda para vender y cobrar: pasarela, medios de pago, webhook, catálogo y avisos al comprador.",
+      "actions": {
+        "recheck": "Volver a revisar",
+        "openStore": "Ver la tienda"
+      },
+      "summary": {
+        "ready": "{store} está lista para vender y cobrar.",
+        "notReady": "{store} todavía no puede cobrar.",
+        "counts": "{errors, plural, =0 {Sin bloqueos} one {# bloqueo} other {# bloqueos}} · {warnings, plural, =0 {sin advertencias} one {# advertencia} other {# advertencias}}"
+      },
+      "status": {
+        "OK": "Listo",
+        "WARN": "Advertencia",
+        "ERROR": "Bloqueo"
+      },
+      "unavailable": {
+        "title": "No se pudo revisar la tienda",
+        "forbidden": "Tu usuario no tiene el permiso VENTAS.VER. Pide a un administrador que te lo asigne.",
+        "missing": "El servidor de ventas (draco) todavía no tiene esta revisión. Actualízalo y reinícialo."
+      },
+      "checksSection": {
+        "title": "Revisión",
+        "hint": "Primero los bloqueos; las advertencias no impiden vender, pero conviene resolverlas."
+      },
+      "checks": {
+        "STORE_ENABLED": {
+          "title": "Tienda encendida",
+          "help": "Si falta algo, define en el servidor de draco las variables indicadas y reinícialo."
+        },
+        "RETURN_URL_TOKEN": {
+          "title": "La URL de regreso no incluye {placeholder}",
+          "help": "Sin ese marcador el comprador no vuelve a la página de su pedido después de pagar."
+        },
+        "OTHER_COMPANY": {
+          "title": "La tienda muestra otra empresa",
+          "help": "STOREFRONT_COMPANY_ID apunta a la empresa {detail}: lo que configures con este usuario no se verá en la tienda."
+        },
+        "NO_PAYMENT_METHOD": {
+          "title": "No hay un medio de pago en línea listo",
+          "help": "Crea o activa un medio de pago virtual con pasarela Wompi y verifica que la pasarela tenga sus llaves en el servidor."
+        },
+        "PAYMENT_METHOD": {
+          "title": "Medios de pago listos para cobrar",
+          "help": "El comprador verá estos medios en el checkout."
+        },
+        "METHOD_WITHOUT_KEYS": {
+          "title": "Medio de pago sin llaves",
+          "help": "No aparece en el checkout hasta que su pasarela tenga las llaves en el servidor."
+        },
+        "SANDBOX_ACTIVE": {
+          "title": "El simulador de pagos está activo",
+          "help": "Los compradores podrían pagar con el simulador, sin dinero real. Desactiva ese medio antes de vender de verdad."
+        },
+        "WOMPI_TEST": {
+          "title": "Wompi está en modo pruebas",
+          "help": "Ningún cobro es real: usa las tarjetas de prueba de Wompi para probar el checkout completo."
+        },
+        "WOMPI_PRODUCTION": {
+          "title": "Wompi cobra en producción",
+          "help": "Los pagos son reales."
+        },
+        "WEBHOOK_LOCAL": {
+          "title": "El webhook apunta a una dirección local",
+          "help": "Wompi no puede llegar a tu equipo. Usa un túnel (por ejemplo ngrok) y define PAYMENTS_PUBLIC_BASE_URL; mientras tanto los pagos se confirman con la conciliación automática."
+        },
+        "WEBHOOK_PUBLIC": {
+          "title": "Webhook público",
+          "help": "Regístralo en el panel de Wompi, en la sección de eventos."
+        },
+        "CATALOG": {
+          "title": "Catálogo publicado",
+          "help": "{count, plural, one {# producto visible} other {# productos visibles}} en la tienda."
+        },
+        "CATALOG_EMPTY": {
+          "title": "La tienda no muestra productos",
+          "help": "Publica productos activos con precio y existencias para que aparezcan."
+        },
+        "CUSTOMER_NOTICES": {
+          "title": "Avisos al comprador activos",
+          "help": "El comprador recibe correo cuando su pago se confirma y cuando se despacha o entrega su pedido."
+        },
+        "CUSTOMER_NOTICES_OFF": {
+          "title": "Avisos al comprador apagados",
+          "help": "Define CLIENTE_API_URL y CLIENTE_HOOK_SECRET en draco (el mismo secreto que centauro_cliente) para enviar los correos."
+        }
+      },
+      "providers": {
+        "WOMPI": "Wompi",
+        "MERCADO_PAGO": "Mercado Pago",
+        "SANDBOX": "Simulador"
+      },
+      "gateways": {
+        "title": "Pasarelas",
+        "hint": "Las llaves se configuran como variables del servidor; aquí nunca se muestran.",
+        "empty": "No hay pasarelas registradas en el servidor.",
+        "configured": "Con llaves",
+        "notConfigured": "Sin llaves",
+        "production": "Producción",
+        "test": "Pruebas",
+        "webhook": "URL del webhook",
+        "copy": "Copiar URL del webhook",
+        "copied": "URL copiada",
+        "testOk": "Conexión correcta.",
+        "testFailed": "Revisa la configuración.",
+        "merchant": "Comercio: {merchant}.",
+        "testButton": "Probar conexión"
+      },
+      "methods": {
+        "title": "Medios de pago en línea",
+        "hint": "Medios activos del canal virtual con pasarela.",
+        "manage": "Administrar medios",
+        "create": "Crear medio de pago",
+        "emptyTitle": "No hay medios de pago en línea",
+        "emptyDescription": "Crea un medio de pago virtual, elige la pasarela Wompi y actívalo.",
+        "usable": "Cobra",
+        "notUsable": "Sin llaves"
+      },
+      "steps": {
+        "title": "Cobrar con Wompi en pruebas",
+        "hint": "Pasos para dejar el checkout funcionando sin dinero real.",
+        "items": {
+          "keys": "Entra a tu cuenta de Wompi en modo pruebas y copia la llave pública (pub_test), la privada (prv_test) y los secretos de integridad y de eventos.",
+          "env": "Defínelas en el servidor de draco como WOMPI_PUBLIC_KEY, WOMPI_PRIVATE_KEY, WOMPI_INTEGRITY_SECRET y WOMPI_EVENTS_SECRET. No las pegues en el código ni en chats.",
+          "test": "Reinicia draco, vuelve aquí y pulsa Probar conexión en Wompi.",
+          "method": "Crea o activa un medio de pago virtual con pasarela Wompi.",
+          "webhook": "Copia la URL del webhook y regístrala en Wompi (necesita una URL pública; en tu equipo, usa un túnel).",
+          "buy": "Abre la tienda, compra un producto y paga con una tarjeta de prueba de Wompi."
+        },
+        "followUp": "Después revisa el pago y su estado en",
+        "paymentsLink": "Pagos"
+      },
+      "facts": {
+        "store": "Tienda",
+        "company": "Empresa",
+        "currency": "Moneda",
+        "products": "Productos visibles"
+      }
+    },
+    "pqrs": {
+      "title": "PQRS de la tienda",
+      "description": "Peticiones, quejas, reclamos, sugerencias y felicitaciones de los compradores, con su plazo legal de 15 días hábiles.",
+      "emptyTitle": "Sin PQRS",
+      "emptyDescription": "Las solicitudes que radiquen los compradores en la tienda aparecerán aquí.",
+      "searchPlaceholder": "Buscar por radicado, asunto, nombre, correo o pedido",
+      "view": "Ver",
+      "back": "Volver a PQRS",
+      "overdue": "Plazo vencido",
+      "orderShort": "Pedido {number}",
+      "data": "Solicitante",
+      "privacy": "Datos personales: úsalos solo para atender esta solicitud (Ley 1581 de 2012).",
+      "conversation": "Conversación",
+      "conversationHint": "La solicitud, los mensajes con el comprador y la respuesta oficial, en orden de llegada.",
+      "threadUnavailable": "No se pudo cargar la conversación. Puedes responder igual; reintenta para ver los mensajes.",
+      "officialResponse": "Respuesta oficial",
+      "who": {
+        "customer": "{name}",
+        "request": "radicó la solicitud",
+        "staff": "Equipo de atención",
+        "staffLabel": "personal"
+      },
+      "fields": {
+        "radicado": "Radicado",
+        "subject": "Asunto",
+        "customer": "Solicitante",
+        "dueDate": "Plazo legal",
+        "status": "Estado",
+        "type": "Tipo",
+        "document": "Documento",
+        "email": "Correo",
+        "phone": "Teléfono",
+        "order": "Pedido",
+        "account": "Cuenta",
+        "assignedTo": "Atiende",
+        "respondedBy": "Respondió"
+      },
+      "account": {
+        "linked": "Radicó con su cuenta",
+        "guest": "Invitado (radicado + llave)"
+      },
+      "statuses": {
+        "RECIBIDA": "Recibida",
+        "EN_TRAMITE": "En trámite",
+        "RESPONDIDA": "Respondida",
+        "CERRADA": "Cerrada"
+      },
+      "types": {
+        "PETICION": "Petición",
+        "QUEJA": "Queja",
+        "RECLAMO": "Reclamo",
+        "SUGERENCIA": "Sugerencia",
+        "FELICITACION": "Felicitación"
+      },
+      "filters": {
+        "OVERDUE": "Vencidas",
+        "RECIBIDA": "Recibidas",
+        "EN_TRAMITE": "En trámite",
+        "RESPONDIDA": "Respondidas",
+        "CERRADA": "Cerradas"
+      },
+      "stats": {
+        "open": "Abiertas",
+        "overdue": "Vencidas",
+        "overdueHint": "Abiertas con el plazo legal cumplido",
+        "received": "Sin tomar",
+        "receivedHint": "Recibidas que nadie ha empezado a atender",
+        "answered30": "Respondidas (30 días)"
+      },
+      "actions": {
+        "take": "Tomar",
+        "reopen": "Reabrir",
+        "close": "Cerrar",
+        "respond": "Responder"
+      },
+      "close": {
+        "title": "¿Cerrar la solicitud {radicado}?",
+        "description": "El comprador ya no podrá escribir en ella; si necesita algo más, radicará una nueva.",
+        "descriptionNoResponse": "Aún no tiene respuesta oficial. Ciérrala sin responder solo si es duplicada o el comprador desistió."
+      },
+      "respond": {
+        "description": "Queda como respuesta oficial (cuenta para el plazo legal) y se le envía al comprador por correo.",
+        "label": "Respuesta",
+        "hint": "Entre 10 y 4000 caracteres. Sé claro sobre qué se hará y cuándo.",
+        "submit": "Enviar respuesta"
+      },
+      "compose": {
+        "title": "Escribir al comprador",
+        "hint": "Para pedir información o dar un avance. Le llega un aviso por correo; no reemplaza la respuesta oficial.",
+        "placeholder": "Ej.: ¿Nos envías una foto del empaque?",
+        "send": "Enviar mensaje",
+        "closed": "La solicitud está cerrada: ya no admite mensajes."
+      },
+      "files": {
+        "attach": "Adjuntar",
+        "hint": "PDF, JPG, PNG o WEBP · hasta {max} de 5 MB",
+        "download": "Descargar",
+        "remove": "Quitar {name}",
+        "invalidTitle": "Archivo no admitido",
+        "invalid": "{name}: solo PDF, JPG, PNG o WEBP de hasta 5 MB.",
+        "tooMany": "Hasta {max} archivos por mensaje."
+      },
+      "deadline": {
+        "title": "Plazo legal",
+        "hint": "15 días hábiles desde el radicado (Ley 1755 de 2015).",
+        "progress": "Avance",
+        "left": "{days, plural, =0 {Vence hoy} one {Queda # día} other {Quedan # días}}",
+        "overdue": "Plazo vencido: responde cuanto antes",
+        "answered": "Respondida el {date}",
+        "closed": "Cerrada el {date}"
+      },
+      "done": {
+        "taken": "Solicitud en trámite",
+        "closed": "Solicitud cerrada",
+        "responded": "Respuesta enviada",
+        "messaged": "Mensaje enviado",
+        "messagedHint": "El comprador recibe un aviso por correo."
+      },
+      "unavailable": {
+        "title": "No pudimos cargar las PQRS",
+        "forbidden": "Tu usuario no tiene permiso para ver PQRS o no es de la empresa de la tienda.",
+        "disabled": "Las PQRS en línea no están habilitadas: falta configurar STORE_COMPANY_ID en centauro_cliente.",
+        "down": "centauro_cliente no responde. Revisa que esté corriendo y la variable CLIENTE_API_URL."
+      }
     }
   },
   "Home": {
@@ -6344,7 +6622,8 @@
         "cashRegisters": "Cajas y turnos",
         "stores": "Tiendas y sedes",
         "payments": "Pagos",
-        "paymentMethods": "Medios de pago"
+        "paymentMethods": "Medios de pago",
+        "onlineStore": "Tienda en línea y pagos"
       },
       "marketplace": {
         "sellers": "Vendedores",
@@ -6365,7 +6644,8 @@
         "devolutions": "Devoluciones",
         "devolutionMotives": "Motivos de devolución",
         "returnMethods": "Métodos de devolución",
-        "refundMethods": "Métodos de reembolso"
+        "refundMethods": "Métodos de reembolso",
+        "pqrs": "PQRS"
       },
       "catalog": {
         "products": "Productos",

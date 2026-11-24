@@ -46,6 +46,7 @@ export const NAV_SECTIONS: NavSection[] = [
           { key: "stores", href: "/ventas/stores", keywords: ["sedes", "sucursales"] },
           { key: "payments", href: "/ventas/payments", keywords: ["cobros", "wompi"] },
           { key: "paymentMethods", href: "/ventas/payment-methods", keywords: ["medios", "efectivo", "tarjeta"] },
+          { key: "onlineStore", href: "/ventas/online-store", keywords: ["tienda en línea", "wompi", "webhook", "checkout", "pasarela"] },
         ],
       },
       {
@@ -75,6 +76,7 @@ export const NAV_SECTIONS: NavSection[] = [
         key: "afterSales",
         icon: BiUndo,
         items: [
+          { key: "pqrs", href: "/postventa/pqrs", keywords: ["pqrs", "peticiones", "quejas", "reclamos", "sugerencias", "atención al cliente"] },
           { key: "devolutions", href: "/postventa/devolutions", keywords: ["devoluciones", "garantías"] },
           { key: "devolutionMotives", href: "/postventa/devolution-motives" },
           { key: "returnMethods", href: "/postventa/return-methods" },

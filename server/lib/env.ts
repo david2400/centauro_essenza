@@ -64,6 +64,20 @@ export const env = {
     return url.replace(/\/+$/, '');
   },
 
+  /**
+   * Base URL de centauro_cliente (PQRS y solicitudes de los compradores de la tienda), con su
+   * prefijo: p. ej. http://localhost:8084/api/cliente. Es otro backend; recibe el mismo token de
+   * access_control y valida empresa y permisos (PQRS.VER / PQRS.GESTIONAR).
+   */
+  get cliente_base_url(): string {
+    const dev_fallback = process.env.NODE_ENV !== 'production' ? 'http://localhost:8084/api/cliente' : undefined;
+    const url = process.env.CLIENTE_API_URL ?? dev_fallback ?? '';
+    if (!url) {
+      throw new Error('[env] CLIENTE_API_URL is not configured. Set it in your .env file.');
+    }
+    return url.replace(/\/+$/, '');
+  },
+
   get is_dev(): boolean {
     return process.env.NODE_ENV === 'development';
   },

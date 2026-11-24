@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   // Windows. Enable it explicitly for deploys: BUILD_STANDALONE=true pnpm build
   output: process.env.BUILD_STANDALONE === 'true' ? 'standalone' : undefined,
   outputFileTracingRoot: path.join(__dirname, '../../'),
+  // Adjuntos (PQRS, documentos de vendedores): hasta 3 archivos de 5 MB por envío; el límite por defecto es 1 MB.
+  experimental: { serverActions: { bodySizeLimit: '16mb' } },
 };
 
 export default withNextIntl(nextConfig);

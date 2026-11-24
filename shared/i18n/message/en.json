@@ -149,7 +149,9 @@
     "disputes": "Disputes",
     "purchaseOrders": "Purchase orders",
     "payouts": "Seller payouts",
-    "sellerInvoices": "Seller invoices"
+    "sellerInvoices": "Seller invoices",
+    "onlineStore": "Online store",
+    "pqrs": "Customer requests"
   },
   "Administre": {
     "marketplace": {
@@ -3098,7 +3100,17 @@
       "selectAll": "Select all visible reviews",
       "selectedCount": "{count} selected",
       "visibleCount": "{count, plural, one {# review} other {# reviews}} in view",
-      "selectReview": "Select review {name}"
+      "selectReview": "Select review {name}",
+      "reply": "Reply",
+      "replyEdit": "Edit reply",
+      "replyTitle": "Public store reply",
+      "replyDescription": "Shown below the review in the store when it is published. Leave it empty to remove it.",
+      "replyLabel": "Reply",
+      "replyPlaceholder": "E.g.: Thanks for your review, Ana. We are glad you liked it.",
+      "replySave": "Save reply",
+      "replySaved": "Reply saved",
+      "replyRemoved": "Reply removed",
+      "storeResponse": "Store reply"
     },
     "motiveDevolution": {
       "title": "Return reasons",
@@ -6077,6 +6089,272 @@
           "password": "Type it twice to avoid mistakes. It is never shown on screen."
         }
       }
+    },
+    "storefrontSetup": {
+      "eyebrow": "Sales",
+      "title": "Online store and payments",
+      "description": "Check what the store still needs to sell and collect payments: gateway, payment methods, webhook, catalog and buyer notices.",
+      "actions": {
+        "recheck": "Check again",
+        "openStore": "Open the store"
+      },
+      "summary": {
+        "ready": "{store} is ready to sell and collect payments.",
+        "notReady": "{store} cannot collect payments yet.",
+        "counts": "{errors, plural, =0 {No blockers} one {# blocker} other {# blockers}} · {warnings, plural, =0 {no warnings} one {# warning} other {# warnings}}"
+      },
+      "status": {
+        "OK": "Ready",
+        "WARN": "Warning",
+        "ERROR": "Blocker"
+      },
+      "unavailable": {
+        "title": "The store could not be checked",
+        "forbidden": "Your user does not have the VENTAS.VER permission. Ask an administrator to grant it.",
+        "missing": "The sales server (draco) does not have this check yet. Update and restart it."
+      },
+      "checksSection": {
+        "title": "Checklist",
+        "hint": "Blockers first; warnings do not stop sales, but you should fix them."
+      },
+      "checks": {
+        "STORE_ENABLED": {
+          "title": "Store enabled",
+          "help": "If something is missing, set the listed variables on the draco server and restart it."
+        },
+        "RETURN_URL_TOKEN": {
+          "title": "The return URL does not include {placeholder}",
+          "help": "Without it the buyer does not land on their order page after paying."
+        },
+        "OTHER_COMPANY": {
+          "title": "The store shows another company",
+          "help": "STOREFRONT_COMPANY_ID points to company {detail}: what you set up with this user will not show in the store."
+        },
+        "NO_PAYMENT_METHOD": {
+          "title": "No online payment method is ready",
+          "help": "Create or enable an online payment method with the Wompi gateway and make sure the gateway has its keys on the server."
+        },
+        "PAYMENT_METHOD": {
+          "title": "Payment methods ready to charge",
+          "help": "Buyers will see these methods at checkout."
+        },
+        "METHOD_WITHOUT_KEYS": {
+          "title": "Payment method without keys",
+          "help": "It is hidden at checkout until its gateway has keys on the server."
+        },
+        "SANDBOX_ACTIVE": {
+          "title": "The payment simulator is active",
+          "help": "Buyers could pay with the simulator, with no real money. Disable that method before selling for real."
+        },
+        "WOMPI_TEST": {
+          "title": "Wompi is in test mode",
+          "help": "No charge is real: use the Wompi test cards to try the full checkout."
+        },
+        "WOMPI_PRODUCTION": {
+          "title": "Wompi charges in production",
+          "help": "Payments are real."
+        },
+        "WEBHOOK_LOCAL": {
+          "title": "The webhook points to a local address",
+          "help": "Wompi cannot reach your computer. Use a tunnel (for example ngrok) and set PAYMENTS_PUBLIC_BASE_URL; meanwhile payments are confirmed by automatic reconciliation."
+        },
+        "WEBHOOK_PUBLIC": {
+          "title": "Public webhook",
+          "help": "Register it in the Wompi dashboard, under events."
+        },
+        "CATALOG": {
+          "title": "Catalog published",
+          "help": "{count, plural, one {# product visible} other {# products visible}} in the store."
+        },
+        "CATALOG_EMPTY": {
+          "title": "The store shows no products",
+          "help": "Publish active products with price and stock so they appear."
+        },
+        "CUSTOMER_NOTICES": {
+          "title": "Buyer notices on",
+          "help": "Buyers get an email when their payment is confirmed and when their order ships or is delivered."
+        },
+        "CUSTOMER_NOTICES_OFF": {
+          "title": "Buyer notices off",
+          "help": "Set CLIENTE_API_URL and CLIENTE_HOOK_SECRET in draco (the same secret as centauro_cliente) to send the emails."
+        }
+      },
+      "providers": {
+        "WOMPI": "Wompi",
+        "MERCADO_PAGO": "Mercado Pago",
+        "SANDBOX": "Simulator"
+      },
+      "gateways": {
+        "title": "Gateways",
+        "hint": "Keys are set as server variables; they are never shown here.",
+        "empty": "No gateways are registered on the server.",
+        "configured": "Has keys",
+        "notConfigured": "No keys",
+        "production": "Production",
+        "test": "Test",
+        "webhook": "Webhook URL",
+        "copy": "Copy webhook URL",
+        "copied": "URL copied",
+        "testOk": "Connection OK.",
+        "testFailed": "Check the configuration.",
+        "merchant": "Merchant: {merchant}.",
+        "testButton": "Test connection"
+      },
+      "methods": {
+        "title": "Online payment methods",
+        "hint": "Active online-channel methods with a gateway.",
+        "manage": "Manage methods",
+        "create": "Create payment method",
+        "emptyTitle": "No online payment methods",
+        "emptyDescription": "Create an online payment method, choose the Wompi gateway and enable it.",
+        "usable": "Charges",
+        "notUsable": "No keys"
+      },
+      "steps": {
+        "title": "Charge with Wompi in test mode",
+        "hint": "Steps to get checkout working without real money.",
+        "items": {
+          "keys": "Sign in to Wompi in test mode and copy the public key (pub_test), the private key (prv_test) and the integrity and events secrets.",
+          "env": "Set them on the draco server as WOMPI_PUBLIC_KEY, WOMPI_PRIVATE_KEY, WOMPI_INTEGRITY_SECRET and WOMPI_EVENTS_SECRET. Do not paste them in code or chats.",
+          "test": "Restart draco, come back here and press Test connection on Wompi.",
+          "method": "Create or enable an online payment method with the Wompi gateway.",
+          "webhook": "Copy the webhook URL and register it in Wompi (it needs a public URL; on your computer, use a tunnel).",
+          "buy": "Open the store, buy a product and pay with a Wompi test card."
+        },
+        "followUp": "Then check the payment and its status in",
+        "paymentsLink": "Payments"
+      },
+      "facts": {
+        "store": "Store",
+        "company": "Company",
+        "currency": "Currency",
+        "products": "Visible products"
+      }
+    },
+    "pqrs": {
+      "title": "Store customer requests",
+      "description": "Requests, complaints, claims, suggestions and compliments from shoppers, with their 15-business-day legal deadline.",
+      "emptyTitle": "No requests",
+      "emptyDescription": "Requests filed by shoppers in the store will appear here.",
+      "searchPlaceholder": "Search by number, subject, name, email or order",
+      "view": "View",
+      "back": "Back to requests",
+      "overdue": "Overdue",
+      "orderShort": "Order {number}",
+      "data": "Requester",
+      "privacy": "Personal data: use it only to handle this request (Law 1581 of 2012).",
+      "conversation": "Conversation",
+      "conversationHint": "The request, messages with the shopper and the official response, in order.",
+      "threadUnavailable": "The conversation could not be loaded. You can still respond; retry to see the messages.",
+      "officialResponse": "Official response",
+      "who": {
+        "customer": "{name}",
+        "request": "filed the request",
+        "staff": "Customer care team",
+        "staffLabel": "staff"
+      },
+      "fields": {
+        "radicado": "Number",
+        "subject": "Subject",
+        "customer": "Requester",
+        "dueDate": "Legal deadline",
+        "status": "Status",
+        "type": "Type",
+        "document": "ID document",
+        "email": "Email",
+        "phone": "Phone",
+        "order": "Order",
+        "account": "Account",
+        "assignedTo": "Handled by",
+        "respondedBy": "Answered by"
+      },
+      "account": {
+        "linked": "Filed with their account",
+        "guest": "Guest (number + key)"
+      },
+      "statuses": {
+        "RECIBIDA": "Received",
+        "EN_TRAMITE": "In progress",
+        "RESPONDIDA": "Answered",
+        "CERRADA": "Closed"
+      },
+      "types": {
+        "PETICION": "Request",
+        "QUEJA": "Complaint",
+        "RECLAMO": "Claim",
+        "SUGERENCIA": "Suggestion",
+        "FELICITACION": "Compliment"
+      },
+      "filters": {
+        "OVERDUE": "Overdue",
+        "RECIBIDA": "Received",
+        "EN_TRAMITE": "In progress",
+        "RESPONDIDA": "Answered",
+        "CERRADA": "Closed"
+      },
+      "stats": {
+        "open": "Open",
+        "overdue": "Overdue",
+        "overdueHint": "Open past the legal deadline",
+        "received": "Not taken",
+        "receivedHint": "Received and not yet being handled",
+        "answered30": "Answered (30 days)"
+      },
+      "actions": {
+        "take": "Take",
+        "reopen": "Reopen",
+        "close": "Close",
+        "respond": "Respond"
+      },
+      "close": {
+        "title": "Close request {radicado}?",
+        "description": "The shopper will no longer be able to write on it; if they need anything else, they will file a new one.",
+        "descriptionNoResponse": "It has no official response yet. Close it without responding only if it is a duplicate or the shopper withdrew it."
+      },
+      "respond": {
+        "description": "It becomes the official response (counts for the legal deadline) and is emailed to the shopper.",
+        "label": "Response",
+        "hint": "Between 10 and 4000 characters. Be clear about what will happen and when.",
+        "submit": "Send response"
+      },
+      "compose": {
+        "title": "Write to the shopper",
+        "hint": "To ask for information or share progress. They get an email notice; it does not replace the official response.",
+        "placeholder": "E.g.: Could you send us a photo of the packaging?",
+        "send": "Send message",
+        "closed": "The request is closed: it no longer accepts messages."
+      },
+      "files": {
+        "attach": "Attach",
+        "hint": "PDF, JPG, PNG or WEBP · up to {max}, 5 MB each",
+        "download": "Download",
+        "remove": "Remove {name}",
+        "invalidTitle": "File not allowed",
+        "invalid": "{name}: only PDF, JPG, PNG or WEBP up to 5 MB.",
+        "tooMany": "Up to {max} files per message."
+      },
+      "deadline": {
+        "title": "Legal deadline",
+        "hint": "15 business days from filing (Law 1755 of 2015).",
+        "progress": "Progress",
+        "left": "{days, plural, =0 {Due today} one {# day left} other {# days left}}",
+        "overdue": "Overdue: respond as soon as possible",
+        "answered": "Answered on {date}",
+        "closed": "Closed on {date}"
+      },
+      "done": {
+        "taken": "Request in progress",
+        "closed": "Request closed",
+        "responded": "Response sent",
+        "messaged": "Message sent",
+        "messagedHint": "The shopper gets an email notice."
+      },
+      "unavailable": {
+        "title": "We could not load the requests",
+        "forbidden": "Your user cannot view requests or does not belong to the store company.",
+        "disabled": "Online requests are not enabled: STORE_COMPANY_ID is missing in centauro_cliente.",
+        "down": "centauro_cliente is not responding. Check that it is running and the CLIENTE_API_URL variable."
+      }
     }
   },
   "Home": {
@@ -6302,7 +6580,8 @@
         "cashRegisters": "Registers and shifts",
         "stores": "Stores and branches",
         "payments": "Payments",
-        "paymentMethods": "Payment methods"
+        "paymentMethods": "Payment methods",
+        "onlineStore": "Online store and payments"
       },
       "marketplace": {
         "sellers": "Sellers",
@@ -6323,7 +6602,8 @@
         "devolutions": "Returns",
         "devolutionMotives": "Return reasons",
         "returnMethods": "Return methods",
-        "refundMethods": "Refund methods"
+        "refundMethods": "Refund methods",
+        "pqrs": "Customer requests"
       },
       "catalog": {
         "products": "Products",

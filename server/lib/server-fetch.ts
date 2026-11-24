@@ -251,3 +251,24 @@ export const parametros_fetch = {
     return server_request<T>('GET', path, { ...opts, base_url: env.parametros_base_url });
   },
 } as const;
+
+// ─── centauro_cliente client ────────────────────────────────────────────────
+// PQRS de los compradores de la tienda. Mismo token y manejo de errores; la URL
+// se arma con el prefijo de CLIENTE_API_URL (que ya trae /api/cliente).
+
+const cliente_url = (path: string) => `${env.cliente_base_url}${path}`;
+
+export const cliente_fetch = {
+  get<T>(path: string, opts?: ServerFetchOptions & { params?: Record<string, unknown> }) {
+    return server_request<T>('GET', cliente_url(path), opts);
+  },
+  post<T>(path: string, body?: unknown, opts?: ServerFetchOptions) {
+    return server_request<T>('POST', cliente_url(path), { ...opts, body });
+  },
+  upload<T>(path: string, form: FormData) {
+    return server_fetch.upload<T>(cliente_url(path), form);
+  },
+  raw(path: string, signal?: AbortSignal) {
+    return server_fetch.raw(cliente_url(path), signal);
+  },
+} as const;
