@@ -14,6 +14,11 @@ export interface NavLeaf {
   href: string;
   /** Sinónimos para el buscador (no se muestran). */
   keywords?: string[];
+  /**
+   * Otras rutas que pertenecen a esta página aunque no cuelguen de `href` (p. ej. `/ventas/cash-sessions` es parte de
+   * "Cajas y turnos"). Activan el ítem del menú y las migas de pan.
+   */
+  matches?: string[];
 }
 
 /** Entrada de primer nivel: un enlace directo o un grupo desplegable. */

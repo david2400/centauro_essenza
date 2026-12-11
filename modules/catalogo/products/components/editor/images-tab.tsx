@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
 import { Badge } from "@repo/ui/badges/scenes/badge";
 import {
   HiOutlineArrowDown,
@@ -32,8 +33,7 @@ const draftOf = (image?: IProductImage): Draft => ({
   alt_text: image?.alt_text ?? "",
 });
 
-const inputClass =
-  "h-9 w-full rounded-md border border-input bg-background px-3 text-sm outline-none transition-colors focus:ring-2 focus:ring-ring";
+const FIELD_INPUT = "h-9 px-3 md:text-sm";
 
 /**
  * Galería general del producto: la primera imagen es la principal (`image_url`).
@@ -99,7 +99,6 @@ export const ImagesTab = ({
     <Buttons
       type='button'
       variant='outline'
-      className='rounded-full'
       disabled={full}
       onClick={() => setDrafts((current) => [...current, draftOf()])}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
@@ -146,15 +145,15 @@ export const ImagesTab = ({
                     <span className='absolute left-2 top-2'>
                       {index === 0 ? <Badge>{t("mainImage")}</Badge> : <Badge variant='secondary'>#{index + 1}</Badge>}
                     </span>
-                    <div className='absolute right-2 top-2 flex gap-1 rounded-full bg-background/90 p-0.5 shadow-sm backdrop-blur'>
-                      <Buttons type='button' variant='ghost' size='icon' className='h-7 w-7 rounded-full' aria-label={t("moveUp")} disabled={index === 0} onClick={() => move(index, -1)}>
+                    <div className='absolute right-2 top-2 flex gap-0.5 rounded-lg border border-border bg-card/95 p-0.5 shadow-sm'>
+                      <Buttons type='button' variant='ghost' size='icon' className='h-7 w-7' aria-label={t("moveUp")} disabled={index === 0} onClick={() => move(index, -1)}>
                         <HiOutlineArrowUp className='h-3.5 w-3.5' aria-hidden='true' />
                       </Buttons>
                       <Buttons
                         type='button'
                         variant='ghost'
                         size='icon'
-                        className='h-7 w-7 rounded-full'
+                        className='h-7 w-7'
                         aria-label={t("moveDown")}
                         disabled={index === drafts.length - 1}
                         onClick={() => move(index, 1)}>
@@ -164,7 +163,7 @@ export const ImagesTab = ({
                         type='button'
                         variant='ghost'
                         size='icon'
-                        className='h-7 w-7 rounded-full'
+                        className='h-7 w-7'
                         aria-label={tCommon("delete")}
                         onClick={() => setDrafts((current) => current.filter((item) => item.key !== draft.key))}>
                         <HiOutlineTrash className='h-3.5 w-3.5 text-destructive' aria-hidden='true' />
@@ -172,22 +171,24 @@ export const ImagesTab = ({
                     </div>
                   </div>
                   <div className='grid gap-2 p-3'>
-                    <input
+                    <Input
+                      type='url'
+                      inputMode='url'
                       aria-label={t("imageUrl")}
                       aria-invalid={showError || undefined}
                       placeholder={t("imageUrlPlaceholder")}
                       value={draft.url}
                       onChange={(event) => update(draft.key, { url: event.target.value })}
-                      className={cn(inputClass, showError && "border-destructive focus:ring-destructive")}
+                      className={FIELD_INPUT}
                     />
                     {showError ? <p className='text-xs text-destructive'>{t("imageInvalid")}</p> : null}
-                    <input
+                    <Input
                       aria-label={t("altText")}
                       placeholder={t("altText")}
                       value={draft.alt_text}
                       maxLength={255}
                       onChange={(event) => update(draft.key, { alt_text: event.target.value })}
-                      className={inputClass}
+                      className={FIELD_INPUT}
                     />
                     {index > 0 ? (
                       <button
@@ -228,7 +229,7 @@ export const ImagesTab = ({
               {variantImages.map((image) => (
                 <li key={image.id} className='overflow-hidden rounded-xl border border-border'>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={image.url} alt={image.alt_text ?? ""} loading='lazy' className='aspect-square w-full object-cover' />
+                  <img src={image.url} alt={image.alt_text ?? ""} loading='lazy' className='aspect-square w-full bg-muted object-cover' />
                   <p className='truncate px-2 py-1.5 text-xs text-muted-foreground'>{variantName(image)}</p>
                 </li>
               ))}
@@ -239,11 +240,11 @@ export const ImagesTab = ({
 
       <ActionBar message={invalid ? <span className='text-destructive'>{t("imageInvalid")}</span> : dirty ? t("unsavedImages") : t("savedImages")}>
         {dirty ? (
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={discard}>
+          <Buttons type='button' variant='outline' onClick={discard}>
             {t("discard")}
           </Buttons>
         ) : null}
-        <Buttons type='button' loading={saving} disabled={invalid || !dirty} className='rounded-full px-6' onClick={save}>
+        <Buttons type='button' loading={saving} disabled={invalid || !dirty} className='px-6' onClick={save}>
           {tCommon("save")}
         </Buttons>
       </ActionBar>

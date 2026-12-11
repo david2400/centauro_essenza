@@ -56,7 +56,7 @@ export const ShippingQuote = ({ shipment }: { shipment: IDispatchShipment | null
           <p className='mt-1 text-sm text-muted-foreground'>{t("description")}</p>
         </div>
         {ready ? (
-          <Buttons type='button' variant='outline' size='sm' className='rounded-full' loading={loading} onClick={() => void run()}>
+          <Buttons type='button' variant='outline' size='sm' loading={loading} onClick={() => void run()}>
             <HiOutlineArrowPath className='mr-1 h-4 w-4' aria-hidden='true' />
             {t("refresh")}
           </Buttons>

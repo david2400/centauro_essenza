@@ -141,7 +141,7 @@ export const AttributeManager = ({ initialData }: IAttributeManagerProps) => {
         `${row.name ?? ""} ${row.code ?? ""} ${(row.options ?? []).map((option) => option.value).join(" ")}`
       }
       headerActions={
-        <Buttons onClick={() => router.push(`${ATTRIBUTES_HREF}/new`)} className='rounded-full'>
+        <Buttons onClick={() => router.push(`${ATTRIBUTES_HREF}/new`)}>
           <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
           {t("create")}
         </Buttons>

@@ -71,7 +71,7 @@ export const SellerPlans = ({ seller, access }: { seller: ISellerDetail; access:
   return (
     <SectionCard id='seller-plans' icon={HiOutlineReceiptPercent} title={tp("title")} hint={tp("hint")}
       actions={canAssign ? (
-        <Buttons type='button' size='sm' className='rounded-full' onClick={() => setOpen(true)}>
+        <Buttons type='button' size='sm' onClick={() => setOpen(true)}>
           {current ? tp("schedule") : tp("assign")}
         </Buttons>
       ) : undefined}
@@ -90,7 +90,7 @@ export const SellerPlans = ({ seller, access }: { seller: ISellerDetail; access:
                 <div className='flex items-center gap-2'>
                   <AssignmentStateBadge state={a.state} />
                   {a.state === "SCHEDULED" && access.plansAssign ? (
-                    <Buttons type='button' size='sm' variant='outline' className='rounded-full' onClick={() => void cancel(a)}>
+                    <Buttons type='button' size='sm' variant='outline' onClick={() => void cancel(a)}>
                       {tp("cancel")}
                     </Buttons>
                   ) : null}
@@ -102,7 +102,7 @@ export const SellerPlans = ({ seller, access }: { seller: ISellerDetail; access:
               </p>
               {a.agreed_terms ? <TermsLine terms={a.agreed_terms} /> : null}
               {a.override_reason ? (
-                <p className='mt-1 text-xs text-amber-700 dark:text-amber-400'>{tp("exception", { reason: a.override_reason, by: a.override_approved_by ?? "" })}</p>
+                <p className='mt-1 text-xs text-warning'>{tp("exception", { reason: a.override_reason, by: a.override_approved_by ?? "" })}</p>
               ) : null}
               {a.cancel_reason ? <p className='mt-1 text-xs text-muted-foreground'>{tp("cancelledReason", { reason: a.cancel_reason, at: formatApiDate(a.cancelled_at) })}</p> : null}
             </li>
@@ -176,7 +176,7 @@ const AssignModal = ({ seller, hasCurrent, access, onClose }: {
     router.refresh();
   };
 
-  const input = "h-9 w-full rounded-lg border border-input bg-background px-3 text-sm";
+  const input = "h-9 w-full field-control px-3 text-sm";
 
   return (
     <Modal size='lg' title={hasCurrent ? tp("schedule") : tp("assign")} open onOpenChange={(value) => !value && onClose()} hideDefaultFooter>
@@ -185,7 +185,7 @@ const AssignModal = ({ seller, hasCurrent, access, onClose }: {
         <div className='flex gap-2'>
           <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tp("searchPlan")} aria-label={tp("searchPlan")}
             onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); void search(); } }} className={input} />
-          <Buttons type='button' variant='outline' className='rounded-full' loading={searching} onClick={() => void search()}>{tp("searchButton")}</Buttons>
+          <Buttons type='button' variant='outline' loading={searching} onClick={() => void search()}>{tp("searchButton")}</Buttons>
         </div>
         {options != null ? (
           options.length === 0 ? (
@@ -226,7 +226,7 @@ const AssignModal = ({ seller, hasCurrent, access, onClose }: {
                   <input inputMode='decimal' value={fee} onChange={(event) => setFee(event.target.value)} className={input} /></label>
                 <label className='grid gap-1 text-sm sm:col-span-2'><span>{tp("exceptionReason")}</span>
                   <textarea value={reason} onChange={(event) => setReason(event.target.value)} rows={2}
-                    className='w-full rounded-lg border border-input bg-background px-3 py-2 text-sm' /></label>
+                    className='w-full field-control px-3 py-2 text-sm' /></label>
               </div>
             ) : null}
           </div>
@@ -234,11 +234,11 @@ const AssignModal = ({ seller, hasCurrent, access, onClose }: {
         <label className='grid gap-1 text-sm'>
           <span className='font-medium'>{tp("notes")}</span>
           <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2} maxLength={1000}
-            className='w-full rounded-lg border border-input bg-background px-3 py-2 text-sm' />
+            className='w-full field-control px-3 py-2 text-sm' />
         </label>
         <div className='flex justify-end gap-2'>
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={onClose}>{tCommon("cancel")}</Buttons>
-          <Buttons type='button' className='rounded-full' disabled={planId == null || (exception && reason.trim().length < 5)} loading={saving}
+          <Buttons type='button' variant='outline' onClick={onClose}>{tCommon("cancel")}</Buttons>
+          <Buttons type='button' disabled={planId == null || (exception && reason.trim().length < 5)} loading={saving}
             onClick={() => void save()}>
             {hasCurrent ? tp("schedule") : tp("assign")}
           </Buttons>

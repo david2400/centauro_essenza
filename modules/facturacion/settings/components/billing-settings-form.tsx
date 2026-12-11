@@ -208,7 +208,7 @@ export const BillingSettingsForm = ({ settings }: { settings: IBillingSettings }
               className='col-span-12 sm:col-span-6'
             />
             {values.environment === "PRODUCTION" ? (
-              <p className='col-span-12 flex gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800 dark:text-amber-300'>
+              <p className='col-span-12 flex gap-2 rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm text-warning'>
                 <HiOutlineExclamationTriangle className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
                 {t("productionWarning")}
               </p>
@@ -249,13 +249,13 @@ export const BillingSettingsForm = ({ settings }: { settings: IBillingSettings }
           <section className='grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm'>
             <h3 className='text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground'>{t("status")}</h3>
             {settings.ready ? (
-              <p className='flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400'>
+              <p className='flex items-center gap-2 text-sm font-medium text-success'>
                 <HiOutlineCheckCircle className='h-5 w-5' aria-hidden='true' />
                 {t("ready")}
               </p>
             ) : (
               <div className='grid gap-2 text-sm'>
-                <p className='flex items-center gap-2 font-medium text-amber-700 dark:text-amber-400'>
+                <p className='flex items-center gap-2 font-medium text-warning'>
                   <HiOutlineExclamationTriangle className='h-5 w-5' aria-hidden='true' />
                   {t("notReady")}
                 </p>
@@ -288,7 +288,7 @@ export const BillingSettingsForm = ({ settings }: { settings: IBillingSettings }
         </aside>
       </div>
       <ActionBar message={isDirty ? t("unsaved") : undefined}>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {tCommon("save")}
         </Buttons>
       </ActionBar>

@@ -1,9 +1,14 @@
-import type { NavEntry, NavSearchItem, NavSection } from "../models/nav.types";
+import type { NavEntry, NavLeaf, NavSearchItem, NavSection } from "../models/nav.types";
 
 /** Ruta activa: exacta o un subnivel (`/ventas/orders/new` activa "Órdenes"). */
 export function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+/** Hoja activa: su ruta o alguna de sus rutas asociadas (`matches`). */
+export function leafIsActive(pathname: string, leaf: Pick<NavLeaf, "href" | "matches">) {
+  return isActive(pathname, leaf.href) || (leaf.matches ?? []).some((href) => isActive(pathname, href));
 }
 
 /** Grupo que contiene la ruta actual, si hay alguno. */
@@ -18,7 +23,7 @@ export function activeEntryKey(sections: NavSection[], pathname: string): string
 
 export function entryIsActive(entry: NavEntry, pathname: string) {
   if (entry.href) return isActive(pathname, entry.href);
-  return (entry.items ?? []).some((leaf) => isActive(pathname, leaf.href));
+  return (entry.items ?? []).some((leaf) => leafIsActive(pathname, leaf));
 }
 
 /** Minúsculas y sin tildes: "Categorías" y "categorias" deben coincidir. */

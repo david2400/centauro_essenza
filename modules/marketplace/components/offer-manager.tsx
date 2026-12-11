@@ -123,7 +123,7 @@ export const OfferManager = ({ page, stats, canManage, sellerName }: IOfferManag
       }
       rowLabel={(row) => row.product_name ?? `#${row.id}`}
       toolbarExtra={sellerName ? (
-        <span className='inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs'>
+        <span className='inline-flex items-center gap-2 rounded-lg bg-muted px-3 py-1 text-xs'>
           {t("filteredBySeller", { name: sellerName })}
           <Link href={OFFERS_HREF} className='font-medium text-primary hover:underline'>{t("clearSeller")}</Link>
         </span>

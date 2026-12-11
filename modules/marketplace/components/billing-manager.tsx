@@ -207,7 +207,7 @@ export const BillingManager = ({ page, summary, access, sellerName }: IBillingMa
       }
       rowLabel={(row) => row.order_number ?? `#${row.order_id}`}
       toolbarExtra={sellerName ? (
-        <span className='inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs'>
+        <span className='inline-flex items-center gap-2 rounded-lg bg-muted px-3 py-1 text-xs'>
           {t("filteredBySeller", { name: sellerName })}
           <Link href={BILLING_HREF} className='font-medium text-primary hover:underline'>{t("clearSeller")}</Link>
         </span>
@@ -219,11 +219,11 @@ export const BillingManager = ({ page, summary, access, sellerName }: IBillingMa
               className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               {t("sellerInvoices")}
             </Link>
-            <Buttons type='button' variant='outline' className='rounded-full' loading={busy === "accrue"} disabled={busy != null}
+            <Buttons type='button' variant='outline' loading={busy === "accrue"} disabled={busy != null}
               onClick={() => void runAccrual()}>
               {t("accrue.label")}
             </Buttons>
-            <Buttons type='button' className='rounded-full' loading={busy === "fees"} disabled={busy != null} onClick={() => void runFees()}>
+            <Buttons type='button' loading={busy === "fees"} disabled={busy != null} onClick={() => void runFees()}>
               <HiOutlineCalendarDays className='h-4 w-4' aria-hidden='true' />
               {t("fees.label")}
             </Buttons>

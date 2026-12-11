@@ -2,13 +2,12 @@
 
 "use client";
 
-import { useEffect, useMemo, useState, type ComponentProps } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
 import { Badge } from "@repo/ui/badges/scenes/badge";
 import { Input } from "@repo/ui/inputs/scenes/input";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@repo/ui/inputs/scenes/input-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
 import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@repo/ui/items/scenes/item";
 import { Switch } from "@repo/ui/switches/scenes/switch";
@@ -29,6 +28,7 @@ import {
 } from "react-icons/hi2";
 import { AsyncCombobox, type ComboOption } from "@/components/async-combobox";
 import { EmptyState } from "@/components/feedback/empty-state";
+import { MoneyInput } from "@/components/money-input";
 import { notify } from "@/components/notifications";
 import { PageHeader } from "@/components/page-header";
 import { formatMoney } from "@/lib/format";
@@ -75,16 +75,6 @@ const DOC_TYPES = ["CC", "NIT", "CE", "PP", "TI", "PEP", "NIT_EXT"];
 /** Enlace con aspecto de botón secundario. */
 const LINK_BUTTON =
   "inline-flex h-9 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
-
-/** Monto en pesos: `$` fijo a la izquierda y cifras tabulares. */
-const MoneyInput = ({ className, ...props }: ComponentProps<"input">) => (
-  <InputGroup className={cn("h-9 bg-card", className)}>
-    <InputGroupAddon>
-      <InputGroupText>$</InputGroupText>
-    </InputGroupAddon>
-    <InputGroupInput type='number' inputMode='decimal' min={0} className='h-9 px-1 tabular-nums md:text-sm' {...props} />
-  </InputGroup>
-);
 
 /** Tipo de documento del comprador (CC, NIT…). */
 const DocTypeSelect = ({ value, onChange, label }: { value: string; onChange: (value: string) => void; label: string }) => (
@@ -574,6 +564,7 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
         <section aria-label={t("title")} className={cn(SURFACE, "grid content-start gap-4 self-start p-4 sm:p-5")}>
           <AsyncCombobox<ISku>
             value={null}
+            resetOnSelect
             onChange={(_, option) => addSku(option?.data)}
             search={search}
             placeholder={t("searchPlaceholder")}

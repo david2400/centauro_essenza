@@ -6,14 +6,19 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch, type Control } from "react-hook-form";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
 import { HiOutlinePlus, HiOutlineTrash } from "react-icons/hi2";
 import { GeoCascadeFields } from "@/components/geo-cascade-fields";
 import { notify } from "@/components/notifications";
+import { MoneyInput } from "@/components/money-input";
 import { ShippingOptionsList, useZoneLabel } from "@/components/shipping-options";
 import { get_city_path_action } from "@/server/domains/parametros/georeferencing/actions";
 import { quote_shipping_action } from "@/server/domains/shipping_logistics/tariffs/actions";
 import type { ShippingQuoteDto } from "@/server/domains/shipping_logistics/tariffs/types";
 import { INPUT, num } from "../utils";
+
+/** Valor interno de "bodega principal" (Radix Select no admite valores vacíos). */
+const MAIN_WAREHOUSE = "__main";
 
 export interface TariffWarehouse {
   id: number;
@@ -90,14 +95,26 @@ export const Simulator = ({ warehouses }: { warehouses: TariffWarehouse[] }) => 
           void run();
         }}>
         <div className='grid grid-cols-12 gap-4'>
-          <GeoCascadeFields control={control as unknown as Control} setValue={(name, value) => setValue(name as "country_id", value)} />
+          <GeoCascadeFields
+            control={control as unknown as Control}
+            setValue={(name, value) => setValue(name as "country_id", value)}
+          />
         </div>
         <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
           {t("origin")}
-          <select value={origin} onChange={(e) => setOrigin(e.target.value)} className={INPUT}>
-            <option value=''>{t("mainWarehouse")}</option>
-            {warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-          </select>
+          <Select value={origin === "" ? MAIN_WAREHOUSE : origin} onValueChange={(value) => setOrigin(value === MAIN_WAREHOUSE ? "" : value)}>
+            <SelectTrigger aria-label={t("origin")} className='h-9 w-full text-sm'>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={MAIN_WAREHOUSE}>{t("mainWarehouse")}</SelectItem>
+              {warehouses.map((w) => (
+                <SelectItem key={w.id} value={String(w.id)}>
+                  {w.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </label>
         <div className='grid gap-2'>
           <span className='text-xs font-medium text-muted-foreground'>{t("pieces")}</span>
@@ -123,7 +140,7 @@ export const Simulator = ({ warehouses }: { warehouses: TariffWarehouse[] }) => 
             </div>
           ))}
           <div>
-            <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={() => setPieces((list) => [...list, EMPTY_PIECE])}>
+            <Buttons type='button' variant='outline' size='sm' onClick={() => setPieces((list) => [...list, EMPTY_PIECE])}>
               <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
               {t("addPiece")}
             </Buttons>
@@ -133,15 +150,15 @@ export const Simulator = ({ warehouses }: { warehouses: TariffWarehouse[] }) => 
         <div className='flex flex-wrap gap-3'>
           <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
             {t("declared")}
-            <input value={declared} inputMode='decimal' onChange={(e) => setDeclared(e.target.value)} className={`${INPUT} w-40 text-right`} />
+            <MoneyInput type='text' value={declared} inputMode='decimal' onChange={(e) => setDeclared(e.target.value)} className='w-40' inputClassName='text-right' />
           </label>
           <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
             {t("subtotal")}
-            <input value={subtotal} inputMode='decimal' onChange={(e) => setSubtotal(e.target.value)} className={`${INPUT} w-40 text-right`} />
+            <MoneyInput type='text' value={subtotal} inputMode='decimal' onChange={(e) => setSubtotal(e.target.value)} className='w-40' inputClassName='text-right' />
           </label>
         </div>
         <div className='flex justify-end'>
-          <Buttons type='submit' className='rounded-full' loading={busy}>{t("run")}</Buttons>
+          <Buttons type='submit' loading={busy}>{t("run")}</Buttons>
         </div>
       </form>
 

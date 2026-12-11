@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useGridUrl } from "@/components/data-grid";
 
 const inputClass =
-  "h-9 rounded-md border border-input bg-background px-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "field-control h-9 px-2 text-sm";
 
 /** Rango de fechas (día de Bogotá) guardado en la URL del listado como `from` / `to`. */
 export const DateRangeFilter = () => {

@@ -43,7 +43,6 @@ export const PlacePicker = ({ onAdd }: { onAdd: (place: TariffPlaceDto) => void 
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const pickCountry = async (value: string) => {
@@ -101,7 +100,7 @@ export const PlacePicker = ({ onAdd }: { onAdd: (place: TariffPlaceDto) => void 
           {cities.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
       </label>
-      <Buttons type='button' variant='outline' className='rounded-full' disabled={!countryId} onClick={add}>
+      <Buttons type='button' variant='outline' disabled={!countryId} onClick={add}>
         <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
         {t("addPlace")}
       </Buttons>

@@ -6,14 +6,15 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Modal } from "@repo/ui/modals/scenes/dialog/modal";
-import { Buttons } from "@repo/ui/buttons/scenes";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
+import { Textarea } from "@repo/ui/inputs/scenes/textarea";
+import { ModalFormFooter } from "@/components/form-sections";
+import { MoneyInput } from "@/components/money-input";
 import { notify } from "@/components/notifications";
 import { formatMoney } from "@/lib/format";
 import { CASHIER_STORAGE_KEY, SESSION_STORAGE_KEY, writeLocal, type ICashier, type ICashRegister, type ICashSession } from "../models/cash.interface";
 import { listCashiersServerAction, openCashSessionServerAction } from "@/app/[locale]/ventas/cash-registers/actions";
 
-const inputClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /**
  * Abre el turno de una caja con la base en efectivo. El cajero sale de access_control: por defecto el usuario de la
@@ -100,8 +101,10 @@ export const OpenSessionDialog = ({
           event.preventDefault();
           void submit();
         }}>
-        <label className='grid gap-1.5 text-sm'>
-          <span className='font-medium'>{t("cashier")} *</span>
+        <div className='grid gap-1.5 text-sm'>
+          <span id='open-session-cashier' className='font-medium'>
+            {t("cashier")} *
+          </span>
           {cashiersError ? (
             <span className='flex flex-wrap items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-xs text-destructive'>
               {t("cashierError")}
@@ -110,31 +113,33 @@ export const OpenSessionDialog = ({
               </button>
             </span>
           ) : (
-            <select
-              className={`${inputClass} disabled:cursor-wait disabled:opacity-70`}
-              value={cashier}
-              onChange={(e) => setCashier(e.target.value)}
-              disabled={cashiers == null}
-              aria-busy={cashiers == null}
-              required>
-              {cashiers == null ? <option value=''>{t("cashierLoading")}</option> : null}
-              {cashiers?.map((c) => (
-                <option key={c.id} value={c.id ?? ""}>
-                  {c.current ? t("cashierYou", { name: c.name ?? c.username ?? "" }) : c.name ?? c.username}
-                  {!c.current && c.username && c.username !== c.name ? ` · ${c.username}` : ""}
-                </option>
-              ))}
-            </select>
+            <Select value={cashier ? String(cashier) : undefined} onValueChange={setCashier} disabled={cashiers == null} required>
+              <SelectTrigger
+                aria-labelledby='open-session-cashier'
+                aria-busy={cashiers == null}
+                className='h-10 w-full disabled:cursor-wait'>
+                <SelectValue placeholder={t("cashierLoading")} />
+              </SelectTrigger>
+              <SelectContent>
+                {cashiers
+                  ?.filter((c) => c.id != null)
+                  .map((c) => (
+                    <SelectItem key={c.id} value={String(c.id)}>
+                      {c.current ? t("cashierYou", { name: c.name ?? c.username ?? "" }) : c.name ?? c.username}
+                      {!c.current && c.username && c.username !== c.name ? ` · ${c.username}` : ""}
+                    </SelectItem>
+                  ))}
+              </SelectContent>
+            </Select>
           )}
           <span className='text-xs text-muted-foreground'>{t("cashierHint")}</span>
-        </label>
+        </div>
         <label className='grid gap-1.5 text-sm'>
           <span className='font-medium'>{t("openingAmount")}</span>
-          <input
-            className={inputClass}
-            type='number'
+          <MoneyInput
+            className={fixed ? "h-10 bg-muted/50" : "h-10"}
+            inputClassName='h-10 text-base'
             inputMode='numeric'
-            min={0}
             step='100'
             value={amount}
             readOnly={fixed}
@@ -151,16 +156,15 @@ export const OpenSessionDialog = ({
         </label>
         <label className='grid gap-1.5 text-sm'>
           <span className='font-medium'>{t("notes")}</span>
-          <textarea className={`${inputClass} h-auto py-2`} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} />
+          <Textarea className='min-h-16 md:text-sm' rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} maxLength={500} />
         </label>
-        <div className='flex justify-end gap-2'>
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={onClose}>
-            {tCommon("cancel")}
-          </Buttons>
-          <Buttons type='submit' loading={busy} disabled={!cashier || cashiers == null} className='rounded-full'>
-            {t("submit")}
-          </Buttons>
-        </div>
+        <ModalFormFooter
+          cancelLabel={tCommon("cancel")}
+          onCancel={onClose}
+          submitLabel={t("submit")}
+          submitting={busy}
+          submitDisabled={!cashier || cashiers == null}
+        />
       </form>
     </Modal>
   );

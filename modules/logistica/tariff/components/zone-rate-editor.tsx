@@ -6,9 +6,12 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@repo/ui/badges/scenes/badge";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { Switch } from "@repo/ui/switches/scenes/switch";
 import { HiOutlinePlus, HiOutlineTrash } from "react-icons/hi2";
 import { confirm, notify } from "@/components/notifications";
 import { formatMoney, formatNumber } from "@/lib/format";
+import { MoneyInput } from "@/components/money-input";
 import { delete_zone_rate_action, save_zone_rate_action } from "@/server/domains/shipping_logistics/tariffs/actions";
 import type { RateCardDto, TariffZoneRateDto } from "@/server/domains/shipping_logistics/tariffs/types";
 import { INPUT, num, text } from "../utils";
@@ -126,12 +129,12 @@ export const ZoneRateEditor = ({ card, zoneKey, label, hint, onSaved }: ZoneRate
         </div>
         {!editing ? (
           <div className='flex gap-2'>
-            <Buttons type='button' variant='outline' size='sm' className='rounded-full'
+            <Buttons type='button' variant='outline' size='sm'
               onClick={() => { setDraft(draftOf(rate)); setEditing(true); }}>
               {rate ? tCommon("edit") : t("add")}
             </Buttons>
             {rate ? (
-              <Buttons type='button' variant='outline' size='sm' className='rounded-full' loading={busy} onClick={() => void remove()}
+              <Buttons type='button' variant='outline' size='sm' loading={busy} onClick={() => void remove()}
                 aria-label={tCommon("deleteAria", { name: label })}>
                 <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
               </Buttons>
@@ -181,26 +184,26 @@ export const ZoneRateEditor = ({ card, zoneKey, label, hint, onSaved }: ZoneRate
           <div className='flex flex-wrap items-end gap-3'>
             <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
               {t("minDays")}
-              <input value={draft.min_days} inputMode='numeric' onChange={(e) => setDraft({ ...draft, min_days: e.target.value })} className={`${INPUT} w-24 text-right`} />
+              <Input value={draft.min_days} inputMode='numeric' onChange={(e) => setDraft({ ...draft, min_days: e.target.value })} className='h-9 w-24 px-3 text-right tabular-nums md:text-sm' />
             </label>
             <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
               {t("maxDays")}
-              <input value={draft.max_days} inputMode='numeric' onChange={(e) => setDraft({ ...draft, max_days: e.target.value })} className={`${INPUT} w-24 text-right`} />
+              <Input value={draft.max_days} inputMode='numeric' onChange={(e) => setDraft({ ...draft, max_days: e.target.value })} className='h-9 w-24 px-3 text-right tabular-nums md:text-sm' />
             </label>
             <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
               {t("freeFrom")}
-              <input value={draft.free_from} inputMode='decimal' placeholder={t("freeFromPlaceholder")}
-                onChange={(e) => setDraft({ ...draft, free_from: e.target.value })} className={`${INPUT} w-40 text-right`} />
+              <MoneyInput type='text' value={draft.free_from} inputMode='decimal' placeholder={t("freeFromPlaceholder")}
+                onChange={(e) => setDraft({ ...draft, free_from: e.target.value })} className='w-40' inputClassName='text-right' />
             </label>
             <label className='flex h-9 items-center gap-2 text-sm'>
-              <input type='checkbox' checked={draft.active} onChange={(e) => setDraft({ ...draft, active: e.target.checked })} className='h-4 w-4' />
+              <Switch checked={draft.active} onCheckedChange={(active) => setDraft({ ...draft, active })} />
               {tCommon("active")}
             </label>
           </div>
 
           <div className='overflow-x-auto'>
             <table className='w-full min-w-[560px] text-sm'>
-              <thead className='text-left text-xs uppercase tracking-wide text-muted-foreground'>
+              <thead className='text-left text-[11px] uppercase tracking-[0.06em] text-muted-foreground'>
                 <tr>
                   <th className='py-1 pr-2 font-medium'>{t("fromKg")}</th>
                   <th className='py-1 pr-2 font-medium'>{t("toKg")}</th>
@@ -222,12 +225,12 @@ export const ZoneRateEditor = ({ card, zoneKey, label, hint, onSaved }: ZoneRate
                           onChange={(e) => setBracket(index, { max_kg: e.target.value })} className={`${INPUT} w-24 text-right`} />
                       </td>
                       <td className='py-1 pr-2'>
-                        <input value={b.price} inputMode='decimal' aria-label={t("price")} required
-                          onChange={(e) => setBracket(index, { price: e.target.value })} className={`${INPUT} w-32 text-right`} />
+                        <MoneyInput type='text' value={b.price} inputMode='decimal' aria-label={t("price")} required
+                          onChange={(e) => setBracket(index, { price: e.target.value })} className='w-36' inputClassName='text-right' />
                       </td>
                       <td className='py-1 pr-2'>
-                        <input value={b.per_kg_over} inputMode='decimal' aria-label={t("perKgOver")} placeholder='0'
-                          onChange={(e) => setBracket(index, { per_kg_over: e.target.value })} className={`${INPUT} w-32 text-right`} />
+                        <MoneyInput type='text' value={b.per_kg_over} inputMode='decimal' aria-label={t("perKgOver")} placeholder='0'
+                          onChange={(e) => setBracket(index, { per_kg_over: e.target.value })} className='w-36' inputClassName='text-right' />
                       </td>
                       <td className='py-1 text-right'>
                         {draft.brackets.length > 1 ? (
@@ -245,15 +248,15 @@ export const ZoneRateEditor = ({ card, zoneKey, label, hint, onSaved }: ZoneRate
           </div>
 
           <div className='flex flex-wrap gap-2'>
-            <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={addBracket}>
+            <Buttons type='button' variant='outline' size='sm' onClick={addBracket}>
               <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
               {t("addBracket")}
             </Buttons>
             <span className='flex-1' />
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setEditing(false)}>
+            <Buttons type='button' variant='outline' onClick={() => setEditing(false)}>
               {tCommon("cancel")}
             </Buttons>
-            <Buttons type='submit' className='rounded-full' loading={busy}>
+            <Buttons type='submit' loading={busy}>
               {tCommon("save")}
             </Buttons>
           </div>

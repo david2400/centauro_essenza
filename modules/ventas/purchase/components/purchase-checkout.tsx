@@ -14,7 +14,7 @@ import type { IPaymentMethod } from "@/modules/ventas/paymentMethod/models/payme
 import { start_purchase_checkout_action } from "@/server/domains/sales/purchases/actions";
 import type { PurchaseCheckoutDto } from "@/server/domains/sales/purchases/types";
 
-const INPUT = "h-10 rounded-lg border border-input bg-background px-3 text-sm";
+const INPUT = "h-10 field-control px-3 text-sm";
 
 /**
  * Cobro en línea de toda la compra: un solo link por el saldo de todos los subpedidos (también

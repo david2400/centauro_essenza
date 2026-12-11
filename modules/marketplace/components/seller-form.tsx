@@ -161,7 +161,7 @@ export const SellerForm = ({ seller }: { seller?: ISellerDetail | null }) => {
         {contacts.fields.length === 0 ? (
           <EmptyBlock icon={HiOutlineUserGroup} title={tf("noContacts")} description={tf("noContactsHint")}
             action={
-              <Buttons type='button' variant='outline' className='rounded-full'
+              <Buttons type='button' variant='outline'
                 onClick={() => contacts.append({ name: "", role: "", email: "", phone: "", primary: true })}>
                 <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                 {tf("addContact")}
@@ -184,7 +184,7 @@ export const SellerForm = ({ seller }: { seller?: ISellerDetail | null }) => {
                       <input type='radio' name='seller-primary-contact' checked={isPrimary} onChange={() => setPrimary(index)} />
                       {tf("primaryContact")}
                     </label>
-                    <Buttons type='button' variant='ghost' size='sm' className='rounded-full text-destructive' onClick={() => contacts.remove(index)}>
+                    <Buttons type='button' variant='ghost' size='sm' className='text-destructive' onClick={() => contacts.remove(index)}>
                       <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                       {tf("removeContact")}
                     </Buttons>
@@ -196,7 +196,7 @@ export const SellerForm = ({ seller }: { seller?: ISellerDetail | null }) => {
               <p className='text-xs text-destructive'>{errors.contacts?.root?.message ?? errors.contacts?.message}</p>
             ) : null}
             <div>
-              <Buttons type='button' variant='outline' size='sm' className='rounded-full'
+              <Buttons type='button' variant='outline' size='sm'
                 onClick={() => contacts.append({ name: "", role: "", email: "", phone: "", primary: false })}>
                 <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                 {tf("addContact")}
@@ -216,7 +216,7 @@ export const SellerForm = ({ seller }: { seller?: ISellerDetail | null }) => {
           className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' className='rounded-full' loading={isSubmitting}>
+        <Buttons type='submit' loading={isSubmitting}>
           {isNew ? t("create") : tCommon("save")}
         </Buttons>
       </ActionBar>

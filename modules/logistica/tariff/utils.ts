@@ -1,6 +1,8 @@
 /** @format */
 
-export const INPUT = "h-9 rounded-lg border border-input bg-background px-2 text-sm";
+/** Campo nativo con el aspecto de `Input` de `@repo/ui` (los selectores en cascada y las tablas de rangos lo usan). */
+export const INPUT =
+  "field-control h-9 px-2 text-sm";
 
 /** Número escrito en un campo (acepta coma decimal); vacío = null. */
 export const num = (value: string) => {

@@ -16,7 +16,7 @@ import { cn } from "@repo/ui/utils";
 import { Link } from "@/shared/i18n/routing";
 import { NAV_SECTIONS } from "../config/nav-items";
 import type { NavEntry } from "../models/nav.types";
-import { activeEntryKey, entryIsActive, isActive } from "../utils/nav.utils";
+import { activeEntryKey, entryIsActive, leafIsActive } from "../utils/nav.utils";
 
 const rowBase =
   "group/row relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40";
@@ -133,7 +133,7 @@ function ExpandedEntry({
       <CollapsibleContent className='overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down'>
         <ul className='ml-[1.3rem] mt-0.5 flex flex-col gap-0.5 border-l border-border py-0.5 pl-2.5'>
           {items.map((leaf) => {
-            const leafActive = isActive(pathname, leaf.href);
+            const leafActive = leafIsActive(pathname, leaf);
             return (
               <li key={leaf.href}>
                 <Link
@@ -203,7 +203,7 @@ function CollapsedEntry({
           {label}
         </DropdownMenuLabel>
         {(entry.items ?? []).map((leaf) => {
-          const leafActive = isActive(pathname, leaf.href);
+          const leafActive = leafIsActive(pathname, leaf);
           return (
             <DropdownMenuItem key={leaf.href} asChild className='rounded-md px-2.5 py-1.5'>
               <Link

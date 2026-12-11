@@ -298,8 +298,8 @@ export const WarehouseForm = ({ warehouse }: { warehouse?: IWarehouse | null }) 
             </div>
             <div className='flex flex-wrap items-center gap-1.5'>
               <WarehouseTypeBadge type={values.warehouse_type} />
-              {isMain ? <span className='rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary'>{t("main")}</span> : null}
-              {!values.active ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{tCommon("inactive")}</span> : null}
+              {isMain ? <span className='rounded-md bg-primary/10 px-2 py-0.5 text-xs text-primary'>{t("main")}</span> : null}
+              {!values.active ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs'>{tCommon("inactive")}</span> : null}
             </div>
             <dl className='grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5'>
               <dt className='text-muted-foreground'>{tf("operation")}</dt>
@@ -333,7 +333,7 @@ export const WarehouseForm = ({ warehouse }: { warehouse?: IWarehouse | null }) 
           className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {isNew ? tf("create") : tCommon("save")}
         </Buttons>
       </ActionBar>

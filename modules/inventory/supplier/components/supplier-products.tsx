@@ -24,7 +24,7 @@ import {
 } from "@/app/[locale]/inventory/suppliers/actions";
 
 const marginTone = (margin?: number | null) =>
-  margin == null ? "" : margin < 0 ? "text-destructive" : margin < 20 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400";
+  margin == null ? "" : margin < 0 ? "text-destructive" : margin < 20 ? "text-warning" : "text-success";
 
 const ProductForm = ({
   supplier,
@@ -104,10 +104,10 @@ const ProductForm = ({
           onChange={(checked) => setValue("active", checked)} />
       </div>
       <div className='col-span-12 flex justify-end gap-2'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={onDone}>
+        <Buttons type='button' variant='outline' onClick={onDone}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {product ? tCommon("save") : t("add")}
         </Buttons>
       </div>
@@ -140,7 +140,7 @@ export const SupplierProducts = ({ supplier, products }: { supplier: ISupplier; 
   };
 
   const addButton = (
-    <Buttons type='button' className='rounded-full' onClick={() => setEditing({ open: true, product: null })}>
+    <Buttons type='button' onClick={() => setEditing({ open: true, product: null })}>
       <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
       {t("add")}
     </Buttons>

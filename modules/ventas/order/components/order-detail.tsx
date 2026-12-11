@@ -691,7 +691,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium text-foreground'>{t("fields.carrier")}</span>
               <select value={ship.carrier_id} onChange={(event) => setShip({ ...ship, carrier_id: event.target.value })}
-                className='h-10 rounded-lg border border-input bg-background px-3 text-sm'>
+                className='h-10 field-control px-3 text-sm'>
                 <option value=''>{td("ownDelivery")}</option>
                 {carriers.map((carrier) => (
                   <option key={carrier.id} value={String(carrier.id)}>{carrier.name}</option>
@@ -701,13 +701,13 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium text-foreground'>{t("fields.trackingNumber")}</span>
               <input value={ship.tracking} onChange={(event) => setShip({ ...ship, tracking: event.target.value })} maxLength={80}
-                required={Boolean(ship.carrier_id)} className='h-10 rounded-lg border border-input bg-background px-3 font-mono text-sm' />
+                required={Boolean(ship.carrier_id)} className='h-10 field-control px-3 font-mono text-sm' />
               <span className='text-xs text-muted-foreground'>{ship.carrier_id ? td("trackingRequired") : td("trackingOptional")}</span>
             </label>
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium text-foreground'>{td("shipNote")}</span>
               <textarea value={ship.note} onChange={(event) => setShip({ ...ship, note: event.target.value })} rows={2} maxLength={500}
-                className='rounded-lg border border-input bg-background px-3 py-2 text-sm' />
+                className='field-control px-3 py-2 text-sm' />
             </label>
             <div className='flex justify-end gap-2'>
               <Buttons type='button' variant='outline' onClick={() => setShipOpen(false)}>{tCommon("cancel")}</Buttons>

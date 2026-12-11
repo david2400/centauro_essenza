@@ -198,10 +198,10 @@ const VariantForm = ({
         <FormTextAreaField controller={{ control, name: "description" }} label={tForm("fields.description")} className='col-span-12' />
       </div>
       <div className='flex justify-end gap-2 border-t border-border pt-4'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={onCancel}>
+        <Buttons type='button' variant='outline' onClick={onCancel}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full px-6'>
+        <Buttons type='submit' loading={isSubmitting} className='px-6'>
           {variant ? tCommon("save") : tForm("create")}
         </Buttons>
       </div>
@@ -232,7 +232,7 @@ export const VariantsTab = ({
   // Remonta el asistente cuando el servidor devuelve otra matriz (tras guardar o refrescar).
   const matrixKey = useMemo(() => (generator ? JSON.stringify(generator.matrix) : ""), [generator]);
 
-  const skus = product.skus ?? [];
+  const skus = useMemo(() => product.skus ?? [], [product.skus]);
   const rows = useMemo<VariantRow[]>(
     () => variants.map((variant) => ({ ...variant, sku: skus.find((sku) => sku.variant_id === variant.id) })),
     [variants, skus],
@@ -330,7 +330,7 @@ export const VariantsTab = ({
   ];
 
   const addButton = (
-    <Buttons onClick={() => setModal({ open: true, variant: null })} className='rounded-full'>
+    <Buttons onClick={() => setModal({ open: true, variant: null })}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
       {tVariant("create")}
     </Buttons>

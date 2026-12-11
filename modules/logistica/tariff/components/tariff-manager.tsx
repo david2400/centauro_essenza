@@ -54,15 +54,15 @@ export const TariffManager = ({ cards: initialCards, zones: initialZones, gaps: 
     <section className='flex w-full flex-col gap-6'>
       <PageHeader title={t("title")} description={t("description")} icon={HiOutlineTruck} eyebrow={t("eyebrow")} />
       <Tabs defaultValue='cards' className='w-full'>
-        <TabsList className='h-auto max-w-full justify-start overflow-x-auto'>
-          <TabsTrigger className='flex-none whitespace-nowrap px-4' value='cards'>{t("tabs.cards", { count: cards.length })}</TabsTrigger>
-          <TabsTrigger className='flex-none whitespace-nowrap px-4' value='zones'>{t("tabs.zones", { count: zones.length })}</TabsTrigger>
-          <TabsTrigger className='flex-none whitespace-nowrap px-4' value='simulator'>{t("tabs.simulator")}</TabsTrigger>
-          <TabsTrigger className='flex-none whitespace-nowrap px-4' value='gaps'>
+        <TabsList className='h-auto max-w-full justify-start overflow-x-auto rounded-xl border-border bg-muted/50 p-1 shadow-none backdrop-blur-none'>
+          <TabsTrigger className='flex-none whitespace-nowrap rounded-lg px-4 data-[state=active]:translate-y-0 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-[0_1px_2px_hsl(var(--foreground)/0.06)]' value='cards'>{t("tabs.cards", { count: cards.length })}</TabsTrigger>
+          <TabsTrigger className='flex-none whitespace-nowrap rounded-lg px-4 data-[state=active]:translate-y-0 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-[0_1px_2px_hsl(var(--foreground)/0.06)]' value='zones'>{t("tabs.zones", { count: zones.length })}</TabsTrigger>
+          <TabsTrigger className='flex-none whitespace-nowrap rounded-lg px-4 data-[state=active]:translate-y-0 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-[0_1px_2px_hsl(var(--foreground)/0.06)]' value='simulator'>{t("tabs.simulator")}</TabsTrigger>
+          <TabsTrigger className='flex-none whitespace-nowrap rounded-lg px-4 data-[state=active]:translate-y-0 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-[0_1px_2px_hsl(var(--foreground)/0.06)]' value='gaps'>
             {t("tabs.gaps")}
-            {gaps.length > 0 ? <Badge variant='destructive' className='ml-2'>{gaps.length}</Badge> : null}
+            {gaps.length > 0 ? <Badge variant='destructive' className='ml-1 h-5 min-w-5 justify-center px-1.5'>{gaps.length}</Badge> : null}
           </TabsTrigger>
-          <TabsTrigger className='flex-none whitespace-nowrap px-4' value='history'>{t("tabs.history")}</TabsTrigger>
+          <TabsTrigger className='flex-none whitespace-nowrap rounded-lg px-4 data-[state=active]:translate-y-0 data-[state=active]:border-border data-[state=active]:bg-card data-[state=active]:shadow-[0_1px_2px_hsl(var(--foreground)/0.06)]' value='history'>{t("tabs.history")}</TabsTrigger>
         </TabsList>
 
         <TabsContent value='cards' className='mt-4'>
@@ -101,7 +101,7 @@ export const TariffManager = ({ cards: initialCards, zones: initialZones, gaps: 
                       <td className='px-4 py-2 text-right tabular-nums'>{formatNumber(gap.misses)}</td>
                       <td className='px-4 py-2'>{formatApiDate(gap.last_at)}</td>
                       <td className='px-4 py-2 text-right'>
-                        <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={() => void dismiss(gap)}>
+                        <Buttons type='button' variant='outline' size='sm' onClick={() => void dismiss(gap)}>
                           {t("gaps.dismiss")}
                         </Buttons>
                       </td>

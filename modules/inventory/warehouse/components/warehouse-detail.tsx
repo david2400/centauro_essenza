@@ -62,7 +62,7 @@ const Card = ({ icon: Icon, title, children, className }: { icon: IconType; titl
 const Flag = ({ on, label }: { on: boolean; label: string }) => (
   <li className='flex items-center justify-between gap-2 text-sm'>
     <span>{label}</span>
-    <span className={cn("rounded-full px-2 py-0.5 text-xs", on ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground")}>
+    <span className={cn("rounded-md px-2 py-0.5 text-xs", on ? "bg-success/10 text-success" : "bg-muted text-muted-foreground")}>
       {on ? "✓" : "—"}
     </span>
   </li>
@@ -115,19 +115,19 @@ export const WarehouseDetail = ({
             {warehouse.is_main ? <Badge variant='secondary'>{t("main")}</Badge> : null}
             {warehouse.active === false ? <Badge variant='outline'>{tCommon("inactive")}</Badge> : null}
             {canBeMain ? (
-              <Buttons type='button' variant='outline' className='rounded-full' loading={working} onClick={() => setMain(warehouse)}>
+              <Buttons type='button' variant='outline' loading={working} onClick={() => setMain(warehouse)}>
                 <HiOutlineStar className='h-4 w-4' aria-hidden='true' />
                 {tActions("makeMain")}
               </Buttons>
             ) : null}
             {!warehouse.is_main ? (
               warehouse.active === false ? (
-                <Buttons type='button' variant='outline' className='rounded-full' loading={working} onClick={() => setActive(warehouse, true)}>
+                <Buttons type='button' variant='outline' loading={working} onClick={() => setActive(warehouse, true)}>
                   <HiOutlineCheckCircle className='h-4 w-4' aria-hidden='true' />
                   {tActions("activate")}
                 </Buttons>
               ) : (
-                <Buttons type='button' variant='ghost' className='rounded-full' loading={working} onClick={() => setActive(warehouse, false)}>
+                <Buttons type='button' variant='ghost' loading={working} onClick={() => setActive(warehouse, false)}>
                   <HiOutlinePauseCircle className='h-4 w-4' aria-hidden='true' />
                   {tActions("deactivate")}
                 </Buttons>
@@ -262,7 +262,7 @@ export const WarehouseDetail = ({
                 return (
                   <li key={move.id} className='flex items-center gap-3 py-2 text-sm'>
                     <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                      incoming ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-rose-500/10 text-rose-700 dark:text-rose-400")}>
+                      incoming ? "bg-success/10 text-success" : "bg-rose-500/10 text-rose-700 dark:text-rose-400")}>
                       {incoming ? <HiOutlineArrowDownTray className='h-4 w-4' aria-hidden='true' /> : <HiOutlineArrowUpTray className='h-4 w-4' aria-hidden='true' />}
                     </span>
                     <div className='min-w-0 flex-1'>
@@ -277,7 +277,7 @@ export const WarehouseDetail = ({
                       </p>
                     </div>
                     <div className='shrink-0 text-right'>
-                      <p className={cn("font-semibold tabular-nums", incoming ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400")}>
+                      <p className={cn("font-semibold tabular-nums", incoming ? "text-success" : "text-rose-700 dark:text-rose-400")}>
                         {incoming ? "+" : "−"}
                         {formatNumber(move.quantity ?? 0)}
                       </p>

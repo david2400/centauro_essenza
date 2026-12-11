@@ -139,7 +139,7 @@ export const SellerDetail = ({ seller, access, account, bankAccount, banks = [] 
               </Link>
             ) : null}
             {allowed.map((action) => (
-              <Buttons key={action} type='button' size='sm' className='rounded-full'
+              <Buttons key={action} type='button' size='sm'
                 variant={DANGER.includes(action) ? "outline" : "default"} loading={busy === action} disabled={busy != null}
                 onClick={() => void run(action)}>
                 {tActions(`${action}.label`)}
@@ -150,8 +150,8 @@ export const SellerDetail = ({ seller, access, account, bankAccount, banks = [] 
       />
 
       {seller.status_reason && ["CHANGES_REQUESTED", "SUSPENDED", "CLOSED"].includes(seller.status) ? (
-        <div role='status' className='flex items-start gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm'>
-          <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-600' aria-hidden='true' />
+        <div role='status' className='flex items-start gap-3 rounded-2xl border border-warning/30 bg-warning/5 p-4 text-sm'>
+          <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-warning' aria-hidden='true' />
           <div>
             <p className='font-medium text-foreground'>{td("statusReason")}</p>
             <p className='whitespace-pre-line text-muted-foreground'>{seller.status_reason}</p>
@@ -165,7 +165,7 @@ export const SellerDetail = ({ seller, access, account, bankAccount, banks = [] 
           title={seller.status === "IN_REVIEW" ? td("readinessApproval") : td("readinessSubmit")}
           hint={missing.length === 0 ? td("readinessOk") : td("readinessHint")}>
           {missing.length === 0 ? (
-            <p className='col-span-12 flex items-center gap-2 text-sm text-emerald-700 dark:text-emerald-400'>
+            <p className='col-span-12 flex items-center gap-2 text-sm text-success'>
               <HiOutlineCheckCircle className='h-5 w-5' aria-hidden='true' />
               {td("readinessOk")}
             </p>
@@ -173,7 +173,7 @@ export const SellerDetail = ({ seller, access, account, bankAccount, banks = [] 
             <ul className='col-span-12 grid gap-2 sm:grid-cols-2'>
               {missing.map((code) => (
                 <li key={code} className='flex items-start gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2 text-sm'>
-                  <HiOutlineXCircle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600' aria-hidden='true' />
+                  <HiOutlineXCircle className='mt-0.5 h-4 w-4 shrink-0 text-warning' aria-hidden='true' />
                   <span>{missingLabel(code, td, (kind) => td(`documentKinds.${kind}` as never))}</span>
                 </li>
               ))}
@@ -309,7 +309,7 @@ const SellerDocuments = ({ seller, access }: { seller: ISellerDetail; access: IM
     <SectionCard id='seller-documents' icon={HiOutlineDocumentText} title={td("title")}
       hint={seller.required_documents.length ? td("required", { list: seller.required_documents.map((k) => tKinds(k as never)).join(", ") }) : td("noneRequired")}
       actions={seller.documents.some((doc) => doc.superseded) ? (
-        <Buttons type='button' size='sm' variant='ghost' className='rounded-full' onClick={() => setShowHistory((value) => !value)}>
+        <Buttons type='button' size='sm' variant='ghost' onClick={() => setShowHistory((value) => !value)}>
           {showHistory ? td("hideHistory") : td("showHistory")}
         </Buttons>
       ) : undefined}
@@ -319,7 +319,7 @@ const SellerDocuments = ({ seller, access }: { seller: ISellerDetail; access: IM
           <label className='grid gap-1 text-sm'>
             <span className='font-medium'>{td("kind")}</span>
             <select value={kind} onChange={(event) => setKind(event.target.value)}
-              className='h-9 rounded-lg border border-input bg-background px-2 text-sm'>
+              className='h-9 field-control px-2 text-sm'>
               {DOCUMENT_KINDS.map((value) => <option key={value} value={value}>{tKinds(value)}</option>)}
             </select>
           </label>
@@ -327,9 +327,9 @@ const SellerDocuments = ({ seller, access }: { seller: ISellerDetail; access: IM
             <span className='font-medium'>{td("file")}</span>
             <input type='file' accept='application/pdf,image/png,image/jpeg'
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
-              className='text-sm file:mr-3 file:rounded-full file:border-0 file:bg-muted file:px-3 file:py-1.5' />
+              className='text-sm file:mr-3 file:rounded-md file:border-0 file:bg-muted file:px-3 file:py-1.5' />
           </label>
-          <Buttons type='button' size='sm' className='rounded-full' disabled={!file} loading={uploading} onClick={() => void upload()}>
+          <Buttons type='button' size='sm' disabled={!file} loading={uploading} onClick={() => void upload()}>
             {td("upload")}
           </Buttons>
           <p className='w-full text-xs text-muted-foreground'>{td("uploadHint")}</p>
@@ -357,12 +357,12 @@ const SellerDocuments = ({ seller, access }: { seller: ISellerDetail; access: IM
                   {td("download")}
                 </a>
                 {canReview && !doc.superseded && doc.review_status !== "ACCEPTED" ? (
-                  <Buttons type='button' size='sm' className='rounded-full' onClick={() => void review(doc.id, "ACCEPTED", doc.file_name)}>
+                  <Buttons type='button' size='sm' onClick={() => void review(doc.id, "ACCEPTED", doc.file_name)}>
                     {td("accept")}
                   </Buttons>
                 ) : null}
                 {canReview && !doc.superseded && doc.review_status !== "REJECTED" ? (
-                  <Buttons type='button' size='sm' variant='outline' className='rounded-full' onClick={() => void review(doc.id, "REJECTED", doc.file_name)}>
+                  <Buttons type='button' size='sm' variant='outline' onClick={() => void review(doc.id, "REJECTED", doc.file_name)}>
                     {td("reject")}
                   </Buttons>
                 ) : null}
@@ -398,7 +398,7 @@ const SellerHistory = ({ sellerId }: { sellerId: number }) => {
   return (
     <SectionCard id='seller-history' icon={HiOutlineClock} title={th("title")} hint={th("hint")}
       actions={
-        <Buttons type='button' size='sm' variant='outline' className='rounded-full' loading={loading} onClick={() => void load()}>
+        <Buttons type='button' size='sm' variant='outline' loading={loading} onClick={() => void load()}>
           {events ? th("reload") : th("load")}
         </Buttons>
       }

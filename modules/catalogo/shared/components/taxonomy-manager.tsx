@@ -230,7 +230,7 @@ export function TaxonomyManager<T extends TaxonomyItem>({
   );
 
   const createButton = (
-    <Buttons onClick={() => setModal({ open: true, item: null })} className='rounded-full'>
+    <Buttons onClick={() => setModal({ open: true, item: null })}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
       {t("create")}
     </Buttons>

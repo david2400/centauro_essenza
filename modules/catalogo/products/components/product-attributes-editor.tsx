@@ -422,7 +422,7 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
         />
         <div className='col-span-12 md:col-span-6'>
       {missing.length > 0 ? (
-        <div className='flex gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-sm' role='status'>
+        <div className='flex gap-2 rounded-xl border border-warning/40 bg-warning/10 p-3 text-sm' role='status'>
           <HiOutlineExclamationTriangle className='mt-0.5 h-4 w-4 shrink-0' aria-hidden='true' />
           <div>
             <p className='font-semibold'>{published ? t("missingPublished") : t("missingDraft")}</p>
@@ -430,7 +430,7 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
           </div>
         </div>
       ) : template ? (
-        <p className='flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-800 dark:text-emerald-300'>
+        <p className='flex items-center gap-2 rounded-xl border border-success/30 bg-success/10 p-3 text-sm text-success'>
           <HiOutlineCheckCircle className='h-4 w-4' aria-hidden='true' />
           {t("complete")}
         </p>
@@ -454,7 +454,7 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
                 type='button'
                 variant='ghost'
                 size='sm'
-                className='rounded-full'
+               
                 onClick={() => addRows(suggestions.map((item) => item.id as number))}>
                 {t("addAll")}
               </Buttons>
@@ -465,7 +465,7 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
                   key={item.id}
                   type='button'
                   onClick={() => addRows([item.id as number])}
-                  className='inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1 text-sm text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+                  className='inline-flex items-center gap-1 rounded-lg border border-border bg-card px-3 py-1 text-sm text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
                   <HiOutlinePlus className='h-3.5 w-3.5' aria-hidden='true' />
                   {item.name ?? item.code}
                 </button>
@@ -562,7 +562,7 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
                     type='button'
                     variant='ghost'
                     size='icon'
-                    className='justify-self-end rounded-full'
+                    className='justify-self-end'
                     disabled={required}
                     title={required ? t("requiredLocked") : t("removeAttribute", { name })}
                     aria-label={t("removeAttribute", { name })}
@@ -671,11 +671,11 @@ export const ProductAttributesEditor = ({ productId, templates, attributes, hand
           )
         }>
         {handleClose ? (
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={handleClose}>
+          <Buttons type='button' variant='outline' onClick={handleClose}>
             {tCommon("cancel")}
           </Buttons>
         ) : null}
-        <Buttons type='button' loading={saving} className='rounded-full px-6' onClick={save}>
+        <Buttons type='button' loading={saving} className='px-6' onClick={save}>
           {tCommon("save")}
         </Buttons>
       </ActionBar>

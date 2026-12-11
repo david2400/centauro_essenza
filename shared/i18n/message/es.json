@@ -5242,7 +5242,7 @@
         "otherMethods": "Otros medios (vouchers, transferencias)",
         "expectedValue": "Esperado {amount}",
         "notes": "Observaciones",
-        "pendingWarning": "Hay {count} pagos pendientes en el turno: no suman al arqueo.",
+        "pendingWarning": "{count, plural, one {Hay # pago pendiente en el turno: no suma} other {Hay # pagos pendientes en el turno: no suman}} al arqueo.",
         "confirmClose": "Cerrar turno",
         "closed": "Turno cerrado",
         "noDifference": "Sin diferencias",
@@ -5266,7 +5266,14 @@
         "outHintBlind": "La salida no puede superar el efectivo en la caja.",
         "overLimit": "El efectivo supera el tope de la caja ({limit}): haz un retiro a bóveda.",
         "toleranceExceeded": "La diferencia supera la tolerancia de {tolerance}: explica el motivo en las notas.",
-        "withdraw": "Registrar retiro"
+        "withdraw": "Registrar retiro",
+        "cashCountHint": "Escribe cuántos billetes y monedas hay de cada valor; el total se suma solo.",
+        "otherMethodsHint": "Lo que muestran el datáfono y los extractos de transferencias.",
+        "closeDetails": "Responsable y observaciones",
+        "denomsTotal": "Total en billetes y monedas",
+        "reasonPlaceholder": "Ej.: retiro a bóveda, base adicional",
+        "notesPlaceholder": "Motivo de la diferencia u otros detalles",
+        "irreversible": "El cierre no se puede deshacer."
       },
       "pos": {
         "title": "Punto de venta",
@@ -6702,5 +6709,11 @@
     },
     "brandTagline": "Panel de administración",
     "breadcrumb": "Ruta de navegación"
+  },
+  "ErrorState": {
+    "title": "No pudimos cargar esta sección",
+    "description": "Ocurrió un problema al obtener la información. Puedes reintentar; si persiste, avisa al equipo de soporte.",
+    "reference": "Código de referencia: {code}",
+    "retry": "Reintentar"
   }
 }

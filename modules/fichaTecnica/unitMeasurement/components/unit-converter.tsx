@@ -8,7 +8,7 @@ import { HiOutlineArrowsRightLeft } from "react-icons/hi2";
 import { convertUnit, formatQuantity, unitByCode, UNIT_DIMENSIONS, type IUnit } from "@/shared/units/units";
 
 const selectClass =
-  "h-10 w-full rounded-md border border-gray-300 bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800";
+  "field-control h-10 w-full px-3 text-sm";
 
 /** Convertidor rápido entre unidades de la misma magnitud (cálculo local con los factores). */
 export const UnitConverter = ({ units }: { units: IUnit[] }) => {

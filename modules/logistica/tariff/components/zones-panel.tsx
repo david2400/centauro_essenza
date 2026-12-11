@@ -6,11 +6,12 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@repo/ui/badges/scenes/badge";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { Switch } from "@repo/ui/switches/scenes/switch";
 import { HiOutlineMapPin, HiOutlinePlus, HiXMark } from "react-icons/hi2";
 import { confirm, notify } from "@/components/notifications";
 import { delete_tariff_zone_action, save_tariff_zone_action } from "@/server/domains/shipping_logistics/tariffs/actions";
 import type { TariffPlaceDto, TariffZoneDto } from "@/server/domains/shipping_logistics/tariffs/types";
-import { INPUT } from "../utils";
 import { PlacePicker } from "./place-picker";
 
 type Draft = { code: string; name: string; description: string; active: boolean; places: TariffPlaceDto[] };
@@ -84,22 +85,22 @@ export const ZonesPanel = ({ zones, onChange }: { zones: TariffZoneDto[]; onChan
           <div className='flex flex-wrap items-end gap-3'>
             <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
               {t("code")}
-              <input value={draft.code} required maxLength={30} onChange={(e) => setDraft({ ...draft, code: e.target.value.toUpperCase() })}
-                placeholder='ESPECIAL' className={`${INPUT} w-40 uppercase`} />
+              <Input value={draft.code} required maxLength={30} onChange={(e) => setDraft({ ...draft, code: e.target.value.toUpperCase() })}
+                placeholder='ESPECIAL' autoFocus className='h-9 w-40 px-3 font-mono uppercase md:text-sm' />
             </label>
             <label className='grid flex-1 gap-1 text-xs font-medium text-muted-foreground'>
               {t("name")}
-              <input value={draft.name} required maxLength={120} onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-                placeholder={t("namePlaceholder")} className={`${INPUT} min-w-56`} />
+              <Input value={draft.name} required maxLength={120} onChange={(e) => setDraft({ ...draft, name: e.target.value })}
+                placeholder={t("namePlaceholder")} className='h-9 min-w-56 px-3 md:text-sm' />
             </label>
             <label className='flex h-9 items-center gap-2 text-sm'>
-              <input type='checkbox' checked={draft.active} onChange={(e) => setDraft({ ...draft, active: e.target.checked })} className='h-4 w-4' />
+              <Switch checked={draft.active} onCheckedChange={(active) => setDraft({ ...draft, active })} />
               {tCommon("active")}
             </label>
           </div>
           <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
             {t("description")}
-            <input value={draft.description} maxLength={300} onChange={(e) => setDraft({ ...draft, description: e.target.value })} className={INPUT} />
+            <Input value={draft.description} maxLength={300} onChange={(e) => setDraft({ ...draft, description: e.target.value })} className='h-9 px-3 md:text-sm' />
           </label>
           <div className='grid gap-2'>
             <span className='text-xs font-medium text-muted-foreground'>{t("places", { count: draft.places.length })}</span>
@@ -109,10 +110,10 @@ export const ZonesPanel = ({ zones, onChange }: { zones: TariffZoneDto[]; onChan
             ) : (
               <ul className='flex flex-wrap gap-2'>
                 {draft.places.map((place) => (
-                  <li key={keyOf(place)} className='flex items-center gap-1 rounded-full border border-border bg-muted/40 py-1 pl-3 pr-1 text-xs'>
+                  <li key={keyOf(place)} className='flex items-center gap-1 rounded-lg border border-border bg-muted/40 py-1 pl-2.5 pr-1 text-xs'>
                     <HiOutlineMapPin className='h-3.5 w-3.5 text-muted-foreground' aria-hidden='true' />
                     {place.label ?? keyOf(place)}
-                    <button type='button' className='rounded-full p-1 hover:bg-muted' aria-label={t("removePlace", { place: place.label ?? "" })}
+                    <button type='button' className='rounded-md p-1 text-muted-foreground hover:bg-muted hover:text-foreground' aria-label={t("removePlace", { place: place.label ?? "" })}
                       onClick={() => setDraft((d) => ({ ...d, places: d.places.filter((p) => keyOf(p) !== keyOf(place)) }))}>
                       <HiXMark className='h-3.5 w-3.5' aria-hidden='true' />
                     </button>
@@ -122,13 +123,13 @@ export const ZonesPanel = ({ zones, onChange }: { zones: TariffZoneDto[]; onChan
             )}
           </div>
           <div className='flex justify-end gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setEditingId(null)}>{tCommon("cancel")}</Buttons>
-            <Buttons type='submit' className='rounded-full' loading={busy}>{tCommon("save")}</Buttons>
+            <Buttons type='button' variant='outline' onClick={() => setEditingId(null)}>{tCommon("cancel")}</Buttons>
+            <Buttons type='submit' loading={busy}>{tCommon("save")}</Buttons>
           </div>
         </form>
       ) : (
         <div>
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={() => start()}>
+          <Buttons type='button' variant='outline' onClick={() => start()}>
             <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
             {t("new")}
           </Buttons>
@@ -152,8 +153,8 @@ export const ZonesPanel = ({ zones, onChange }: { zones: TariffZoneDto[]; onChan
                 <p className='mt-1 text-xs text-muted-foreground'>{t("usedBy", { count: zone.rates_count })}</p>
               </div>
               <div className='flex gap-2'>
-                <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={() => start(zone)}>{tCommon("edit")}</Buttons>
-                <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={() => void remove(zone)}>{tCommon("delete")}</Buttons>
+                <Buttons type='button' variant='outline' size='sm' onClick={() => start(zone)}>{tCommon("edit")}</Buttons>
+                <Buttons type='button' variant='outline' size='sm' onClick={() => void remove(zone)}>{tCommon("delete")}</Buttons>
               </div>
             </li>
           ))}

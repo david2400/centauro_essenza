@@ -151,13 +151,12 @@ export const OrderPayments = ({ data, methods: allMethods, thirdParty = false }:
             <Buttons
               type='button'
               variant='outline'
-              className='rounded-full'
               disabled={syncing != null}
               onClick={() => pendingGateway.forEach((payment) => void start(payment, "sync"))}>
               {to("syncAll")}
             </Buttons>
           ) : null}
-          <Buttons type='button' className='rounded-full' disabled={!canCollect} onClick={() => setRegistering(true)}>
+          <Buttons type='button' disabled={!canCollect} onClick={() => setRegistering(true)}>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {to("collect")}
           </Buttons>
@@ -195,11 +194,11 @@ export const OrderPayments = ({ data, methods: allMethods, thirdParty = false }:
           aria-valuenow={Math.min(100, Math.round(((data.paid_amount ?? 0) / (data.order_total ?? 1)) * 100))}>
           <div className='flex h-full'>
             <div
-              className='h-full bg-emerald-500'
+              className='h-full bg-success'
               style={{ width: `${Math.min(100, ((data.paid_amount ?? 0) / (data.order_total ?? 1)) * 100)}%` }}
             />
             <div
-              className='h-full bg-amber-400'
+              className='h-full bg-warning'
               style={{ width: `${Math.min(100, ((data.pending_amount ?? 0) / (data.order_total ?? 1)) * 100)}%` }}
             />
           </div>

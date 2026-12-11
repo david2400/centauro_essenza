@@ -257,6 +257,14 @@ body {
   transform: none;
 }
 
+/* El valor o el texto de ayuda de un Select se recorta en una línea: en columnas angostas no debe partirse. */
+[data-slot='select-trigger'] > [data-slot='select-value'] {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Card y Panel de @repo/ui: superficie del panel (sin sombra de color ni desenfoque, radio sobrio). */
 [data-slot='card'],
 [data-slot='panel'] {
@@ -319,5 +327,33 @@ td,
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[grid-progress"] {
     animation: none;
+  }
+}
+/*
+ * Campo nativo (input, select, textarea) con el mismo aspecto que `Input` de @repo/ui.
+ * Se usa donde un componente por celda sería pesado (tablas de edición) o donde Radix no aplica
+ * (selects con opción vacía, input file, fecha). Uso: className='field-control h-9 px-3 text-sm'.
+ */
+@utility field-control {
+  border-radius: var(--radius-control);
+  border-width: 1px;
+  border-color: hsl(var(--input));
+  background-color: hsl(var(--card));
+  transition-property: border-color, box-shadow;
+  transition-duration: 150ms;
+  &:hover:not(:disabled):not(:focus-visible) {
+    border-color: hsl(var(--foreground) / 0.2);
+  }
+  &:focus-visible {
+    outline: none;
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.25);
+  }
+  &[aria-invalid='true'] {
+    border-color: hsl(var(--destructive));
+  }
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
   }
 }

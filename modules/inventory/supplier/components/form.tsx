@@ -314,7 +314,7 @@ export const SupplierForm = ({ supplier }: { supplier?: ISupplier | null }) => {
             {contacts.fields.length === 0 ? (
               <EmptyBlock icon={HiOutlineUserGroup} title={tf("noContacts")} description={tf("noContactsHint")}
                 action={
-                  <Buttons type='button' variant='outline' className='rounded-full'
+                  <Buttons type='button' variant='outline'
                     onClick={() => contacts.append({ name: "", position: "", area: "VENTAS", phone: "", email: "", primary: true })}>
                     <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                     {tf("addContact")}
@@ -364,7 +364,7 @@ export const SupplierForm = ({ supplier }: { supplier?: ISupplier | null }) => {
                 })}
                 {errors.contacts?.message ? <p role='alert' className='text-sm text-destructive'>{errors.contacts.message}</p> : null}
                 {contacts.fields.length < 20 ? (
-                  <Buttons type='button' variant='outline' className='w-fit rounded-full'
+                  <Buttons type='button' variant='outline' className='w-fit'
                     onClick={() => contacts.append({ name: "", position: "", area: "VENTAS", phone: "", email: "", primary: false })}>
                     <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                     {tf("addContact")}
@@ -470,8 +470,8 @@ export const SupplierForm = ({ supplier }: { supplier?: ISupplier | null }) => {
             </dl>
             {values.great_contributor || values.self_retainer ? (
               <div className='flex flex-wrap gap-1.5'>
-                {values.great_contributor ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{t("fields.greatContributor")}</span> : null}
-                {values.self_retainer ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{t("fields.selfRetainer")}</span> : null}
+                {values.great_contributor ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs'>{t("fields.greatContributor")}</span> : null}
+                {values.self_retainer ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs'>{t("fields.selfRetainer")}</span> : null}
               </div>
             ) : null}
           </section>
@@ -492,7 +492,7 @@ export const SupplierForm = ({ supplier }: { supplier?: ISupplier | null }) => {
           className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {isNew ? null : <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />}
           {isNew ? tf("create") : tCommon("save")}
         </Buttons>

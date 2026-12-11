@@ -12,7 +12,7 @@ import {
 } from "@repo/ui/breadcrumbs/scenes/breadcrumb";
 import { Link, usePathname } from "@/shared/i18n/routing";
 import { NAV_SECTIONS } from "../config/nav-items";
-import { isActive } from "../utils/nav.utils";
+import { isActive, leafIsActive } from "../utils/nav.utils";
 
 const separator = (
   <BreadcrumbSeparator>
@@ -36,7 +36,7 @@ export function NavBreadcrumbs() {
         leaf = { label: t(`groups.${entry.key}`), href: entry.href, exact: pathname === entry.href };
       }
       for (const item of entry.items ?? []) {
-        if (isActive(pathname, item.href)) {
+        if (leafIsActive(pathname, item)) {
           group = t(`groups.${entry.key}`);
           leaf = { label: t(`items.${entry.key}.${item.key}`), href: item.href, exact: pathname === item.href };
         }

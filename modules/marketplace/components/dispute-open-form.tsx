@@ -59,28 +59,28 @@ export const DisputeOpenForm = ({ order }: { order: IOrderInfo }) => {
         <label className='col-span-12 grid gap-1.5 text-sm md:col-span-6'>
           <span className='font-medium'>{t("fields.reason")}</span>
           <select value={form.reason} onChange={(event) => setForm({ ...form, reason: event.target.value as DisputeReason })}
-            className='h-10 rounded-lg border border-input bg-background px-3 text-sm'>
+            className='h-10 field-control px-3 text-sm'>
             {DISPUTE_REASONS.map((reason) => <option key={reason} value={reason}>{tReason(reason)}</option>)}
           </select>
         </label>
         <label className='col-span-12 grid gap-1.5 text-sm md:col-span-6'>
           <span className='font-medium'>{t("fields.claimed")}</span>
           <input inputMode='decimal' value={form.claimed} onChange={(event) => setForm({ ...form, claimed: event.target.value })}
-            placeholder={t("form.claimedPlaceholder")} className='h-10 rounded-lg border border-input bg-background px-3 text-sm tabular-nums' />
+            placeholder={t("form.claimedPlaceholder")} className='h-10 field-control px-3 text-sm tabular-nums' />
         </label>
         <label className='col-span-12 grid gap-1.5 text-sm'>
           <span className='font-medium'>{t("fields.description")}</span>
           <textarea required minLength={10} maxLength={1000} rows={4} value={form.description}
             onChange={(event) => setForm({ ...form, description: event.target.value })}
             placeholder={t("form.descriptionPlaceholder", { customer: order.customerName ?? "—" })}
-            className='rounded-lg border border-input bg-background px-3 py-2 text-sm' />
+            className='field-control px-3 py-2 text-sm' />
         </label>
       </SectionCard>
       <ActionBar message={error ?? undefined}>
         <Link href={`/ventas/orders/${order.id}`} className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' className='rounded-full' loading={busy}>{t("open")}</Buttons>
+        <Buttons type='submit' loading={busy}>{t("open")}</Buttons>
       </ActionBar>
     </form>
   );

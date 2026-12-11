@@ -94,7 +94,7 @@ export function SkuLookupField<TValues extends FieldValues>({
             <span
               className={cn(
                 "shrink-0 rounded-full px-2 py-0.5 text-xs tabular-nums",
-                available > 0 ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300" : "bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300",
+                available > 0 ? "bg-success/10 text-success" : "bg-destructive/10 text-destructive",
               )}>
               {t("available", { count: formatNumber(available) })}
             </span>

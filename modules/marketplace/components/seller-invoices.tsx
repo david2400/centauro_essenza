@@ -57,9 +57,9 @@ export const SellerInvoices = ({ preview: initial, canManage }: { preview: Selle
           <div className='flex flex-wrap items-center gap-2'>
             <input type='month' value={preview.period} aria-label={t("period")}
               onChange={(e) => e.target.value && router.push(`${BILLING_HREF}/invoices?period=${e.target.value}`)}
-              className='h-10 rounded-lg border border-input bg-background px-3 text-sm' />
+              className='h-10 field-control px-3 text-sm' />
             {canManage ? (
-              <Buttons type='button' className='rounded-full' loading={busy} disabled={!preview.closed || preview.to_invoice === 0}
+              <Buttons type='button' loading={busy} disabled={!preview.closed || preview.to_invoice === 0}
                 onClick={() => void issue(null)}>
                 {t("issueAll", { count: preview.to_invoice })}
               </Buttons>
@@ -114,7 +114,7 @@ export const SellerInvoices = ({ preview: initial, canManage }: { preview: Selle
                           {s.invoice.detail ? <p className='text-xs text-muted-foreground'>{s.invoice.detail}</p> : null}
                         </div>
                       ) : canManage && preview.closed && s.total > 0 ? (
-                        <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs' loading={busy}
+                        <Buttons type='button' variant='outline' className='h-8 px-3 text-xs' loading={busy}
                           disabled={s.missing.length > 0} onClick={() => void issue([s.seller_id])}>{t("issueOne")}</Buttons>
                       ) : <span className='text-xs text-muted-foreground'>—</span>}
                     </td>

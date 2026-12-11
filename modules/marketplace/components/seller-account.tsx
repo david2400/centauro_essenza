@@ -64,7 +64,7 @@ export const SellerAccount = ({ sellerId, account: initial, access }: { sellerId
   // Saldo negativo: la tienda le debe al vendedor (ventas en consignación cobradas por la tienda).
   const payable = account.balance < 0 ? -account.balance : 0;
   const kpis: [string, number, string?][] = [
-    payable > 0 ? [t("payable"), payable, "text-amber-600"] : [t("balance"), account.balance, account.balance > 0 ? "text-foreground" : "text-emerald-600"],
+    payable > 0 ? [t("payable"), payable, "text-warning"] : [t("balance"), account.balance, account.balance > 0 ? "text-foreground" : "text-success"],
     [t("overdue"), account.overdue, account.overdue > 0 ? "text-destructive" : undefined],
     [t("interest"), account.late_interest_estimate],
     [t("pending"), account.pending_commissions],
@@ -75,15 +75,15 @@ export const SellerAccount = ({ sellerId, account: initial, access }: { sellerId
       actions={
         <div className='flex flex-wrap gap-2'>
           {access.billingManage ? (
-            <Buttons type='button' size='sm' className='rounded-full' onClick={() => open("payment")}>{t("registerPayment")}</Buttons>
+            <Buttons type='button' size='sm' onClick={() => open("payment")}>{t("registerPayment")}</Buttons>
           ) : null}
           {access.billingManage && payable > 0 ? (
-            <Buttons type='button' size='sm' variant='outline' className='rounded-full' onClick={() => open("settlement")}>
+            <Buttons type='button' size='sm' variant='outline' onClick={() => open("settlement")}>
               {t("registerSettlement")}
             </Buttons>
           ) : null}
           {access.billingAdjust ? (
-            <Buttons type='button' size='sm' variant='outline' className='rounded-full' onClick={() => open("adjustment")}>{t("adjust")}</Buttons>
+            <Buttons type='button' size='sm' variant='outline' onClick={() => open("adjustment")}>{t("adjust")}</Buttons>
           ) : null}
         </div>
       }
@@ -107,7 +107,7 @@ export const SellerAccount = ({ sellerId, account: initial, access }: { sellerId
             <label className='grid gap-1 text-sm'>
               <span className='font-medium'>{t("direction")}</span>
               <select value={form.sign} onChange={(event) => setForm({ ...form, sign: event.target.value })}
-                className='h-9 rounded-lg border border-input bg-background px-2 text-sm'>
+                className='h-9 field-control px-2 text-sm'>
                 <option value='+'>{t("charge")}</option>
                 <option value='-'>{t("credit")}</option>
               </select>
@@ -116,23 +116,23 @@ export const SellerAccount = ({ sellerId, account: initial, access }: { sellerId
           <label className='grid gap-1 text-sm'>
             <span className='font-medium'>{t("amount", { currency: account.currency })}</span>
             <input inputMode='decimal' value={form.amount} onChange={(event) => setForm({ ...form, amount: event.target.value })}
-              className='h-9 rounded-lg border border-input bg-background px-3 text-sm tabular-nums' />
+              className='h-9 field-control px-3 text-sm tabular-nums' />
           </label>
           {mode === "payment" || mode === "settlement" ? (
             <label className='grid gap-1 text-sm'>
               <span className='font-medium'>{t("reference")}</span>
               <input value={form.reference} maxLength={80} onChange={(event) => setForm({ ...form, reference: event.target.value })}
-                placeholder={t("referencePlaceholder")} className='h-9 rounded-lg border border-input bg-background px-3 text-sm' />
+                placeholder={t("referencePlaceholder")} className='h-9 field-control px-3 text-sm' />
             </label>
           ) : null}
           <label className={cn("grid gap-1 text-sm", mode === "adjustment" ? "sm:col-span-2" : "")}>
             <span className='font-medium'>{mode === "adjustment" ? t("reason") : t("note")}</span>
             <input value={form.note} maxLength={500} onChange={(event) => setForm({ ...form, note: event.target.value })}
-              className='h-9 rounded-lg border border-input bg-background px-3 text-sm' />
+              className='h-9 field-control px-3 text-sm' />
           </label>
           <div className='flex items-end gap-2 sm:col-span-4'>
-            <Buttons type='button' size='sm' className='rounded-full' loading={busy} onClick={() => void submit()}>{tCommon("save")}</Buttons>
-            <Buttons type='button' size='sm' variant='outline' className='rounded-full' disabled={busy} onClick={() => setMode(null)}>
+            <Buttons type='button' size='sm' loading={busy} onClick={() => void submit()}>{tCommon("save")}</Buttons>
+            <Buttons type='button' size='sm' variant='outline' disabled={busy} onClick={() => setMode(null)}>
               {tCommon("cancel")}
             </Buttons>
           </div>
@@ -161,7 +161,7 @@ export const SellerAccount = ({ sellerId, account: initial, access }: { sellerId
                     <p>{tTypes(entry.type as never)}</p>
                     <p className='text-xs text-muted-foreground'>{[entry.reference, entry.note, entry.created_by_name].filter(Boolean).join(" · ")}</p>
                   </td>
-                  <td className={cn("py-2 pr-3 text-right tabular-nums", entry.amount < 0 ? "text-emerald-600" : undefined)}>{money(entry.amount)}</td>
+                  <td className={cn("py-2 pr-3 text-right tabular-nums", entry.amount < 0 ? "text-success" : undefined)}>{money(entry.amount)}</td>
                   <td className='py-2 pr-3 text-right tabular-nums'>{entry.open > 0 ? money(entry.open) : "—"}</td>
                   <td className={cn("py-2 whitespace-nowrap", entry.days_overdue > 0 ? "text-destructive" : undefined)}>
                     {entry.due_on ? formatLocalDate(entry.due_on) : "—"}

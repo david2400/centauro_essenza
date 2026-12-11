@@ -5196,7 +5196,7 @@
         "otherMethods": "Other methods (vouchers, transfers)",
         "expectedValue": "Expected {amount}",
         "notes": "Notes",
-        "pendingWarning": "There are {count} pending payments: they are not counted.",
+        "pendingWarning": "{count, plural, one {There is # pending payment in the shift: it does not count} other {There are # pending payments in the shift: they do not count}} toward the cash count.",
         "confirmClose": "Close shift",
         "closed": "Shift closed",
         "noDifference": "No differences",
@@ -5220,7 +5220,14 @@
         "outHintBlind": "The withdrawal cannot exceed the cash in the register.",
         "overLimit": "Cash exceeds the register limit ({limit}): make a vault withdrawal.",
         "toleranceExceeded": "The difference exceeds the {tolerance} tolerance: explain why in the notes.",
-        "withdraw": "Record withdrawal"
+        "withdraw": "Record withdrawal",
+        "cashCountHint": "Enter how many bills and coins there are of each value; the total adds up automatically.",
+        "otherMethodsHint": "What the card terminal and transfer statements show.",
+        "closeDetails": "Responsible person and notes",
+        "denomsTotal": "Total in bills and coins",
+        "reasonPlaceholder": "E.g. vault drop, extra float",
+        "notesPlaceholder": "Reason for the difference or other details",
+        "irreversible": "Closing cannot be undone."
       },
       "pos": {
         "title": "Point of sale",
@@ -6702,5 +6709,11 @@
       "title": "Sign in",
       "description": "Access to the Essenza store panel."
     }
+  },
+  "ErrorState": {
+    "title": "We couldn't load this section",
+    "description": "Something went wrong while fetching the information. You can try again; if it keeps happening, contact the support team.",
+    "reference": "Reference code: {code}",
+    "retry": "Try again"
   }
 }

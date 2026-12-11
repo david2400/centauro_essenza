@@ -94,7 +94,7 @@ export const ConsignmentDocumentForm = ({ kind, options, sellerId }: IConsignmen
               required className='col-span-12 md:col-span-8' />
             <FormField controller={{ control, name: `lines.${index}.quantity` }} label={tf("quantity")} inputMode='numeric'
               required className='col-span-9 md:col-span-3' />
-            <Buttons type='button' variant='outline' className='col-span-3 rounded-full md:col-span-1' disabled={fields.length === 1}
+            <Buttons type='button' variant='outline' className='col-span-3 md:col-span-1' disabled={fields.length === 1}
               onClick={() => remove(index)} aria-label={tf("removeLine")}>
               <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
             </Buttons>
@@ -102,7 +102,7 @@ export const ConsignmentDocumentForm = ({ kind, options, sellerId }: IConsignmen
         ))}
         {errors.lines?.message ? <p className='col-span-12 text-sm text-destructive'>{errors.lines.message}</p> : null}
         <div className='col-span-12'>
-          <Buttons type='button' variant='outline' className='rounded-full' disabled={fields.length >= 200}
+          <Buttons type='button' variant='outline' disabled={fields.length >= 200}
             onClick={() => append({ sku_id: "", quantity: "1" })}>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {tf("addLine")}
@@ -115,7 +115,7 @@ export const ConsignmentDocumentForm = ({ kind, options, sellerId }: IConsignmen
           className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{receipt ? t("receive") : t("returnToSeller")}</Buttons>
+        <Buttons type='submit' loading={isSubmitting}>{receipt ? t("receive") : t("returnToSeller")}</Buttons>
       </ActionBar>
     </form>
   );

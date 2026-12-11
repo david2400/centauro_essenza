@@ -13,12 +13,13 @@ import { PageHeader } from "@/components/page-header";
 import { SectionCard } from "@/components/form-sections";
 import { notify } from "@/components/notifications";
 import { formatApiDate, formatLocalDate, formatMoney, formatNumber } from "@/lib/format";
+import { Timeline, toneFromCode } from "@/components/timeline";
 import { Link } from "@/shared/i18n/routing";
 import { purchase_order_command_action, receive_purchase_order_action } from "@/server/domains/inventory/purchase-orders/actions";
 import { PURCHASE_ORDERS_HREF, PURCHASE_STATUS_VARIANT, type IPurchaseOrderDetail } from "../models/purchase-order.interface";
 
 type Dialog = "RECEIVE" | "CANCEL" | "CLOSE" | null;
-const INPUT = "rounded-lg border border-input bg-background px-3 text-sm";
+const INPUT = "field-control px-3 text-sm";
 
 /** Orden de compra: líneas con lo pedido y recibido, recepciones, historial y acciones (las decide draco). */
 export const PurchaseOrderDetail = ({ order }: { order: IPurchaseOrderDetail }) => {
@@ -77,7 +78,7 @@ export const PurchaseOrderDetail = ({ order }: { order: IPurchaseOrderDetail }) 
           <div className='flex flex-wrap items-center gap-2 print:hidden'>
             <Badge variant={PURCHASE_STATUS_VARIANT[s.status] ?? "outline"}>{tStatus(s.status)}</Badge>
             {s.overdue ? <Badge variant='destructive'>{t("overdue")}</Badge> : null}
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={() => window.print()}>
+            <Buttons type='button' variant='outline' onClick={() => window.print()}>
               <HiOutlinePrinter className='h-4 w-4' aria-hidden='true' />{t("print")}
             </Buttons>
             {order.actions.includes("EDIT") ? (
@@ -86,11 +87,11 @@ export const PurchaseOrderDetail = ({ order }: { order: IPurchaseOrderDetail }) 
                 <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />{t("edit")}
               </Link>
             ) : null}
-            {order.actions.includes("CANCEL") ? <Buttons type='button' variant='outline' className='rounded-full' onClick={() => open("CANCEL")}>{t("actions.CANCEL")}</Buttons> : null}
-            {order.actions.includes("CLOSE") ? <Buttons type='button' variant='outline' className='rounded-full' onClick={() => open("CLOSE")}>{t("actions.CLOSE")}</Buttons> : null}
-            {order.actions.includes("SEND") ? <Buttons type='button' className='rounded-full' loading={busy} onClick={() => void send()}>{t("actions.SEND")}</Buttons> : null}
+            {order.actions.includes("CANCEL") ? <Buttons type='button' variant='outline' onClick={() => open("CANCEL")}>{t("actions.CANCEL")}</Buttons> : null}
+            {order.actions.includes("CLOSE") ? <Buttons type='button' variant='outline' onClick={() => open("CLOSE")}>{t("actions.CLOSE")}</Buttons> : null}
+            {order.actions.includes("SEND") ? <Buttons type='button' loading={busy} onClick={() => void send()}>{t("actions.SEND")}</Buttons> : null}
             {order.actions.includes("RECEIVE") ? (
-              <Buttons type='button' className='rounded-full' onClick={() => open("RECEIVE")}>
+              <Buttons type='button' onClick={() => open("RECEIVE")}>
                 <HiOutlineArchiveBoxArrowDown className='h-4 w-4' aria-hidden='true' />{t("actions.RECEIVE")}
               </Buttons>
             ) : null}
@@ -171,15 +172,21 @@ export const PurchaseOrderDetail = ({ order }: { order: IPurchaseOrderDetail }) 
             {order.status_reason ? <p className='col-span-12 mt-2 text-sm'>{t("statusReason", { reason: order.status_reason })}</p> : null}
           </SectionCard>
           <SectionCard id='po-history' icon={HiOutlineClock} title={t("history")} contentClassName='p-4'>
-            <ol className='col-span-12 grid gap-3 text-sm'>
-              {order.events.map((event, index) => (
-                <li key={index} className='border-l-2 border-border pl-3'>
-                  <p className='font-medium'>{tActions(event.action as never)} · {tStatus(event.to_status as never)}</p>
-                  {event.note ? <p className='text-muted-foreground'>{event.note}</p> : null}
-                  <p className='text-xs text-muted-foreground'>{[event.actor_name, event.created_at ? formatApiDate(event.created_at) : null].filter(Boolean).join(" · ")}</p>
-                </li>
-              ))}
-            </ol>
+            <Timeline
+              label={t("history")}
+              className='col-span-12'
+              items={order.events.map((event, index) => ({
+                id: index,
+                tone: toneFromCode(event.to_status ?? event.action),
+                title: (
+                  <span className='font-medium'>
+                    {tActions(event.action as never)} · {tStatus(event.to_status as never)}
+                  </span>
+                ),
+                detail: event.note || undefined,
+                meta: [event.actor_name, event.created_at ? formatApiDate(event.created_at) : null].filter(Boolean).join(" · "),
+              }))}
+            />
           </SectionCard>
         </aside>
       </div>
@@ -225,8 +232,8 @@ export const PurchaseOrderDetail = ({ order }: { order: IPurchaseOrderDetail }) 
               </label>
             )}
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{t(`actions.${dialog}` as never)}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
+              <Buttons type='submit' loading={busy}>{t(`actions.${dialog}` as never)}</Buttons>
             </div>
           </form>
         ) : null}

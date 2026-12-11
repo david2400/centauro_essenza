@@ -50,25 +50,25 @@ export const InvoiceDetail = ({ invoice, issuer }: { invoice: IInvoice; issuer: 
         </div>
         <div className='flex flex-wrap gap-2'>
           {actions.includes("retry") ? (
-            <Buttons type='button' variant='outline' className='rounded-full' disabled={busy != null} onClick={() => retry(invoice)}>
+            <Buttons type='button' variant='outline' disabled={busy != null} onClick={() => retry(invoice)}>
               <HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />
               {t("actions.retry")}
             </Buttons>
           ) : null}
           {actions.includes("credit_note") ? (
-            <Buttons type='button' variant='outline' className='rounded-full' disabled={busy != null} onClick={() => creditNote(invoice)}>
+            <Buttons type='button' variant='outline' disabled={busy != null} onClick={() => creditNote(invoice)}>
               <HiOutlineReceiptRefund className='h-4 w-4' aria-hidden='true' />
               {t("actions.creditNote")}
             </Buttons>
           ) : null}
-          <Buttons type='button' className='rounded-full' onClick={() => window.print()}>
+          <Buttons type='button' onClick={() => window.print()}>
             <HiOutlinePrinter className='h-4 w-4' aria-hidden='true' />
             {t("actions.print")}
           </Buttons>
         </div>
       </div>
       {invoice.status_detail && invoice.status !== "ISSUED" ? (
-        <p className='rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800 dark:text-amber-300 print:hidden'>
+        <p className='rounded-xl border border-warning/30 bg-warning/5 p-3 text-sm text-warning print:hidden'>
           {invoice.status_detail}
         </p>
       ) : null}

@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
 import {
   HiOutlineArrowDown,
   HiOutlineArrowPath,
@@ -58,8 +59,13 @@ interface RowEdit {
   initialStock: string;
 }
 
+/**
+ * Campo nativo con el mismo aspecto que `Input` de `@repo/ui`. La tabla del asistente puede tener cientos de filas con
+ * nueve campos cada una, así que aquí se usan inputs nativos (más livianos) con la misma piel.
+ */
 const inputClass =
-  "h-8 w-full rounded-md border border-input bg-background px-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive";
+  "field-control h-8 w-full px-2 text-sm placeholder:text-muted-foreground/70";
+const MAIN_WAREHOUSE = "__main";
 
 const str = (value: number | string | null | undefined) => (value == null ? "" : String(value));
 const num = (value: string) => (value.trim() === "" ? undefined : Number(value));
@@ -382,7 +388,7 @@ export const VariantGenerator = ({
                     {index + 1}
                   </span>
                   <h4 className='font-semibold'>{axis.name}</h4>
-                  {axis.fromTemplate ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{t("fromTemplate")}</span> : null}
+                  {axis.fromTemplate ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs text-muted-foreground'>{t("fromTemplate")}</span> : null}
                   <span className='text-xs text-muted-foreground'>{t("selectedCount", { count: axis.selected.length })}</span>
                 </div>
                 <div className='flex items-center gap-1'>
@@ -412,7 +418,7 @@ export const VariantGenerator = ({
                   return (
                     <button key={option.id} type='button' aria-pressed={on} onClick={() => toggleValue(axis.attributeId, option.id)}
                       className={cn(
-                        "rounded-full border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "rounded-lg border px-3 py-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         on ? "border-primary bg-primary text-primary-foreground" : "border-border hover:border-primary/60 hover:bg-muted",
                       )}>
                       {option.value}
@@ -423,8 +429,8 @@ export const VariantGenerator = ({
                   <input aria-label={t("newValueFor", { name: axis.name })} placeholder={t("newValue")}
                     value={newValue[axis.attributeId] ?? ""} maxLength={120}
                     onChange={(event) => setNewValue((current) => ({ ...current, [axis.attributeId]: event.target.value }))}
-                    className={cn(inputClass, "w-36 rounded-full")} />
-                  <Buttons type='submit' variant='outline' size='icon' className='rounded-full' aria-label={t("addValue")}
+                    className={cn(inputClass, "w-36")} />
+                  <Buttons type='submit' variant='outline' size='icon' className='h-8 w-8' aria-label={t("addValue")}
                     disabled={!(newValue[axis.attributeId] ?? "").trim()}>
                     <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                   </Buttons>
@@ -463,7 +469,7 @@ export const VariantGenerator = ({
               {addable
                 .sort((a, b) => Number(templateIds.has(b.id)) - Number(templateIds.has(a.id)))
                 .map((attribute) => (
-                  <Buttons key={attribute.id} type='button' variant='outline' className='h-8 rounded-full text-sm'
+                  <Buttons key={attribute.id} type='button' variant='outline' className='h-8 text-sm'
                     onClick={() => addAxis(attribute.id!)}>
                     <HiOutlinePlus className='h-3.5 w-3.5' aria-hidden='true' />
                     {attribute.name}
@@ -477,9 +483,9 @@ export const VariantGenerator = ({
 
       {/* Variantes sin combinación (anteriores al generador) */}
       {pending.length > 0 ? (
-        <section role='alert' className='grid gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4'>
+        <section role='alert' className='grid gap-3 rounded-2xl border border-warning/30 bg-warning/5 p-4'>
           <div className='flex items-start gap-2'>
-            <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-600' aria-hidden='true' />
+            <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-warning' aria-hidden='true' />
             <div>
               <p className='font-medium'>{t("pendingTitle", { count: pending.length })}</p>
               <p className='text-sm text-muted-foreground'>{t("pendingText")}</p>
@@ -512,7 +518,7 @@ export const VariantGenerator = ({
                       ))}
                     </select>
                   ))}
-                  <Buttons type='button' variant='ghost' className='ml-auto h-8 rounded-full text-sm text-destructive'
+                  <Buttons type='button' variant='ghost' className='ml-auto h-8 text-sm text-destructive hover:bg-destructive/10'
                     onClick={() => setLegacy((all) => ({ ...all, [variant.child_id!]: { remove: true, options: current } }))}>
                     <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                     {variant.has_history ? t("deactivateThis") : t("removeThis")}
@@ -546,7 +552,7 @@ export const VariantGenerator = ({
                     <span className='font-medium'>{variant.name}</span>{" "}
                     <span className='font-mono text-xs text-muted-foreground'>{variant.sku_code}</span>
                   </span>
-                  <span className={cn("text-xs", variant.has_history ? "text-amber-700 dark:text-amber-400" : "text-destructive")}>
+                  <span className={cn("text-xs", variant.has_history ? "text-warning" : "text-destructive")}>
                     {variant.has_history ? t("willDeactivate", { stock: formatNumber(variant.stock ?? 0) }) : t("willDelete")}
                   </span>
                 </li>
@@ -589,13 +595,17 @@ export const VariantGenerator = ({
                   <span className='flex gap-1'>
                     <input inputMode='decimal' value={bulk.percent} placeholder='%' className={cn(inputClass, "w-16")}
                       onChange={(event) => setBulk((current) => ({ ...current, percent: event.target.value }))} />
-                    <select aria-label={t("roundTo")} value={bulk.roundTo} className={cn(inputClass, "w-28")}
-                      onChange={(event) => setBulk((current) => ({ ...current, roundTo: event.target.value }))}>
-                      <option value='0'>{t("noRound")}</option>
-                      <option value='100'>{t("roundN", { n: "100" })}</option>
-                      <option value='500'>{t("roundN", { n: "500" })}</option>
-                      <option value='1000'>{t("roundN", { n: "1.000" })}</option>
-                    </select>
+                    <Select value={bulk.roundTo} onValueChange={(roundTo) => setBulk((current) => ({ ...current, roundTo }))}>
+                      <SelectTrigger aria-label={t("roundTo")} size='sm' className='h-8 w-32 text-xs'>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value='0'>{t("noRound")}</SelectItem>
+                        <SelectItem value='100'>{t("roundN", { n: "100" })}</SelectItem>
+                        <SelectItem value='500'>{t("roundN", { n: "500" })}</SelectItem>
+                        <SelectItem value='1000'>{t("roundN", { n: "1.000" })}</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <Buttons type='button' variant='outline' className='h-8 rounded-md px-2 text-xs' disabled={!bulk.percent} onClick={applyPercent}>
                       {t("apply")}
                     </Buttons>
@@ -627,12 +637,19 @@ export const VariantGenerator = ({
                 {creates.length > 0 ? (
                   <label className='grid gap-1 text-xs'>
                     {t("initialWarehouse")}
-                    <select value={warehouseId} onChange={(event) => setWarehouseId(event.target.value)} className={cn(inputClass, "w-56")}>
-                      <option value=''>{t("mainWarehouse")}</option>
-                      {warehouses.filter((w) => w.id != null).map((w) => (
-                        <option key={w.id} value={w.id}>{w.name}</option>
-                      ))}
-                    </select>
+                    <Select
+                      value={warehouseId === "" ? MAIN_WAREHOUSE : warehouseId}
+                      onValueChange={(value) => setWarehouseId(value === MAIN_WAREHOUSE ? "" : value)}>
+                      <SelectTrigger aria-label={t("initialWarehouse")} size='sm' className='h-8 w-56 text-xs'>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value={MAIN_WAREHOUSE}>{t("mainWarehouse")}</SelectItem>
+                        {warehouses.filter((w) => w.id != null).map((w) => (
+                          <SelectItem key={w.id} value={String(w.id)}>{w.name}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </label>
                 ) : null}
               </div>
@@ -641,13 +658,13 @@ export const VariantGenerator = ({
             <div className='max-h-[32rem] overflow-auto rounded-xl border border-border'>
               <table className='w-full min-w-[1080px] text-sm'>
                 <caption className='sr-only'>{t("step3")}</caption>
-                <thead className='sticky top-0 z-10 bg-muted text-left text-xs uppercase tracking-wide text-muted-foreground'>
+                <thead className='sticky top-0 z-10 bg-muted text-left text-[11px] uppercase tracking-[0.06em] text-muted-foreground'>
                   <tr>
                     <th scope='col' className='w-8 px-2 py-2'>
                       <input type='checkbox' aria-label={t("selectAll")} className='h-4 w-4 accent-primary' checked={allSelected}
                         onChange={() => setSelected(allSelected ? new Set() : new Set(rows.map((row) => row.key)))} />
                     </th>
-                    <th scope='col' className='px-2 py-2 font-medium'>{t("columns.variant")}</th>
+                    <th scope='col' className='min-w-44 px-2 py-2 font-medium'>{t("columns.variant")}</th>
                     <th scope='col' className='px-2 py-2 font-medium'>{t("columns.sku")}</th>
                     <th scope='col' className='px-2 py-2 font-medium'>{t("columns.barcode")}</th>
                     <th scope='col' className='px-2 py-2 font-medium'>{t("columns.price")}</th>
@@ -684,7 +701,7 @@ export const VariantGenerator = ({
                         <td className='px-2 py-1.5'>
                           <p className='font-medium'>{row.name}</p>
                           <p className='text-xs text-muted-foreground'>
-                            {row.existing ? row.existing.sku_code : <span className='text-emerald-700 dark:text-emerald-400'>{t("new")}</span>}
+                            {row.existing ? row.existing.sku_code : <span className='rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-medium text-success'>{t("new")}</span>}
                           </p>
                         </td>
                         <td className='px-2 py-1.5'>
@@ -711,7 +728,7 @@ export const VariantGenerator = ({
                             onChange={(event) => editRow(row.key, { cost: event.target.value })}
                             className={cn(inputClass, "w-24 text-right tabular-nums")} />
                           {margin != null ? (
-                            <p className={cn("mt-0.5 text-right text-[11px] tabular-nums", margin < 20 ? "text-amber-700 dark:text-amber-400" : "text-muted-foreground")}>
+                            <p className={cn("mt-0.5 text-right text-[11px] tabular-nums", margin < 20 ? "text-warning" : "text-muted-foreground")}>
                               {t("margin", { value: formatNumber(margin) })}
                             </p>
                           ) : null}
@@ -776,7 +793,7 @@ export const VariantGenerator = ({
               ? t("blockErrors", { count: invalidRows })
               : t("barSummary", { total: rows.length, created: creates.length, removed: removals.length })
         }>
-        <Buttons type='button' className='rounded-full' loading={saving} disabled={!canSave} onClick={save}>
+        <Buttons type='button' loading={saving} disabled={!canSave} onClick={save}>
           <HiOutlineCheckCircle className='h-4 w-4' aria-hidden='true' />
           {t("save")}
         </Buttons>

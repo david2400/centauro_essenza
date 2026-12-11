@@ -77,7 +77,7 @@ export const OrderInvoices = ({ orderId, orderState, orderTotal, invoices, setti
             </Link>
           ) : null}
         </div>
-        <Buttons type='button' className='rounded-full' disabled={!canIssue} onClick={() => setIssuing(true)}>
+        <Buttons type='button' disabled={!canIssue} onClick={() => setIssuing(true)}>
           <HiOutlineDocumentText className='h-4 w-4' aria-hidden='true' />
           {to("issue")}
         </Buttons>
@@ -101,18 +101,18 @@ export const OrderInvoices = ({ orderId, orderState, orderTotal, invoices, setti
                     {formatApiDate(invoice.issued_at)} · {invoice.buyer?.name} · {formatMoney(invoice.total)}
                   </p>
                   {invoice.status_detail && invoice.status !== "ISSUED" ? (
-                    <p className='text-xs text-amber-700 dark:text-amber-400'>{invoice.status_detail}</p>
+                    <p className='text-xs text-warning'>{invoice.status_detail}</p>
                   ) : null}
                 </div>
                 <div className='flex flex-wrap gap-2'>
                   {actions.includes("retry") ? (
-                    <Buttons type='button' size='sm' variant='outline' className='rounded-full' disabled={busy === invoice.id} onClick={() => retry(invoice)}>
+                    <Buttons type='button' size='sm' variant='outline' disabled={busy === invoice.id} onClick={() => retry(invoice)}>
                       <HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />
                       {t("actions.retry")}
                     </Buttons>
                   ) : null}
                   {actions.includes("credit_note") ? (
-                    <Buttons type='button' size='sm' variant='outline' className='rounded-full' disabled={busy === invoice.id} onClick={() => creditNote(invoice)}>
+                    <Buttons type='button' size='sm' variant='outline' disabled={busy === invoice.id} onClick={() => creditNote(invoice)}>
                       <HiOutlineReceiptRefund className='h-4 w-4' aria-hidden='true' />
                       {t("actions.creditNote")}
                     </Buttons>

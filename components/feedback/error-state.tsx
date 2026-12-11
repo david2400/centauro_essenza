@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
 import { HiOutlineArrowPath, HiOutlineExclamationTriangle } from "react-icons/hi2";
 
 interface ErrorStateProps {
-  /** Título en lenguaje del usuario, no el mensaje técnico. */
+  /** Título en lenguaje del usuario, no el mensaje técnico. Por defecto, `ErrorState.title`. */
   title?: string;
   description?: string;
   error: Error & { digest?: string };
@@ -19,12 +20,8 @@ interface ErrorStateProps {
  * técnico se registra en consola y sólo se despliega en desarrollo, para no
  * exponer trazas del servidor al usuario final.
  */
-export function ErrorState({
-  title = "No pudimos cargar esta sección",
-  description = "Ocurrió un problema al obtener la información. Puedes reintentar; si persiste, avisa al equipo de soporte.",
-  error,
-  reset,
-}: ErrorStateProps) {
+export function ErrorState({ title, description, error, reset }: ErrorStateProps) {
+  const t = useTranslations("ErrorState");
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -37,8 +34,8 @@ export function ErrorState({
         <HiOutlineExclamationTriangle className='h-5 w-5' aria-hidden='true' />
       </span>
       <div className='space-y-1.5'>
-        <h2 className='text-base font-semibold text-foreground'>{title}</h2>
-        <p className='mx-auto max-w-md text-sm text-muted-foreground'>{description}</p>
+        <h2 className='text-base font-semibold text-foreground'>{title ?? t("title")}</h2>
+        <p className='mx-auto max-w-md text-sm text-muted-foreground'>{description ?? t("description")}</p>
       </div>
 
       {/* NODE_ENV lo fija Next.js en el build; no es una variable de entorno del pipeline de Turborepo. */}
@@ -50,13 +47,11 @@ export function ErrorState({
       ) : null}
 
       {error.digest ? (
-        <p className='text-xs text-muted-foreground'>
-          Código de referencia: {error.digest}
-        </p>
+        <p className='text-xs text-muted-foreground'>{t("reference", { code: error.digest })}</p>
       ) : null}
 
       <Buttons onClick={reset} leftIcon={<HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />}>
-        Reintentar
+        {t("retry")}
       </Buttons>
     </div>
   );

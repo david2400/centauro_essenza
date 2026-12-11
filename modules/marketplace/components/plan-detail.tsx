@@ -92,18 +92,18 @@ export const PlanDetail = ({ plan, access }: { plan: IPlan; access: IMarketplace
                   <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
                   {t("edit")}
                 </Link>
-                <Buttons size='sm' className='rounded-full' loading={busy === "publish"} disabled={busy != null} onClick={() => void command("publish")}>
+                <Buttons size='sm' loading={busy === "publish"} disabled={busy != null} onClick={() => void command("publish")}>
                   {td("publish.label")}
                 </Buttons>
               </>
             ) : null}
             {access.plansManage && plan.status !== "DRAFT" ? (
-              <Buttons size='sm' variant='outline' className='rounded-full' loading={busy === "versions"} disabled={busy != null} onClick={() => void command("versions")}>
+              <Buttons size='sm' variant='outline' loading={busy === "versions"} disabled={busy != null} onClick={() => void command("versions")}>
                 {td("versions.label")}
               </Buttons>
             ) : null}
             {access.plansManage && (plan.status === "ACTIVE" || plan.status === "SUPERSEDED") ? (
-              <Buttons size='sm' variant='outline' className='rounded-full' loading={busy === "retire"} disabled={busy != null} onClick={() => void command("retire")}>
+              <Buttons size='sm' variant='outline' loading={busy === "retire"} disabled={busy != null} onClick={() => void command("retire")}>
                 {td("retire.label")}
               </Buttons>
             ) : null}
@@ -161,7 +161,7 @@ const PlanSimulator = ({ plan }: { plan: IPlan }) => {
     <label className='grid gap-1 text-sm'>
       <span className='font-medium'>{label}</span>
       <input inputMode='decimal' value={form[key]} onChange={(event) => setForm({ ...form, [key]: event.target.value })}
-        className='h-9 w-full rounded-lg border border-input bg-background px-3 text-sm tabular-nums' />
+        className='h-9 w-full field-control px-3 text-sm tabular-nums' />
     </label>
   );
 
@@ -174,7 +174,7 @@ const PlanSimulator = ({ plan }: { plan: IPlan }) => {
         {field("taxes", ts("taxes"))}
         {field("sales", ts("sales"))}
         <div className='flex items-end'>
-          <Buttons type='button' className='w-full rounded-full' loading={loading} onClick={() => void run()}>{ts("run")}</Buttons>
+          <Buttons type='button' className='w-full' loading={loading} onClick={() => void run()}>{ts("run")}</Buttons>
         </div>
       </div>
       {result ? (
@@ -216,7 +216,7 @@ const PlanHistory = ({ planId }: { planId: number }) => {
   };
   return (
     <SectionCard id='plan-history' icon={HiOutlineClock} title={th("title")}
-      actions={<Buttons type='button' size='sm' variant='outline' className='rounded-full' loading={loading} onClick={() => void load()}>{events ? th("reload") : th("load")}</Buttons>}
+      actions={<Buttons type='button' size='sm' variant='outline' loading={loading} onClick={() => void load()}>{events ? th("reload") : th("load")}</Buttons>}
       contentClassName='p-4'>
       {error ? <p className='col-span-12 text-sm text-destructive'>{error}</p> : null}
       {events == null ? (

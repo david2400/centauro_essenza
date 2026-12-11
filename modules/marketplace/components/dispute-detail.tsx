@@ -13,6 +13,7 @@ import { PageHeader } from "@/components/page-header";
 import { SectionCard } from "@/components/form-sections";
 import { notify } from "@/components/notifications";
 import { formatApiDate, formatLocalDate, formatMoney } from "@/lib/format";
+import { Timeline, toneFromCode } from "@/components/timeline";
 import { Link } from "@/shared/i18n/routing";
 import { cancel_dispute_action, resolve_dispute_action, respond_dispute_action } from "@/server/domains/marketplace/disputes/actions";
 import { SELLERS_HREF } from "../models/marketplace.interface";
@@ -20,7 +21,7 @@ import { DISPUTES_HREF, DISPUTE_RESOLUTIONS, DISPUTE_STATUS_VARIANT, type Disput
 
 type Dialog = "RESPOND" | "RESOLVE" | "CANCEL" | null;
 
-const INPUT = "rounded-lg border border-input bg-background px-3 text-sm";
+const INPUT = "field-control px-3 text-sm";
 
 /**
  * Ficha del reclamo: lo que reclama el comprador, la respuesta del vendedor, la decisión y el
@@ -94,13 +95,13 @@ export const DisputeDetail = ({ dispute }: { dispute: IDisputeDetail }) => {
             <Badge variant={DISPUTE_STATUS_VARIANT[s.status] ?? "outline"}>{tStatus(s.status)}</Badge>
             {s.overdue ? <Badge variant='destructive'>{t("overdue")}</Badge> : null}
             {dispute.actions.includes("RESPOND") ? (
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => open("RESPOND")}>{t("actions.RESPOND")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => open("RESPOND")}>{t("actions.RESPOND")}</Buttons>
             ) : null}
             {dispute.actions.includes("CANCEL") ? (
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => open("CANCEL")}>{t("actions.CANCEL")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => open("CANCEL")}>{t("actions.CANCEL")}</Buttons>
             ) : null}
             {dispute.actions.includes("RESOLVE") ? (
-              <Buttons type='button' className='rounded-full' onClick={() => open("RESOLVE")}>{t("actions.RESOLVE")}</Buttons>
+              <Buttons type='button' onClick={() => open("RESOLVE")}>{t("actions.RESOLVE")}</Buttons>
             ) : null}
           </div>
         } />
@@ -136,15 +137,21 @@ export const DisputeDetail = ({ dispute }: { dispute: IDisputeDetail }) => {
             ) : null}
           </SectionCard>
           <SectionCard id='dispute-history' icon={HiOutlineClock} title={t("history")} contentClassName='p-4'>
-            <ol className='col-span-12 grid gap-3 text-sm'>
-              {dispute.events.map((event, index) => (
-                <li key={index} className='border-l-2 border-border pl-3'>
-                  <p className='font-medium'>{tActions(event.action as never)} · {tStatus(event.to_status as never)}</p>
-                  {event.note ? <p className='text-muted-foreground'>{event.note}</p> : null}
-                  <p className='text-xs text-muted-foreground'>{[event.actor_name, event.created_at ? formatApiDate(event.created_at) : null].filter(Boolean).join(" · ")}</p>
-                </li>
-              ))}
-            </ol>
+            <Timeline
+              label={t("history")}
+              className='col-span-12'
+              items={dispute.events.map((event, index) => ({
+                id: index,
+                tone: toneFromCode(event.to_status ?? event.action),
+                title: (
+                  <span className='font-medium'>
+                    {tActions(event.action as never)} · {tStatus(event.to_status as never)}
+                  </span>
+                ),
+                detail: event.note || undefined,
+                meta: [event.actor_name, event.created_at ? formatApiDate(event.created_at) : null].filter(Boolean).join(" · "),
+              }))}
+            />
           </SectionCard>
         </div>
         <aside className='grid content-start gap-6'>
@@ -206,8 +213,8 @@ export const DisputeDetail = ({ dispute }: { dispute: IDisputeDetail }) => {
                 className={`py-2 ${INPUT}`} />
             </label>
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{t(`actions.${dialog}` as never)}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
+              <Buttons type='submit' loading={busy}>{t(`actions.${dialog}` as never)}</Buttons>
             </div>
           </form>
         ) : null}

@@ -12,7 +12,7 @@ import { notify } from "@/components/notifications";
 import { match_provider_banks_action, save_bank_action } from "@/server/domains/marketplace/payouts/actions";
 import { BANK_KINDS, type BankKind, type IBank } from "../models/payout.interface";
 
-const INPUT = "h-9 rounded-lg border border-input bg-background px-2 text-sm";
+const INPUT = "h-9 field-control px-2 text-sm";
 
 /**
  * Catálogo de entidades para pagar a vendedores: bancos, bancos digitales, billeteras, cooperativas
@@ -96,11 +96,11 @@ export const BankCatalog = ({ banks: initial }: { banks: IBank[] }) => {
             <span className='font-medium'>{t("code")}</span>
             <input maxLength={10} value={draft.ach_code} onChange={(e) => setDraft({ ...draft, ach_code: e.target.value })} className={INPUT} />
           </label>
-          <Buttons type='submit' className='rounded-full' loading={busy === "new"}>{t("add")}</Buttons>
+          <Buttons type='submit' loading={busy === "new"}>{t("add")}</Buttons>
         </form>
         <div className='flex flex-wrap items-center gap-2'>
           <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={t("search")} className={`${INPUT} max-w-xs`} />
-          <Buttons type='button' variant='outline' className='rounded-full' loading={busy === "match"} onClick={() => void match()}>
+          <Buttons type='button' variant='outline' loading={busy === "match"} onClick={() => void match()}>
             {t("matchProvider")}
           </Buttons>
         </div>
@@ -131,7 +131,7 @@ export const BankCatalog = ({ banks: initial }: { banks: IBank[] }) => {
                       <input maxLength={10} value={code} aria-label={t("code")} className={`${INPUT} w-24`}
                         onChange={(e) => setCodes((c) => ({ ...c, [bank.id]: e.target.value }))} />
                       {changed ? (
-                        <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs' loading={busy === `b${bank.id}`}
+                        <Buttons type='button' variant='outline' className='h-8 px-3 text-xs' loading={busy === `b${bank.id}`}
                           onClick={() => void update(bank, { ach_code: code })}>{tCommon("save")}</Buttons>
                       ) : null}
                     </div>
@@ -141,7 +141,7 @@ export const BankCatalog = ({ banks: initial }: { banks: IBank[] }) => {
                       <input maxLength={40} value={providerId} aria-label={t("providerId")} className={`${INPUT} w-44 font-mono text-xs`}
                         onChange={(e) => setProviderIds((c) => ({ ...c, [bank.id]: e.target.value }))} />
                       {providerChanged ? (
-                        <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs' loading={busy === `b${bank.id}`}
+                        <Buttons type='button' variant='outline' className='h-8 px-3 text-xs' loading={busy === `b${bank.id}`}
                           onClick={() => void update(bank, { wompi_bank_id: providerId })}>{tCommon("save")}</Buttons>
                       ) : null}
                     </div>
@@ -149,7 +149,7 @@ export const BankCatalog = ({ banks: initial }: { banks: IBank[] }) => {
                   <td className='px-4 py-2'>
                     <div className='flex items-center gap-2'>
                       <Badge variant={bank.active ? "outline" : "secondary"}>{bank.active ? tCommon("active") : tCommon("inactive")}</Badge>
-                      <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs' loading={busy === `b${bank.id}`}
+                      <Buttons type='button' variant='outline' className='h-8 px-3 text-xs' loading={busy === `b${bank.id}`}
                         onClick={() => void update(bank, { active: !bank.active })}>{bank.active ? t("disable") : t("enable")}</Buttons>
                     </div>
                   </td>

@@ -142,8 +142,8 @@ export const CouponRulesSection = ({
       {conflicts > 0 ? (
         <p
           role='status'
-          className='col-span-12 flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-foreground'>
-          <HiOutlineExclamationTriangle className='mt-0.5 h-4 w-4 shrink-0 text-amber-600' aria-hidden='true' />
+          className='col-span-12 flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-foreground'>
+          <HiOutlineExclamationTriangle className='mt-0.5 h-4 w-4 shrink-0 text-warning' aria-hidden='true' />
           {tForm("rules.conflict", { count: conflicts })}
         </p>
       ) : null}

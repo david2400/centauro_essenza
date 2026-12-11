@@ -24,7 +24,7 @@ import {
 import { formatCurrency } from "../models/marketplace.interface";
 import { PAYOUTS_HREF, PAYOUT_STATUS_VARIANT, type IPayoutBatchDetail, type IPayoutFormat, type IPayoutItem } from "../models/payout.interface";
 
-const INPUT = "h-10 rounded-lg border border-input bg-background px-3 text-sm";
+const INPUT = "h-10 field-control px-3 text-sm";
 type Kind = "PAY" | "REJECT" | "CANCEL" | "DISPATCH";
 type Dialog = { kind: Kind; item: IPayoutItem | null } | null;
 const DISPATCH_VARIANT: Record<string, "default" | "secondary" | "destructive" | "outline"> = { SENT: "secondary", FAILED: "destructive", DONE: "outline" };
@@ -125,21 +125,21 @@ export const PayoutDetail = ({ batch: initial, formats = [] }: { batch: IPayoutB
             {can("EXPORT") ? (
               <div className='flex flex-wrap items-center gap-2'>
                 <select value={formatId} onChange={(e) => setFormatId(e.target.value)} aria-label={t("fileFormat")}
-                  className='h-10 rounded-lg border border-input bg-background px-3 text-sm'>
+                  className='h-10 field-control px-3 text-sm'>
                   {(formats.length ? formats : [{ id: 0, name: t("genericFormat") } as IPayoutFormat]).map((f) => (
                     <option key={f.id} value={f.id}>{f.name}</option>
                   ))}
                 </select>
                 <input type='date' value={applyOn} onChange={(e) => setApplyOn(e.target.value)} aria-label={t("applyOn")} title={t("applyOn")}
-                  className='h-10 rounded-lg border border-input bg-background px-3 text-sm' />
-                <Buttons type='button' variant='outline' className='rounded-full' loading={exporting} onClick={() => void download()}>
+                  className='h-10 field-control px-3 text-sm' />
+                <Buttons type='button' variant='outline' loading={exporting} onClick={() => void download()}>
                   <HiOutlineArrowDownTray className='h-4 w-4' aria-hidden='true' />{t("export")}
                 </Buttons>
               </div>
             ) : null}
-            {can("CANCEL") ? <Buttons type='button' variant='outline' className='rounded-full' onClick={() => open("CANCEL", null)}>{t("actions.CANCEL")}</Buttons> : null}
+            {can("CANCEL") ? <Buttons type='button' variant='outline' onClick={() => open("CANCEL", null)}>{t("actions.CANCEL")}</Buttons> : null}
             {can("PAY") && pending.length > 0 ? (
-              <Buttons type='button' className='rounded-full' onClick={() => open("PAY", null)}>{t("actions.PAY_ALL", { count: pending.length })}</Buttons>
+              <Buttons type='button' onClick={() => open("PAY", null)}>{t("actions.PAY_ALL", { count: pending.length })}</Buttons>
             ) : null}
           </div>
         } />
@@ -166,12 +166,12 @@ export const PayoutDetail = ({ batch: initial, formats = [] }: { batch: IPayoutB
             ) : null}
             <div className='ml-auto flex flex-wrap gap-2'>
               {can("SYNC") ? (
-                <Buttons type='button' variant='outline' className='rounded-full' loading={syncing} onClick={() => void sync()}>
+                <Buttons type='button' variant='outline' loading={syncing} onClick={() => void sync()}>
                   <HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />{tDispatch("sync")}
                 </Buttons>
               ) : null}
               {can("DISPATCH") ? (
-                <Buttons type='button' className='rounded-full' onClick={() => open("DISPATCH", null)}>
+                <Buttons type='button' onClick={() => open("DISPATCH", null)}>
                   <HiOutlinePaperAirplane className='h-4 w-4' aria-hidden='true' />{tDispatch("send", { count: pending.length })}
                 </Buttons>
               ) : null}
@@ -233,8 +233,8 @@ export const PayoutDetail = ({ batch: initial, formats = [] }: { batch: IPayoutB
                   <td className='px-4 py-2 text-right'>
                     {item.status === "PENDING" && can("PAY") ? (
                       <div className='flex justify-end gap-2'>
-                        <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs' onClick={() => open("REJECT", item)}>{t("actions.REJECT")}</Buttons>
-                        <Buttons type='button' className='h-8 rounded-full px-3 text-xs' onClick={() => open("PAY", item)}>{t("actions.PAY")}</Buttons>
+                        <Buttons type='button' variant='outline' className='h-8 px-3 text-xs' onClick={() => open("REJECT", item)}>{t("actions.REJECT")}</Buttons>
+                        <Buttons type='button' className='h-8 px-3 text-xs' onClick={() => open("PAY", item)}>{t("actions.PAY")}</Buttons>
                       </div>
                     ) : null}
                   </td>
@@ -276,12 +276,12 @@ export const PayoutDetail = ({ batch: initial, formats = [] }: { batch: IPayoutB
               <label className='grid gap-1.5'>
                 <span className='font-medium'>{t("fields.reason")}</span>
                 <textarea required minLength={5} maxLength={500} rows={3} value={form.reason}
-                  onChange={(e) => setForm({ ...form, reason: e.target.value })} className='rounded-lg border border-input bg-background p-3 text-sm' />
+                  onChange={(e) => setForm({ ...form, reason: e.target.value })} className='field-control p-3 text-sm' />
               </label>
             )}
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{t("confirm")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => setDialog(null)}>{tCommon("cancel")}</Buttons>
+              <Buttons type='submit' loading={busy}>{t("confirm")}</Buttons>
             </div>
           </form>
         ) : null}

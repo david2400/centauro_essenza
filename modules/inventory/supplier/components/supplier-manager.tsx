@@ -72,7 +72,7 @@ export const SupplierManager = ({ page, stats }: ISupplierManagerProps) => {
           row.original.document ? (
             <span className='whitespace-nowrap font-mono text-xs tabular-nums'>{`${row.original.doc_type} ${row.original.document}`}</span>
           ) : (
-            <span className='text-xs text-amber-700 dark:text-amber-400'>{t("noDocument")}</span>
+            <span className='text-xs text-warning'>{t("noDocument")}</span>
           ),
       },
       {

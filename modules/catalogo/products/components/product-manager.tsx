@@ -309,7 +309,7 @@ export const ProductManager = ({
         },
       },
     ],
-    [lookups, t, tp, tCommon],
+    [lookups, t, tp],
   );
 
   const selectedCategory = searchParams.get("categoryId");
@@ -336,11 +336,11 @@ export const ProductManager = ({
         options: PRODUCT_STATUSES.map((status) => ({ value: status, label: t(`statuses.${status}`) })),
       },
     ],
-    [formOptions, subcategories, selectedCategory, t, tp],
+    [formOptions, subcategories, selectedCategory, t],
   );
 
   const createButton = (
-    <Buttons onClick={() => router.push("/catalogo/products/new")} className='rounded-full'>
+    <Buttons onClick={() => router.push("/catalogo/products/new")}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
       {t("create")}
     </Buttons>

@@ -110,7 +110,7 @@ export const ComboTab = ({ comboId, items }: { comboId: number; items: IComboIte
 
   const totalUnits = items.reduce((sum, item) => sum + (item.quantity ?? 0), 0);
   const addButton = (
-    <Buttons onClick={() => setModal({ open: true, item: null })} className='rounded-full'>
+    <Buttons onClick={() => setModal({ open: true, item: null })}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
       {t("addComponent")}
     </Buttons>
@@ -157,7 +157,7 @@ export const ComboTab = ({ comboId, items }: { comboId: number; items: IComboIte
                     <p className='font-mono text-xs text-muted-foreground'>#{item.product_id}</p>
                   </td>
                   <td className='px-3 py-3 text-right'>
-                    <span className='inline-flex min-w-10 justify-center rounded-full bg-muted px-2.5 py-0.5 font-semibold tabular-nums'>
+                    <span className='inline-flex min-w-10 justify-center rounded-md bg-muted px-2.5 py-0.5 font-semibold tabular-nums'>
                       × {formatNumber(item.quantity)}
                     </span>
                   </td>

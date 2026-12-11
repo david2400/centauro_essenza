@@ -176,7 +176,7 @@ export const RequestReturnForm = ({
               classNameInput='tabular-nums'
               className='flex-1'
             />
-            <Buttons type='button' variant='outline' className='rounded-full' loading={loading} onClick={() => void load(orderInput)}>
+            <Buttons type='button' variant='outline' loading={loading} onClick={() => void load(orderInput)}>
               <HiOutlineMagnifyingGlass className='h-4 w-4' aria-hidden='true' />
               {tr("search")}
             </Buttons>
@@ -185,7 +185,7 @@ export const RequestReturnForm = ({
       ) : null}
 
       {order && !order.returnable ? (
-        <p role='status' className='rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800 dark:text-amber-300'>
+        <p role='status' className='rounded-xl border border-warning/30 bg-warning/5 p-3 text-sm text-warning'>
           {tr("notReturnable", { order: order.order_id ?? "", state: order.order_state ?? "" })}
         </p>
       ) : null}

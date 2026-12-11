@@ -65,7 +65,7 @@ export const CouponSimulator = () => {
           onChange={(event) => setAmount(event.target.value)}
           className='col-span-12 sm:col-span-4'
         />
-        <Buttons type='submit' loading={loading} className='col-span-12 sm:col-span-3 rounded-full'>
+        <Buttons type='submit' loading={loading} className='col-span-12 sm:col-span-3'>
           {t("run")}
         </Buttons>
       </form>

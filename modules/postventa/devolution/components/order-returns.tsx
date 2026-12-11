@@ -49,7 +49,7 @@ export const OrderReturns = ({
           </div>
         </div>
         {canRequest ? (
-          <Buttons size='sm' className='rounded-full' onClick={() => setOpen(true)}>
+          <Buttons size='sm' onClick={() => setOpen(true)}>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {tr("requestButton")}
           </Buttons>

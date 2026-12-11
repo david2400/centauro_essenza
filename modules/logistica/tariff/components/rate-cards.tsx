@@ -6,14 +6,21 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge } from "@repo/ui/badges/scenes/badge";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
+import { Switch } from "@repo/ui/switches/scenes/switch";
 import { HiOutlinePlus, HiOutlineTruck } from "react-icons/hi2";
 import { cn } from "@repo/ui/utils";
 import { confirm, notify } from "@/components/notifications";
 import { formatApiDate, formatMoney, formatNumber } from "@/lib/format";
+import { MoneyInput } from "@/components/money-input";
 import { delete_rate_card_action, save_rate_card_action } from "@/server/domains/shipping_logistics/tariffs/actions";
 import type { RateCardDto, TariffZoneDto } from "@/server/domains/shipping_logistics/tariffs/types";
-import { INPUT, num, ROUTE_KEYS, text } from "../utils";
+import { num, ROUTE_KEYS, text } from "../utils";
 import { ZoneRateEditor } from "./zone-rate-editor";
+
+/** Campos del tarifario que son dinero. */
+const MONEY_FIELDS: readonly string[] = ["min_charge", "insurance_min"];
 
 export interface TariffCarrier {
   id: number;
@@ -116,7 +123,23 @@ export const RateCards = ({ cards, zones, carriers, onChange }: RateCardsProps) 
   const field = (key: keyof Omit<CardDraft, "active" | "carrier_id" | "name">, mode: "decimal" | "numeric" = "decimal") => (
     <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
       {t(`fields.${key}`)}
-      <input value={draft[key]} inputMode={mode} onChange={(e) => setDraft({ ...draft, [key]: e.target.value })} className={`${INPUT} w-36 text-right`} />
+      {MONEY_FIELDS.includes(key) ? (
+        <MoneyInput
+          type='text'
+          value={draft[key]}
+          inputMode={mode}
+          onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
+          className='w-36'
+          inputClassName='text-right'
+        />
+      ) : (
+        <Input
+          value={draft[key]}
+          inputMode={mode}
+          onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
+          className='h-9 w-36 px-3 text-right tabular-nums md:text-sm'
+        />
+      )}
     </label>
   );
 
@@ -130,17 +153,27 @@ export const RateCards = ({ cards, zones, carriers, onChange }: RateCardsProps) 
       <div className='flex flex-wrap items-end gap-3'>
         <label className='grid gap-1 text-xs font-medium text-muted-foreground'>
           {t("fields.carrier")}
-          <select value={draft.carrier_id} required onChange={(e) => setDraft({ ...draft, carrier_id: e.target.value,
-            name: draft.name || (carriers.find((c) => String(c.id) === e.target.value)?.name ?? "") })} className={`${INPUT} w-56`}>
-            <option value=''>{tCommon("selectPlaceholder")}</option>
-            {(id == null ? freeCarriers : carriers).map((c) => (
-              <option key={c.id} value={c.id}>{c.name}</option>
-            ))}
-          </select>
+          <Select
+            value={draft.carrier_id || undefined}
+            required
+            onValueChange={(value) =>
+              setDraft({ ...draft, carrier_id: value, name: draft.name || (carriers.find((c) => String(c.id) === value)?.name ?? "") })
+            }>
+            <SelectTrigger aria-label={t("fields.carrier")} className='h-9 w-56 text-sm'>
+              <SelectValue placeholder={tCommon("selectPlaceholder")} />
+            </SelectTrigger>
+            <SelectContent>
+              {(id == null ? freeCarriers : carriers).map((c) => (
+                <SelectItem key={c.id} value={String(c.id)}>
+                  {c.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </label>
         <label className='grid flex-1 gap-1 text-xs font-medium text-muted-foreground'>
           {t("fields.name")}
-          <input value={draft.name} required maxLength={120} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className={`${INPUT} min-w-56`} />
+          <Input value={draft.name} required maxLength={120} onChange={(e) => setDraft({ ...draft, name: e.target.value })} className='h-9 min-w-56 px-3 md:text-sm' />
         </label>
       </div>
       <div className='flex flex-wrap items-end gap-3'>
@@ -150,16 +183,16 @@ export const RateCards = ({ cards, zones, carriers, onChange }: RateCardsProps) 
         {field("insurance_pct")}
         {field("insurance_min")}
         <label className='flex h-9 items-center gap-2 text-sm'>
-          <input type='checkbox' checked={draft.active} onChange={(e) => setDraft({ ...draft, active: e.target.checked })} className='h-4 w-4' />
+          <Switch checked={draft.active} onCheckedChange={(active) => setDraft({ ...draft, active })} />
           {tCommon("active")}
         </label>
       </div>
       <p className='text-xs text-muted-foreground'>{t("fieldsHint")}</p>
       <div className='flex justify-end gap-2'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={() => { setCreating(false); setEditingCard(false); }}>
+        <Buttons type='button' variant='outline' onClick={() => { setCreating(false); setEditingCard(false); }}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' className='rounded-full' loading={busy}>{tCommon("save")}</Buttons>
+        <Buttons type='submit' loading={busy}>{tCommon("save")}</Buttons>
       </div>
     </form>
   );
@@ -186,7 +219,7 @@ export const RateCards = ({ cards, zones, carriers, onChange }: RateCardsProps) 
             {!card.active ? <Badge variant='secondary'>{tCommon("inactive")}</Badge> : null}
           </button>
         ))}
-        <Buttons type='button' variant='outline' className='rounded-full' disabled={freeCarriers.length === 0}
+        <Buttons type='button' variant='outline' disabled={freeCarriers.length === 0}
           onClick={() => { setDraft(EMPTY); setCreating(true); }}>
           <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
           {t("new")}
@@ -224,10 +257,10 @@ export const RateCards = ({ cards, zones, carriers, onChange }: RateCardsProps) 
                   </p>
                 </div>
                 <div className='flex gap-2'>
-                  <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={() => { setDraft(draftOf(selected)); setEditingCard(true); }}>
+                  <Buttons type='button' variant='outline' size='sm' onClick={() => { setDraft(draftOf(selected)); setEditingCard(true); }}>
                     {tCommon("edit")}
                   </Buttons>
-                  <Buttons type='button' variant='outline' size='sm' className='rounded-full' loading={busy} onClick={() => void removeCard(selected)}>
+                  <Buttons type='button' variant='outline' size='sm' loading={busy} onClick={() => void removeCard(selected)}>
                     {tCommon("delete")}
                   </Buttons>
                 </div>

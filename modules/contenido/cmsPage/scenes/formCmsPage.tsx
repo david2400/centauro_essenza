@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import type { z } from "zod";
 import { FormField } from "@repo/ui/form/scenes/form-field";
 import { FormTextAreaField } from "@repo/ui/form/scenes/form-area";
 import { FormSelectField } from "@repo/ui/form/scenes/form-select";
@@ -46,6 +46,7 @@ export const FormCmsPage = ({
   onSubmit,
   mode = "create",
   onCancel,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- crear y editar envían formas distintas.
 }: IFormProps<any> & { mode?: "create" | "edit"; onCancel?: () => void }) => {
   const t = useTranslations("Administre.cmsPage");
   const tForm = useTranslations("Administre.cmsPage.form");
@@ -403,7 +404,7 @@ export const FormCmsPage = ({
 
       <ActionBar message={isDirty ? tForm("unsaved") : tForm("requiredHint")}>
         {onCancel ? (
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={onCancel} disabled={isSubmitting}>
+          <Buttons type='button' variant='outline' onClick={onCancel} disabled={isSubmitting}>
             {tCommon("cancel")}
           </Buttons>
         ) : null}
@@ -411,7 +412,7 @@ export const FormCmsPage = ({
           type='submit'
           loading={isSubmitting}
           disabled={mode === "edit" && !isDirty}
-          className='rounded-full sm:min-w-40'>
+          className='sm:min-w-40'>
           {mode === "edit" ? tForm("submitEdit") : tForm("submitCreate")}
         </Buttons>
       </ActionBar>

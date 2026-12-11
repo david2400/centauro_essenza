@@ -18,7 +18,7 @@ import {
   type PayoutFileField,
 } from "../models/payout.interface";
 
-const INPUT = "h-9 rounded-lg border border-input bg-background px-2 text-sm";
+const INPUT = "h-9 field-control px-2 text-sm";
 type Section = "header" | "detail" | "footer";
 
 interface Draft {
@@ -117,7 +117,7 @@ export const PayoutFormatEditor = ({ formats: initial }: { formats: IPayoutForma
       <div className='grid gap-2'>
         <div className='flex items-center justify-between'>
           <p className='font-semibold'>{t(`sections.${section}`)}</p>
-          <Buttons type='button' variant='outline' className='h-8 rounded-full px-3 text-xs'
+          <Buttons type='button' variant='outline' className='h-8 px-3 text-xs'
             onClick={() => setColumns(section, [...columns(section), { field: section === "detail" ? "AMOUNT" : "CONSTANT", width: fixed ? 10 : 0 }])}>
             <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />{t("addColumn")}
           </Buttons>
@@ -165,12 +165,12 @@ export const PayoutFormatEditor = ({ formats: initial }: { formats: IPayoutForma
 
   return (
     <SectionCard id='payout-formats' icon={HiOutlineDocumentText} title={t("title")} hint={t("hint")} contentClassName='p-4'
-      actions={!draft ? <Buttons type='button' variant='outline' className='rounded-full' onClick={() => { setDraft(blank()); setPreview(null); }}>{t("new")}</Buttons> : undefined}>
+      actions={!draft ? <Buttons type='button' variant='outline' onClick={() => { setDraft(blank()); setPreview(null); }}>{t("new")}</Buttons> : undefined}>
       <div className='col-span-12 grid gap-4 text-sm'>
         <div className='flex flex-wrap gap-2'>
           {formats.map((f) => (
             <button key={f.id} type='button' onClick={() => { setDraft(fromFormat(f)); setPreview(null); }}
-              className={`rounded-full border px-3 py-1 text-xs ${f.active ? "border-border" : "border-dashed opacity-60"} hover:bg-muted`}>
+              className={`rounded-lg border px-3 py-1 text-xs ${f.active ? "border-border" : "border-dashed opacity-60"} hover:bg-muted`}>
               {f.name}{f.built_in ? ` · ${t("builtIn")}` : ""}
             </button>
           ))}
@@ -263,7 +263,7 @@ export const PayoutFormatEditor = ({ formats: initial }: { formats: IPayoutForma
                 <label key={kind} className='grid gap-1'>
                   <span className='font-medium'>{t(`codes.${kind}`)}</span>
                   <textarea rows={4} value={draft.codes[kind]} onChange={(e) => setDraft({ ...draft, codes: { ...draft.codes, [kind]: e.target.value } })}
-                    className='rounded-lg border border-input bg-background p-2 font-mono text-xs' />
+                    className='field-control p-2 font-mono text-xs' />
                   <span className='text-xs text-muted-foreground'>{t(`codes.${kind}Hint`)}</span>
                 </label>
               ))}
@@ -277,9 +277,9 @@ export const PayoutFormatEditor = ({ formats: initial }: { formats: IPayoutForma
               <pre className='max-h-64 overflow-auto rounded-lg border border-border bg-muted/30 p-3 font-mono text-xs'>{preview}</pre>
             ) : null}
             <div className='flex flex-wrap justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => { setDraft(null); setPreview(null); }}>{tCommon("cancel")}</Buttons>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => void runPreview()}>{t("preview")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{tCommon("save")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => { setDraft(null); setPreview(null); }}>{tCommon("cancel")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => void runPreview()}>{t("preview")}</Buttons>
+              <Buttons type='submit' loading={busy}>{tCommon("save")}</Buttons>
             </div>
           </form>
         ) : null}

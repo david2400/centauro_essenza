@@ -60,19 +60,19 @@ export const DetailHeader = ({
       </div>
       <div className='flex flex-wrap gap-2'>
         {canEditHeader ? (
-          <Buttons variant='outline' onClick={onEdit} className='rounded-full'>
+          <Buttons variant='outline' onClick={onEdit}>
             <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
             {t("editTitle")}
           </Buttons>
         ) : null}
         {actions.includes("reject") ? (
-          <Buttons variant='danger' onClick={() => onAction("reject")} className='rounded-full'>
+          <Buttons variant='danger' onClick={() => onAction("reject")}>
             <HiOutlineXCircle className='h-4 w-4' aria-hidden='true' />
             {t("actions.X")}
           </Buttons>
         ) : null}
         {ACTION_BUTTONS.filter((item) => actions.includes(item.action)).map(({ action, code, icon: Icon }) => (
-          <Buttons key={action} onClick={() => onAction(action)} className='rounded-full'>
+          <Buttons key={action} onClick={() => onAction(action)}>
             <Icon className='h-4 w-4' aria-hidden='true' />
             {t(`actions.${code}` as never)}
           </Buttons>

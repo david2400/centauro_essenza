@@ -166,10 +166,10 @@ export const IssueInvoiceDialog = ({
         )}
 
         <div className='flex justify-end gap-2'>
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={onClose}>
+          <Buttons type='button' variant='outline' onClick={onClose}>
             {tCommon("cancel")}
           </Buttons>
-          <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+          <Buttons type='submit' loading={isSubmitting}>
             <HiOutlineDocumentCheck className='h-4 w-4' aria-hidden='true' />
             {ti("submit")}
           </Buttons>

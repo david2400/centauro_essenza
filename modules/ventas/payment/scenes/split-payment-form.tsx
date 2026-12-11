@@ -6,10 +6,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { Textarea } from "@repo/ui/inputs/scenes/textarea";
 import { HiOutlineCreditCard, HiOutlineInformationCircle, HiOutlinePlus, HiOutlineSparkles, HiOutlineTrash } from "react-icons/hi2";
 import { notify } from "@/components/notifications";
 import { cn } from "@/lib/utils";
 import { formatMoney } from "@/lib/format";
+import { MoneyInput } from "@/components/money-input";
 import { KIND_ICONS } from "@/modules/ventas/paymentMethod/scenes/formPaymentMethod";
 import { isPaymentKind, type IPaymentMethod } from "@/modules/ventas/paymentMethod/models/paymentMethod.interface";
 import { registerSplitPaymentServerAction } from "@/app/[locale]/ventas/payments/actions";
@@ -17,8 +20,7 @@ import { registerSplitPaymentServerAction } from "@/app/[locale]/ventas/payments
 /** Un cobro dividido admite hasta 10 medios (igual que el backend). */
 const MAX_LINES = 10;
 
-const inputClass =
-  "h-9 w-full rounded-md border border-input bg-background px-3 text-sm tabular-nums outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive";
+const FIELD_INPUT = "h-9 px-3 md:text-sm";
 
 interface SplitLine {
   key: number;
@@ -195,7 +197,7 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                   <button
                     type='button'
                     onClick={() => removeLine(line.key)}
-                    className='inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-destructive hover:bg-destructive/10'>
+                    className='inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-destructive hover:bg-destructive/10'>
                     <HiOutlineTrash className='h-3.5 w-3.5' aria-hidden='true' />
                     {ts("remove")}
                   </button>
@@ -211,7 +213,7 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                     aria-checked={String(m.id) === line.methodId}
                     onClick={() => update(line.key, { methodId: String(m.id), tendered: m.allows_change ? line.tendered : "" })}
                     className={cn(
-                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "rounded-lg border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       String(m.id) === line.methodId ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted",
                     )}>
                     {m.name}
@@ -224,14 +226,10 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                   <label className='text-xs font-medium text-muted-foreground' htmlFor={`${id}-amount`}>
                     {ts("amountLabel")} *
                   </label>
-                  <span className='relative'>
-                    <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground'>$</span>
-                    <input
+                  <MoneyInput
                       id={`${id}-amount`}
-                      className={cn(inputClass, "pl-7", auto && "cursor-default bg-muted/50 font-semibold")}
-                      type='number'
-                      inputMode='decimal'
-                      min={0}
+                      className={cn(auto && "bg-muted/50")}
+                      inputClassName={cn(auto && "cursor-default font-semibold")}
                       step='1'
                       readOnly={auto}
                       autoFocus={index === 0}
@@ -241,7 +239,6 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                       value={auto ? String(autoAmount) : line.amount}
                       onChange={(e) => update(line.key, { amount: e.target.value })}
                     />
-                  </span>
                   {index === lastIndex ? (
                     auto ? (
                       <span className='flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground'>
@@ -276,25 +273,18 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                     <label className='text-xs font-medium text-muted-foreground' htmlFor={`${id}-tendered`}>
                       {ts("tenderedLabel")}
                     </label>
-                    <span className='relative'>
-                      <span className='pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground'>$</span>
-                      <input
+                    <MoneyInput
                         id={`${id}-tendered`}
-                        className={cn(inputClass, "pl-7")}
-                        type='number'
-                        inputMode='decimal'
-                        min={0}
                         step='1'
                         placeholder={ts("tenderedPlaceholder")}
                         aria-invalid={tenderedLow}
                         value={line.tendered}
                         onChange={(e) => update(line.key, { tendered: e.target.value })}
                       />
-                    </span>
                     {tenderedLow ? (
-                      <span className='text-xs text-amber-700 dark:text-amber-400'>{ts("errors.tendered")}</span>
+                      <span className='text-xs font-medium text-warning'>{ts("errors.tendered")}</span>
                     ) : tendered > amount && amount > 0 ? (
-                      <span className='text-xs font-semibold text-emerald-700 dark:text-emerald-400'>
+                      <span className='text-xs font-semibold text-success'>
                         {ts("lineChange", { amount: formatMoney(tendered - amount) })}
                       </span>
                     ) : null}
@@ -307,9 +297,9 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
                       {t("fields.reference")}
                       {method.requires_reference ? " *" : ` (${ts("optional")})`}
                     </label>
-                    <input
+                    <Input
                       id={`${id}-reference`}
-                      className={inputClass}
+                      className={FIELD_INPUT}
                       maxLength={120}
                       autoComplete='off'
                       placeholder={ts("referencePlaceholder")}
@@ -325,7 +315,7 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
               {method &&
               amount > 0 &&
               ((method.min_amount != null && amount < method.min_amount) || (method.max_amount != null && amount > method.max_amount)) ? (
-                <p className='text-xs text-amber-700 dark:text-amber-400'>
+                <p className='text-xs font-medium text-warning'>
                   {t("register.outOfLimits", {
                     min: method.min_amount != null ? formatMoney(method.min_amount) : "—",
                     max: method.max_amount != null ? formatMoney(method.max_amount) : "—",
@@ -342,18 +332,18 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
         })}
       </ol>
 
-      <Buttons type='button' variant='outline' className='justify-self-start rounded-full' disabled={lines.length >= MAX_LINES} onClick={addLine}>
+      <Buttons type='button' variant='outline' className='justify-self-start' disabled={lines.length >= MAX_LINES} onClick={addLine}>
         <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
         {ts("add")}
       </Buttons>
 
       <label className='grid gap-1 text-sm font-medium' htmlFor='split-notes'>
         {t("fields.notes")}
-        <textarea
+        <Textarea
           id='split-notes'
           rows={2}
           maxLength={500}
-          className='w-full rounded-md border border-input bg-background px-3 py-2 text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring'
+          className='min-h-16 font-normal md:text-sm'
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
         />
@@ -373,14 +363,14 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
           <dd
             className={cn(
               "font-semibold tabular-nums",
-              overBalance ? "text-destructive" : remaining > 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400",
+              overBalance ? "text-destructive" : remaining > 0 ? "text-warning" : "text-success",
             )}>
             {formatMoney(Math.abs(remaining))}
           </dd>
         </div>
         <div>
           <dt className='text-xs text-muted-foreground'>{t("register.change")}</dt>
-          <dd className='font-semibold tabular-nums text-emerald-700 dark:text-emerald-400'>{formatMoney(change)}</dd>
+          <dd className='font-semibold tabular-nums text-success'>{formatMoney(change)}</dd>
         </div>
       </dl>
       {overBalance ? (
@@ -392,10 +382,10 @@ export const SplitPaymentForm = ({ orderId, collectable, methods, onDone, onCanc
       ) : null}
 
       <div className='flex justify-end gap-2'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={onCancel}>
+        <Buttons type='button' variant='outline' onClick={onCancel}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' loading={busy} disabled={assigned <= 0 || overBalance} className='rounded-full'>
+        <Buttons type='submit' loading={busy} disabled={assigned <= 0 || overBalance}>
           {ts("submit", { count: lines.length, amount: formatMoney(assigned) })}
         </Buttons>
       </div>

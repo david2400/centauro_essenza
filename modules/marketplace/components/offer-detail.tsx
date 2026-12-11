@@ -121,7 +121,7 @@ export const OfferDetail = ({ offer, access }: { offer: IOfferDetail; access: IM
               </Link>
             ) : null}
             {allowed.map((action) => (
-              <Buttons key={action} type='button' size='sm' className='rounded-full'
+              <Buttons key={action} type='button' size='sm'
                 variant={DANGER.includes(action) ? "outline" : "default"} loading={busy === action} disabled={busy != null}
                 onClick={() => void run(action)}>
                 {tActions(`${action}.label`)}
@@ -132,14 +132,14 @@ export const OfferDetail = ({ offer, access }: { offer: IOfferDetail; access: IM
       />
 
       <p className={offer.visible
-        ? "rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-4 text-sm"
+        ? "rounded-2xl border border-success/30 bg-success/5 p-4 text-sm"
         : "rounded-2xl border border-border bg-muted/30 p-4 text-sm text-muted-foreground"}>
         {offer.visible ? td("visible") : td("notVisible")}
       </p>
 
       {warnings.length > 0 ? (
-        <div className='flex gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4 text-sm'>
-          <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-amber-600' aria-hidden='true' />
+        <div className='flex gap-3 rounded-2xl border border-warning/40 bg-warning/5 p-4 text-sm'>
+          <HiOutlineExclamationTriangle className='mt-0.5 h-5 w-5 shrink-0 text-warning' aria-hidden='true' />
           <ul className='grid gap-1'>{warnings.map((warning) => <li key={warning}>{warning}</li>)}</ul>
         </div>
       ) : null}
@@ -201,7 +201,7 @@ const OfferHistory = ({ offerId }: { offerId: number }) => {
   };
   return (
     <SectionCard id='offer-history' icon={HiOutlineClock} title={th("title")}
-      actions={<Buttons type='button' size='sm' variant='outline' className='rounded-full' loading={loading} onClick={() => void load()}>{events ? th("reload") : th("load")}</Buttons>}
+      actions={<Buttons type='button' size='sm' variant='outline' loading={loading} onClick={() => void load()}>{events ? th("reload") : th("load")}</Buttons>}
       contentClassName='p-4'>
       {error ? <p className='col-span-12 text-sm text-destructive'>{error}</p> : null}
       {events == null ? (

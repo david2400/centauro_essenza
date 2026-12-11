@@ -115,10 +115,10 @@ export const TaxRateForm = ({ item, onClose }: { item: ITaxRate | null; onClose:
         </p>
       ) : null}
       <div className='col-span-12 flex justify-end gap-2'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={onClose}>
+        <Buttons type='button' variant='outline' onClick={onClose}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {tCommon("save")}
         </Buttons>
       </div>

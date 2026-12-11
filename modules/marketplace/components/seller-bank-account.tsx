@@ -19,7 +19,7 @@ import {
   type IBankAccount,
 } from "../models/payout.interface";
 
-const INPUT = "h-10 rounded-lg border border-input bg-background px-3 text-sm";
+const INPUT = "h-10 field-control px-3 text-sm";
 const ANY_ENTITY = "";
 
 interface FormState {
@@ -96,7 +96,7 @@ export const SellerBankAccount = ({ sellerId, account: initial, banks, canManage
   return (
     <SectionCard id='seller-bank-account' icon={HiOutlineBuildingLibrary} title={t("title")} hint={t("hint")} contentClassName='p-4'
       actions={canManage && !editing ? (
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={edit}>{account ? t("edit") : t("add")}</Buttons>
+        <Buttons type='button' variant='outline' onClick={edit}>{account ? t("edit") : t("add")}</Buttons>
       ) : undefined}>
       <div className='col-span-12 grid gap-3 text-sm'>
         {editing ? (
@@ -154,8 +154,8 @@ export const SellerBankAccount = ({ sellerId, account: initial, banks, canManage
               </label>
             </div>
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setEditing(false)}>{tCommon("cancel")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{tCommon("save")}</Buttons>
+              <Buttons type='button' variant='outline' onClick={() => setEditing(false)}>{tCommon("cancel")}</Buttons>
+              <Buttons type='submit' loading={busy}>{tCommon("save")}</Buttons>
             </div>
           </form>
         ) : account ? (

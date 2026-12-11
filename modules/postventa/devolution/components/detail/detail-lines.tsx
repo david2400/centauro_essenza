@@ -120,7 +120,7 @@ export const DetailLines = ({
           <p className='text-sm text-muted-foreground'>{canEditLines ? tf("linesEditable") : tf("linesLocked")}</p>
         </div>
         {canEditLines ? (
-          <Buttons size='sm' disabled={!canAdd} onClick={onAdd} className='rounded-full'>
+          <Buttons size='sm' disabled={!canAdd} onClick={onAdd}>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {tDetails("create")}
           </Buttons>

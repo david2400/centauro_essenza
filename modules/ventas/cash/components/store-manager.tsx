@@ -67,7 +67,7 @@ export const StoreManager = ({ stores, warehouses }: { stores: IStore[]; warehou
           <span className='tabular-nums'>
             {row.original.registers_count ?? 0}
             {(row.original.open_registers ?? 0) > 0 ? (
-              <span className='ml-1 text-xs text-emerald-700 dark:text-emerald-400'>{t("openShort", { count: row.original.open_registers ?? 0 })}</span>
+              <span className='ml-1 text-xs font-medium text-success'>{t("openShort", { count: row.original.open_registers ?? 0 })}</span>
             ) : null}
           </span>
         ),

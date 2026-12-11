@@ -6,14 +6,15 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Modal } from "@repo/ui/modals/scenes/dialog/modal";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { Textarea } from "@repo/ui/inputs/scenes/textarea";
 import { HiOutlineExclamationTriangle } from "react-icons/hi2";
 import { formatMoney } from "@/lib/format";
+import { MoneyInput } from "@/components/money-input";
 import type { IPayment, PaymentAction } from "../models/payment.interface";
 
 export type DialogAction = Exclude<PaymentAction, "sync">;
 
-const inputClass =
-  "w-full rounded-md border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 /**
  * Confirmar (referencia), rechazar (motivo), anular (motivo obligatorio) o reembolsar
@@ -97,18 +98,25 @@ export const PaymentActionDialog = ({
           {action === "confirm" ? (
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium'>{t("fields.reference")}</span>
-              <input className={inputClass} value={reference} onChange={(event) => setReference(event.target.value)} maxLength={120} />
+              <Input
+                className='h-9 px-3 md:text-sm'
+                autoComplete='off'
+                autoFocus
+                value={reference}
+                onChange={(event) => setReference(event.target.value)}
+                maxLength={120}
+              />
             </label>
           ) : null}
 
           {action === "refund" ? (
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium'>{t("dialog.refundAmount")}</span>
-              <input
-                className={inputClass}
-                type='number'
+              <MoneyInput
+                className='h-10'
+                inputClassName='h-10 text-base'
                 inputMode='numeric'
-                min={0}
+                autoFocus
                 max={refundable}
                 step='1'
                 value={amount}
@@ -118,7 +126,7 @@ export const PaymentActionDialog = ({
               {payment?.provider === "MERCADO_PAGO" ? (
                 <span className='text-xs text-muted-foreground'>{t("dialog.refundGateway")}</span>
               ) : payment?.provider ? (
-                <span className='flex gap-1.5 text-xs text-amber-700 dark:text-amber-400'>
+                <span className='flex gap-1.5 text-xs font-medium text-warning'>
                   <HiOutlineExclamationTriangle className='mt-0.5 h-3.5 w-3.5 shrink-0' aria-hidden='true' />
                   {t("dialog.refundManual")}
                 </span>
@@ -132,7 +140,14 @@ export const PaymentActionDialog = ({
                 {t("dialog.reason")}
                 {action === "void" ? " *" : ""}
               </span>
-              <textarea className={inputClass} rows={3} value={reason} onChange={(event) => setReason(event.target.value)} maxLength={500} />
+              <Textarea
+                className='md:text-sm'
+                rows={3}
+                value={reason}
+                onChange={(event) => setReason(event.target.value)}
+                maxLength={500}
+                autoFocus={action !== "refund"}
+              />
             </label>
           ) : null}
 
@@ -143,14 +158,13 @@ export const PaymentActionDialog = ({
           ) : null}
 
           <div className='flex justify-end gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={onClose}>
+            <Buttons type='button' variant='outline' onClick={onClose}>
               {tCommon("cancel")}
             </Buttons>
             <Buttons
               type='submit'
               loading={busy}
-              variant={action === "void" || action === "decline" ? "danger" : "default"}
-              className='rounded-full'>
+              variant={action === "void" || action === "decline" ? "danger" : "default"}>
               {action ? t(`actions.${action}`) : ""}
             </Buttons>
           </div>

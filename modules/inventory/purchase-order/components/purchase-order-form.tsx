@@ -129,7 +129,7 @@ export const PurchaseOrderForm = ({ order, options, supplierId }: { order?: IPur
               <FormField controller={{ control, name: `lines.${index}.unit_cost` }} label={tf("unitCost")} inputMode='decimal'
                 description={agreed?.unit_cost != null ? tf("agreedCost", { amount: formatMoney(agreed.unit_cost) }) : undefined}
                 className='col-span-5 md:col-span-3' />
-              <Buttons type='button' variant='outline' className='col-span-2 rounded-full md:col-span-1' disabled={fields.length === 1}
+              <Buttons type='button' variant='outline' className='col-span-2 md:col-span-1' disabled={fields.length === 1}
                 onClick={() => remove(index)} aria-label={tf("removeLine")}>
                 <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
               </Buttons>
@@ -138,13 +138,13 @@ export const PurchaseOrderForm = ({ order, options, supplierId }: { order?: IPur
         })}
         {errors.lines?.message ? <p className='col-span-12 text-sm text-destructive'>{errors.lines.message}</p> : null}
         <div className='col-span-12 flex flex-wrap gap-2'>
-          <Buttons type='button' variant='outline' className='rounded-full' disabled={fields.length >= 200}
+          <Buttons type='button' variant='outline' disabled={fields.length >= 200}
             onClick={() => append({ sku_id: "", quantity: "1", unit_cost: "" })}>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {tf("addLine")}
           </Buttons>
           {catalog.length > 0 ? (
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={loadCatalog}>
+            <Buttons type='button' variant='outline' onClick={loadCatalog}>
               <HiOutlineArrowDownTray className='h-4 w-4' aria-hidden='true' />
               {tf("loadCatalog", { count: catalog.length })}
             </Buttons>
@@ -157,7 +157,7 @@ export const PurchaseOrderForm = ({ order, options, supplierId }: { order?: IPur
           className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{isNew ? tf("saveDraft") : tCommon("save")}</Buttons>
+        <Buttons type='submit' loading={isSubmitting}>{isNew ? tf("saveDraft") : tCommon("save")}</Buttons>
       </ActionBar>
     </form>
   );

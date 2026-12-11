@@ -249,19 +249,19 @@ export const ConsignmentManager = ({ page, stats, options, canManage }: IConsign
               <span className='font-medium text-foreground'>{t("adjust.counted")}</span>
               <input type='number' min={0} step={1} required value={count.counted} inputMode='numeric'
                 onChange={(event) => setCount({ ...count, counted: event.target.value })}
-                className='h-10 rounded-lg border border-input bg-background px-3 text-sm tabular-nums' />
+                className='h-10 field-control px-3 text-sm tabular-nums' />
             </label>
             <label className='grid gap-1.5 text-sm'>
               <span className='font-medium text-foreground'>{t("adjust.reason")}</span>
               <textarea required minLength={5} maxLength={500} rows={2} value={count.reason}
                 onChange={(event) => setCount({ ...count, reason: event.target.value })}
-                className='rounded-lg border border-input bg-background px-3 py-2 text-sm' />
+                className='field-control px-3 py-2 text-sm' />
             </label>
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setAdjusting(null)}>
+              <Buttons type='button' variant='outline' onClick={() => setAdjusting(null)}>
                 {tCommon("cancel")}
               </Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>{t("adjust.label")}</Buttons>
+              <Buttons type='submit' loading={busy}>{t("adjust.label")}</Buttons>
             </div>
           </form>
         ) : null}

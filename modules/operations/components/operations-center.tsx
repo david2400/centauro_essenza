@@ -56,10 +56,10 @@ export const OperationsCenter = ({ data }: { data: IAlerts }) => {
         icon={HiOutlineBellAlert} eyebrow={tCrud("domains.operations")}
         actions={
           <div className='flex flex-wrap gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setShowEmpty(!showEmpty)}>
+            <Buttons type='button' variant='outline' onClick={() => setShowEmpty(!showEmpty)}>
               {showEmpty ? t("hideEmpty") : t("showEmpty")}
             </Buttons>
-            <Buttons type='button' className='rounded-full' loading={refreshing} onClick={refresh}>
+            <Buttons type='button' loading={refreshing} onClick={refresh}>
               <HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />
               {t("refresh")}
             </Buttons>

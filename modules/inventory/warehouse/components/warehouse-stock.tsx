@@ -16,7 +16,7 @@ import type { IWarehouse, IWarehouseStock } from "../models/warehouse.interface"
 import { updateMinThresholdServerAction } from "@/app/[locale]/inventory/warehouses/actions";
 
 const inputClass =
-  "h-9 rounded-lg border border-input bg-background px-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  "field-control h-9 px-2 text-sm";
 
 /** Mínimo editable en línea: guarda al confirmar (Enter o botón) y solo si cambió. */
 const MinCell = ({ warehouseId, row }: { warehouseId: number; row: IWarehouseStock }) => {
@@ -138,11 +138,11 @@ export const WarehouseStock = ({
             </thead>
             <tbody className='divide-y divide-border'>
               {stock.items.map((row) => (
-                <tr key={row.sku_id} className={cn(row.below_min && "bg-amber-500/5")}>
+                <tr key={row.sku_id} className={cn(row.below_min && "bg-warning/5")}>
                   <td className='px-3 py-2'>
                     <div className='flex items-center gap-2'>
                       {row.below_min ? (
-                        <HiOutlineExclamationTriangle className='h-4 w-4 shrink-0 text-amber-600' aria-label={t("belowMin")} />
+                        <HiOutlineExclamationTriangle className='h-4 w-4 shrink-0 text-warning' aria-label={t("belowMin")} />
                       ) : null}
                       <div className='min-w-0'>
                         <p className='truncate font-medium'>{[row.product_name, row.sku_name].filter(Boolean).join(" · ")}</p>
@@ -152,7 +152,7 @@ export const WarehouseStock = ({
                   </td>
                   <td className='px-3 py-2 text-right tabular-nums'>{formatNumber(row.on_hand ?? 0)}</td>
                   <td className='px-3 py-2 text-right tabular-nums text-muted-foreground'>{formatNumber(row.reserved ?? 0)}</td>
-                  <td className={cn("px-3 py-2 text-right font-medium tabular-nums", row.below_min && "text-amber-700 dark:text-amber-400")}>
+                  <td className={cn("px-3 py-2 text-right font-medium tabular-nums", row.below_min && "text-warning")}>
                     {formatNumber(row.available ?? 0)}
                   </td>
                   <td className='px-3 py-1'>
@@ -171,11 +171,11 @@ export const WarehouseStock = ({
         <nav aria-label={t("pagination")} className='flex items-center justify-between gap-3 text-sm'>
           <p className='text-muted-foreground'>{t("pageOf", { page: pageNumber, pages: stock.totalPages, total: formatNumber(stock.total) })}</p>
           <div className='flex gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' disabled={pageNumber <= 1 || pending}
+            <Buttons type='button' variant='outline' disabled={pageNumber <= 1 || pending}
               onClick={() => navigate({ page: pageNumber - 1 > 1 ? String(pageNumber - 1) : null })}>
               {t("previous")}
             </Buttons>
-            <Buttons type='button' variant='outline' className='rounded-full' disabled={pageNumber >= stock.totalPages || pending}
+            <Buttons type='button' variant='outline' disabled={pageNumber >= stock.totalPages || pending}
               onClick={() => navigate({ page: String(pageNumber + 1) })}>
               {t("next")}
             </Buttons>

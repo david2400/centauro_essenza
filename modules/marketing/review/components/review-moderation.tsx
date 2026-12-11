@@ -234,7 +234,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
 
   const pill = (active: boolean) =>
     classNames(
-      "rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+      "rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
       active
         ? "border-primary bg-primary text-primary-foreground"
         : "border-border text-muted-foreground hover:text-foreground",
@@ -277,7 +277,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("searchPlaceholder")}
-                className='h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30'
+                className='field-control h-9 w-full pl-9 pr-3 text-sm text-foreground'
               />
             </label>
             <div role='group' aria-label={t("ratingFilter")} className='flex flex-wrap gap-2'>
@@ -336,19 +336,18 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
             </label>
             {selectedVisible.length > 0 ? (
               <div className='flex flex-wrap gap-2' aria-live='polite'>
-                <Buttons size='sm' onClick={() => bulkModerate("APPROVED")} className='rounded-full'>
+                <Buttons size='sm' onClick={() => bulkModerate("APPROVED")}>
                   <HiOutlineCheck className='h-4 w-4' aria-hidden='true' />
                   {t("approve")}
                 </Buttons>
                 <Buttons
                   size='sm'
                   variant='outline'
-                  onClick={() => bulkModerate("REJECTED")}
-                  className='rounded-full'>
+                  onClick={() => bulkModerate("REJECTED")}>
                   <HiOutlineXMark className='h-4 w-4' aria-hidden='true' />
                   {t("reject")}
                 </Buttons>
-                <Buttons size='sm' variant='danger' onClick={bulkDelete} className='rounded-full'>
+                <Buttons size='sm' variant='danger' onClick={bulkDelete}>
                   <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                   {tCrud("deleteSelected")}
                 </Buttons>
@@ -428,8 +427,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                       <Buttons
                         size='sm'
                         loading={isBusy}
-                        onClick={() => moderate(review, "APPROVED")}
-                        className='rounded-full'>
+                        onClick={() => moderate(review, "APPROVED")}>
                         <HiOutlineCheck className='h-4 w-4' aria-hidden='true' />
                         {t("approve")}
                       </Buttons>
@@ -439,13 +437,12 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                         size='sm'
                         variant='outline'
                         disabled={isBusy}
-                        onClick={() => moderate(review, "REJECTED")}
-                        className='rounded-full'>
+                        onClick={() => moderate(review, "REJECTED")}>
                         <HiOutlineXMark className='h-4 w-4' aria-hidden='true' />
                         {t("reject")}
                       </Buttons>
                     ) : null}
-                    <Buttons size='sm' variant='outline' disabled={isBusy} onClick={() => reply(review)} className='rounded-full'>
+                    <Buttons size='sm' variant='outline' disabled={isBusy} onClick={() => reply(review)}>
                       <HiOutlineChatBubbleLeftRight className='h-4 w-4' aria-hidden='true' />
                       {review.store_response ? t("replyEdit") : t("reply")}
                     </Buttons>
@@ -455,7 +452,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                       disabled={isBusy}
                       aria-label={tCommon("deleteAria", { name: review.title || review.customer_name || "" })}
                       onClick={() => remove(review)}
-                      className='rounded-full text-destructive hover:text-destructive'>
+                      className='text-destructive hover:text-destructive'>
                       <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                       {tCommon("delete")}
                     </Buttons>

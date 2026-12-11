@@ -87,19 +87,19 @@ export const SupplierDetail = ({ supplier, products }: { supplier: ISupplier; pr
           <>
             <SupplierStatusBadge status={supplier.status} />
             {supplier.status !== "ACTIVE" ? (
-              <Buttons type='button' variant='outline' className='rounded-full' loading={working} onClick={() => change(supplier, "ACTIVE")}>
+              <Buttons type='button' variant='outline' loading={working} onClick={() => change(supplier, "ACTIVE")}>
                 <HiOutlineCheckCircle className='h-4 w-4' aria-hidden='true' />
                 {tStatus("activate")}
               </Buttons>
             ) : null}
             {supplier.status !== "BLOCKED" ? (
-              <Buttons type='button' variant='outline' className='rounded-full' loading={working} onClick={() => change(supplier, "BLOCKED")}>
+              <Buttons type='button' variant='outline' loading={working} onClick={() => change(supplier, "BLOCKED")}>
                 <HiOutlineNoSymbol className='h-4 w-4' aria-hidden='true' />
                 {tStatus("block")}
               </Buttons>
             ) : null}
             {supplier.status === "ACTIVE" ? (
-              <Buttons type='button' variant='ghost' className='rounded-full' loading={working} onClick={() => change(supplier, "INACTIVE")}>
+              <Buttons type='button' variant='ghost' loading={working} onClick={() => change(supplier, "INACTIVE")}>
                 <HiOutlinePauseCircle className='h-4 w-4' aria-hidden='true' />
                 {tStatus("inactivate")}
               </Buttons>
@@ -123,8 +123,8 @@ export const SupplierDetail = ({ supplier, products }: { supplier: ISupplier; pr
         </div>
       ) : null}
       {!supplier.document ? (
-        <div role='status' className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm'>
-          <p className='text-amber-900 dark:text-amber-200'>{td("missingDocument")}</p>
+        <div role='status' className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/40 bg-warning/10 p-4 text-sm'>
+          <p className='text-warning'>{td("missingDocument")}</p>
           <Link href={`${SUPPLIERS_HREF}/${supplier.id}/edit`} className='font-medium text-primary underline-offset-4 hover:underline'>
             {td("complete")}
           </Link>
@@ -175,8 +175,8 @@ export const SupplierDetail = ({ supplier, products }: { supplier: ISupplier; pr
           </dl>
           {supplier.great_contributor || supplier.self_retainer ? (
             <div className='flex flex-wrap gap-1.5'>
-              {supplier.great_contributor ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{t("fields.greatContributor")}</span> : null}
-              {supplier.self_retainer ? <span className='rounded-full bg-muted px-2 py-0.5 text-xs'>{t("fields.selfRetainer")}</span> : null}
+              {supplier.great_contributor ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs'>{t("fields.greatContributor")}</span> : null}
+              {supplier.self_retainer ? <span className='rounded-md bg-muted px-2 py-0.5 text-xs'>{t("fields.selfRetainer")}</span> : null}
             </div>
           ) : null}
         </Card>
@@ -235,7 +235,7 @@ export const SupplierDetail = ({ supplier, products }: { supplier: ISupplier; pr
                 <li key={contact.id ?? contact.name} className='rounded-xl border border-border p-3 text-sm'>
                   <div className='flex items-center justify-between gap-2'>
                     <p className='truncate font-medium'>{contact.name}</p>
-                    {contact.primary ? <span className='rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary'>{td("primary")}</span> : null}
+                    {contact.primary ? <span className='rounded-md bg-primary/10 px-2 py-0.5 text-xs text-primary'>{td("primary")}</span> : null}
                   </div>
                   <p className='text-xs text-muted-foreground'>
                     {[contact.position, contact.area ? tOpt(`areas.${contact.area}` as never) : null].filter(Boolean).join(" · ")}

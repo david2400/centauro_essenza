@@ -169,8 +169,8 @@ export const InvoiceManager = ({ page, summary, settings }: InvoiceManagerProps)
       rowLabel={(row) => row.full_number ?? `#${row.id}`}
       extraRowActions={rowActions}>
       {settings && !settings.ready ? (
-        <section className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/5 p-4 text-sm'>
-          <p className='flex items-center gap-2 text-amber-800 dark:text-amber-300'>
+        <section className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-warning/30 bg-warning/5 p-4 text-sm'>
+          <p className='flex items-center gap-2 text-warning'>
             <HiOutlineClock className='h-4 w-4 shrink-0' aria-hidden='true' />
             {tl("notReady")}
           </p>

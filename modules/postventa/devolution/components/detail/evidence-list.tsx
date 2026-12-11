@@ -24,7 +24,7 @@ export const EvidenceList = ({
     <div className='space-y-3'>
       <div className='flex items-center justify-between'>
         <h3 className='text-base font-semibold text-foreground'>{tEvidences("title")}</h3>
-        <Buttons size='sm' variant='outline' onClick={onAdd} className='rounded-full'>
+        <Buttons size='sm' variant='outline' onClick={onAdd}>
           <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
           {tEvidences("create")}
         </Buttons>
@@ -46,7 +46,7 @@ export const EvidenceList = ({
                   size='sm'
                   variant='ghost'
                   aria-label={tCommon("deleteAria", { name: evidence.evidence_type ?? `#${evidence.id}` })}
-                  className='rounded-full text-destructive hover:text-destructive'
+                  className='text-destructive hover:text-destructive'
                   onClick={() => onDelete(evidence)}>
                   <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                 </Buttons>

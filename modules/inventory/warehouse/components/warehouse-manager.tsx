@@ -120,7 +120,7 @@ export const WarehouseManager = ({ page, stats }: IWarehouseManagerProps) => {
           return (
             <div className='flex min-w-24 items-center gap-2'>
               <div className='h-1.5 flex-1 overflow-hidden rounded-full bg-muted' role='presentation'>
-                <div className={cn("h-full rounded-full", value > 90 ? "bg-destructive" : value > 75 ? "bg-amber-500" : "bg-emerald-500")}
+                <div className={cn("h-full rounded-full", value > 90 ? "bg-destructive" : value > 75 ? "bg-warning" : "bg-success")}
                   style={{ width: `${width}%` }} />
               </div>
               <span className='w-12 text-right text-xs tabular-nums'>{formatNumber(value)} %</span>
@@ -135,7 +135,7 @@ export const WarehouseManager = ({ page, stats }: IWarehouseManagerProps) => {
         meta: { label: t("fields.belowMin"), align: "right", exportValue: (row) => row.below_min_count },
         cell: ({ row }) =>
           (row.original.below_min_count ?? 0) > 0 ? (
-            <span className='inline-flex items-center gap-1 text-amber-700 tabular-nums dark:text-amber-400'>
+            <span className='inline-flex items-center gap-1 text-warning tabular-nums dark:text-amber-400'>
               <HiOutlineExclamationTriangle className='h-4 w-4' aria-hidden='true' />
               {formatNumber(row.original.below_min_count ?? 0)}
             </span>
@@ -154,7 +154,6 @@ export const WarehouseManager = ({ page, stats }: IWarehouseManagerProps) => {
         ),
       },
     ],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [t, tTypes, tCommon, tCrud],
   );
 

@@ -14,8 +14,10 @@ const RUTAS_PUBLICAS = ['/auth/'];
  * Deja pasar todo sin login. Ojo: las llamadas al backend via server_fetch siguen
  * saliendo sin token; si el backend valida el JWT respondera 401. Para apagarlo
  * del todo hay que quitar la variable, nunca comitearla en true.
+ * En produccion nunca aplica, aunque la variable quede puesta por error.
  */
-const SIN_AUTH = process.env.DEV_SKIP_AUTH === '1';
+// eslint-disable-next-line turbo/no-undeclared-env-vars -- variable solo de desarrollo; no va en turbo.json.
+const SIN_AUTH = process.env.DEV_SKIP_AUTH === '1' && process.env.NODE_ENV !== 'production';
 
 /**
  * 1) Auth.js envuelve el middleware de idiomas para RENOVAR el token de access_control (dura

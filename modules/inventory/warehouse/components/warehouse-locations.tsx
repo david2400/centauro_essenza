@@ -91,10 +91,10 @@ const LocationForm = ({
           onChange={(checked) => setValue("active", checked)} />
       </div>
       <div className='col-span-12 flex justify-end gap-2'>
-        <Buttons type='button' variant='outline' className='rounded-full' onClick={onDone}>
+        <Buttons type='button' variant='outline' onClick={onDone}>
           {tCommon("cancel")}
         </Buttons>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {location ? tCommon("save") : t("add")}
         </Buttons>
       </div>
@@ -127,7 +127,7 @@ export const WarehouseLocations = ({ warehouse, locations }: { warehouse: IWareh
   };
 
   const addButton = (
-    <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setEditing({ open: true, location: null })}>
+    <Buttons type='button' variant='outline' onClick={() => setEditing({ open: true, location: null })}>
       <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
       {t("add")}
     </Buttons>

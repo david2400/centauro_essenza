@@ -11,9 +11,16 @@ import { ServerApiError } from '@/server/lib/types';
  */
 const ALLOWED_TYPES = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/webp']);
 
+/**
+ * Solo desarrollo local (DEV_SKIP_AUTH=1 en .env.local). En producción nunca omite la sesión, aunque la variable
+ * quede puesta por error. La variable no se declara en turbo.json porque no debe existir fuera del equipo de desarrollo.
+ */
+// eslint-disable-next-line turbo/no-undeclared-env-vars
+const DEV_SKIP_AUTH = process.env.DEV_SKIP_AUTH === '1' && process.env.NODE_ENV !== 'production';
+
 export async function GET(request: Request, { params }: { params: Promise<{ id: string; fileId: string }> }) {
   const session = await auth();
-  if (!session?.accessToken && process.env.DEV_SKIP_AUTH !== '1') {
+  if (!session?.accessToken && !DEV_SKIP_AUTH) {
     return NextResponse.json({ message: 'Sesión requerida' }, { status: 401 });
   }
   const { id, fileId } = await params;

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Controller, useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import type { z } from "zod";
 import { FormField } from "@repo/ui/form/scenes/form-field";
 import { FormTextAreaField } from "@repo/ui/form/scenes/form-area";
 import { FormSelectField } from "@repo/ui/form/scenes/form-select";
@@ -62,8 +62,8 @@ export type ProductKind = "SIMPLE" | "VARIANT" | "COMBO";
 
 const STATUS_TONE: Record<ProductStatus, string> = {
   DRAFT: "bg-muted text-muted-foreground",
-  ACTIVE: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  INACTIVE: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+  ACTIVE: "bg-success/10 text-success",
+  INACTIVE: "bg-warning/10 text-warning",
   ARCHIVED: "bg-destructive/10 text-destructive",
 };
 
@@ -102,6 +102,7 @@ const FIELD_SECTION: Record<string, string> = {
 const filled = (value: unknown) => value != null && String(value).trim() !== "";
 const positive = (value: unknown) => Number(value) > 0;
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- lo usan crear y editar, cada uno con su propio tipo de valores.
 export interface FormProductProps extends IFormProps<any> {
   submitLabel?: string;
   /** Destino del botón Cancelar (sin él no se muestra). */
@@ -550,7 +551,7 @@ export const FormProduct = ({
                       disabled={cost <= 0}
                       onClick={() => suggestPrice(target)}
                       title={cost > 0 ? formatMoney(Math.ceil(cost / (1 - target) / 100) * 100) : tForm("suggestNeedsCost")}
-                      className='rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50'>
+                      className='h-7 rounded-md border border-border bg-card px-2.5 text-xs font-medium tabular-nums text-foreground transition-colors hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50'>
                       {Math.round(target * 100)}%
                     </button>
                   ))}
@@ -562,7 +563,7 @@ export const FormProduct = ({
                     <div
                       className={cn(
                         "h-full rounded-full transition-all",
-                        margin < 0 ? "bg-destructive" : margin < 0.15 ? "bg-amber-500" : "bg-emerald-500",
+                        margin < 0 ? "bg-destructive" : margin < 0.15 ? "bg-warning" : "bg-success",
                       )}
                       style={{ width: `${Math.min(100, Math.max(4, Math.abs(margin) * 100))}%` }}
                     />
@@ -573,7 +574,7 @@ export const FormProduct = ({
                       {tForm("negativeMargin")}
                     </p>
                   ) : margin < 0.15 ? (
-                    <p className='mt-2 text-xs text-amber-700 dark:text-amber-400'>{tForm("lowMargin")}</p>
+                    <p className='mt-2 text-xs text-warning'>{tForm("lowMargin")}</p>
                   ) : null}
                 </div>
               ) : null}
@@ -707,7 +708,7 @@ export const FormProduct = ({
                             checked={selected}
                             onChange={() => field.onChange(option.value)}
                           />
-                          <span className={cn("w-fit rounded-full px-2 py-0.5 text-xs font-semibold", STATUS_TONE[option.value])}>
+                          <span className={cn("w-fit rounded-md px-2 py-0.5 text-xs font-semibold", STATUS_TONE[option.value])}>
                             {option.label}
                           </span>
                           <span className='text-xs leading-relaxed text-muted-foreground'>{tForm(`statusHelp.${option.value}`)}</span>
@@ -750,7 +751,7 @@ export const FormProduct = ({
                   <HiOutlineEye className='h-4 w-4 text-muted-foreground' aria-hidden='true' />
                   {tForm("preview")}
                 </span>
-                <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", STATUS_TONE[status as ProductStatus] ?? STATUS_TONE.DRAFT)}>
+                <span className={cn("rounded-md px-2 py-0.5 text-xs font-semibold", STATUS_TONE[status as ProductStatus] ?? STATUS_TONE.DRAFT)}>
                   {t(`statuses.${(status as ProductStatus) ?? "DRAFT"}`)}
                 </span>
               </div>
@@ -766,7 +767,7 @@ export const FormProduct = ({
                 )}
               </div>
               <div className='grid gap-2 p-4'>
-                <span className='w-fit rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
+                <span className='w-fit rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground'>
                   {tTypes(kind)}
                 </span>
                 <p className={cn("line-clamp-2 text-base font-semibold leading-snug", name ? "text-foreground" : "text-muted-foreground")}>
@@ -803,9 +804,9 @@ export const FormProduct = ({
                       <span
                         className={cn(
                           "shrink-0 text-xs font-medium",
-                          section.state === "complete" && "text-emerald-700 dark:text-emerald-400",
+                          section.state === "complete" && "text-success",
                           section.state === "error" && "text-destructive",
-                          section.state === "pending" && "text-amber-700 dark:text-amber-400",
+                          section.state === "pending" && "text-warning",
                           section.state === "optional" && "text-muted-foreground",
                         )}>
                         {stateLabel(section.state)}
@@ -846,7 +847,7 @@ export const FormProduct = ({
             {tCommon("cancel")}
           </Link>
         ) : null}
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full px-6'>
+        <Buttons type='submit' loading={isSubmitting} className='px-6'>
           {submitLabel ?? tCommon("save")}
         </Buttons>
       </div>
@@ -861,8 +862,8 @@ const Metric = ({ label, value, tone, hint }: { label: string; value: string; to
     <span
       className={cn(
         "text-base font-semibold tabular-nums text-foreground",
-        tone === "good" && "text-emerald-700 dark:text-emerald-400",
-        tone === "warn" && "text-amber-700 dark:text-amber-400",
+        tone === "good" && "text-success",
+        tone === "warn" && "text-warning",
         tone === "bad" && "text-destructive",
       )}>
       {value}

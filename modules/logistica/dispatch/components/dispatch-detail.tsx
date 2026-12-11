@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { confirm, notify, prompt } from "@/components/notifications";
+import { Timeline } from "@/components/timeline";
 import { Modal } from "@repo/ui/modals/scenes/dialog/modal";
 import { Buttons } from "@repo/ui/buttons/scenes";
 import {
@@ -204,7 +205,7 @@ export const DispatchDetail = ({
             {t("dispatchLabel", { guide: dispatch.guide_number || `#${dispatch.id}` })}
           </h2>
         </div>
-        <Buttons variant='outline' onClick={() => setEditing(true)} className='rounded-full'>
+        <Buttons variant='outline' onClick={() => setEditing(true)}>
           <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
           {t("editTitle")}
         </Buttons>
@@ -248,8 +249,7 @@ export const DispatchDetail = ({
               <Buttons
                 size='sm'
                 variant='outline'
-                onClick={() => run(() => addTrackingServerAction(dispatchId))}
-                className='rounded-full'>
+                onClick={() => run(() => addTrackingServerAction(dispatchId))}>
                 <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
                 {tTracking("create")}
               </Buttons>
@@ -258,20 +258,21 @@ export const DispatchDetail = ({
             {sortedTrackings.length === 0 ? (
               <p className='mt-4 text-sm text-muted-foreground'>{tTracking("empty")}</p>
             ) : (
-              <ol className='mt-4 space-y-2 border-l border-border pl-4'>
-                {sortedTrackings.map((tracking) => (
-                  <li key={tracking.id} className='flex items-center justify-between gap-2 text-sm'>
-                    <span>
-                      <span className='font-medium text-foreground'>
-                        {tTracking("eventLabel", { id: tracking.id ?? "—" })}
-                      </span>{" "}
-                      <span className='text-muted-foreground'>· {formatDateTime(tracking.created_at)}</span>
-                    </span>
+              <Timeline
+                label={tTracking("title")}
+                className='mt-4'
+                items={sortedTrackings.map((tracking, index) => ({
+                  id: tracking.id ?? index,
+                  icon: HiOutlineSignal,
+                  tone: index === 0 ? "primary" : "default",
+                  title: <span className='font-medium'>{tTracking("eventLabel", { id: tracking.id ?? "—" })}</span>,
+                  meta: formatDateTime(tracking.created_at),
+                  actions: (
                     <Buttons
                       size='sm'
                       variant='ghost'
                       aria-label={tCommon("deleteAria", { name: tTracking("eventLabel", { id: tracking.id ?? "—" }) })}
-                      className='rounded-full text-destructive hover:text-destructive'
+                      className='text-destructive hover:bg-destructive/10 hover:text-destructive'
                       onClick={() =>
                         tracking.id != null &&
                         confirmDelete(tTracking("eventLabel", { id: tracking.id }), () =>
@@ -280,9 +281,9 @@ export const DispatchDetail = ({
                       }>
                       <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                     </Buttons>
-                  </li>
-                ))}
-              </ol>
+                  ),
+                }))}
+              />
             )}
           </div>
         </div>
@@ -301,15 +302,13 @@ export const DispatchDetail = ({
                   size='sm'
                   variant='outline'
                   disabled={pendingLines.length === 0}
-                  onClick={handleAddAll}
-                  className='rounded-full'>
+                  onClick={handleAddAll}>
                   {tLines("addAll")}
                 </Buttons>
                 <Buttons
                   size='sm'
                   disabled={pendingLines.length === 0}
-                  onClick={handleAddLine}
-                  className='rounded-full'>
+                  onClick={handleAddLine}>
                   <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
                   {tLines("create")}
                 </Buttons>

@@ -32,6 +32,11 @@ export interface AsyncComboboxProps<T = unknown> {
   disabled?: boolean;
   invalid?: boolean;
   clearable?: boolean;
+  /**
+   * Vuelve a mostrar el placeholder después de elegir (buscador de "agregar", como el del punto de venta).
+   * Úsalo cuando el padre no guarda el valor (`value={null}`).
+   */
+  resetOnSelect?: boolean;
   /** Caracteres mínimos antes de buscar (0 = lista inicial al abrir). */
   minChars?: number;
   debounceMs?: number;
@@ -58,6 +63,7 @@ export function AsyncCombobox<T = unknown>({
   disabled = false,
   invalid = false,
   clearable = true,
+  resetOnSelect = false,
   minChars = 0,
   debounceMs = 250,
   renderOption,
@@ -174,7 +180,7 @@ export function AsyncCombobox<T = unknown>({
 
   const choose = (option: ComboOption<T>) => {
     if (option.disabled) return;
-    setSelected(option);
+    setSelected(resetOnSelect ? null : option);
     onChange(option.value, option);
     close();
   };
@@ -228,10 +234,10 @@ export function AsyncCombobox<T = unknown>({
     <div ref={rootRef} className={cn("relative w-full", className)}>
       <div
         className={cn(
-          "flex h-9 w-full items-center gap-1 rounded-md border border-gray-300 bg-white text-sm text-gray-900 shadow-xs transition-all dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100",
-          invalid && "border-red-500 dark:border-red-400",
+          "field-control flex h-9 w-full items-center gap-1 text-sm text-foreground",
+          invalid && "border-destructive",
           disabled && "cursor-not-allowed opacity-50",
-          open && "ring-2 ring-blue-500",
+          open && "border-ring ring-[3px] ring-ring/25",
         )}>
         <button
           type='button'
@@ -242,7 +248,7 @@ export function AsyncCombobox<T = unknown>({
           aria-expanded={open}
           aria-controls={open ? listId : undefined}
           aria-describedby={aria["aria-describedby"]}
-          className='flex h-full min-w-0 flex-1 items-center gap-2 px-3 text-left outline-none'>
+          className='flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-3 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/25'>
           <span className={cn("min-w-0 flex-1 truncate", !selected && "text-muted-foreground")}>
             {selected ? selected.label : (placeholder ?? t("placeholder"))}
           </span>
@@ -261,8 +267,8 @@ export function AsyncCombobox<T = unknown>({
       </div>
 
       {open ? (
-        <div className='absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800'>
-          <div className='flex items-center gap-2 border-b border-gray-200 px-3 dark:border-gray-700'>
+        <div className='absolute left-0 right-0 top-full z-50 mt-1 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg'>
+          <div className='flex items-center gap-2 border-b border-border px-3'>
             <HiMagnifyingGlass className='h-4 w-4 shrink-0 text-muted-foreground' aria-hidden='true' />
             <input
               ref={inputRef}
@@ -275,7 +281,7 @@ export function AsyncCombobox<T = unknown>({
               onChange={(event) => setQuery(event.target.value)}
               onKeyDown={onKeyDown}
               placeholder={searchPlaceholder ?? t("search")}
-              className='h-10 w-full bg-transparent text-sm outline-none placeholder:text-gray-500'
+              className='h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground'
             />
           </div>
           <ul id={listId} role='listbox' className='max-h-72 overflow-y-auto p-1'>
@@ -291,7 +297,7 @@ export function AsyncCombobox<T = unknown>({
                 onClick={() => choose(option)}
                 className={cn(
                   "cursor-pointer rounded-sm px-3 py-2 text-sm",
-                  index === active && "bg-blue-50 dark:bg-gray-700",
+                  index === active && "bg-accent text-accent-foreground",
                   option.value === current && "font-semibold",
                   option.disabled && "cursor-not-allowed opacity-50",
                 )}>

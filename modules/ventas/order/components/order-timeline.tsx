@@ -20,6 +20,7 @@ import {
 } from "react-icons/hi2";
 import { SectionCard } from "@/components/form-sections";
 import { notify } from "@/components/notifications";
+import { Timeline, type TimelineTone } from "@/components/timeline";
 import { formatApiDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { EDITED_SECTIONS, isOrderState, pick, ORDER_EVENT_TYPES, type OrderEventType } from "../constants";
@@ -38,11 +39,11 @@ const ICONS: Record<OrderEventType, typeof HiOutlineClock> = {
   NOTE: HiOutlineChatBubbleLeftEllipsis,
 };
 
-const TONE: Partial<Record<OrderEventType, string>> = {
-  CREATED: "bg-primary/10 text-primary",
-  SHIPPED: "bg-sky-500/10 text-sky-700 dark:text-sky-400",
-  DELIVERED: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  NOTE: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+const TONE: Partial<Record<OrderEventType, TimelineTone>> = {
+  CREATED: "primary",
+  SHIPPED: "info",
+  DELIVERED: "success",
+  NOTE: "warning",
 };
 
 /** Línea de tiempo auditable de la orden con notas internas. */
@@ -120,9 +121,9 @@ export const OrderTimeline = ({ orderId, events }: { orderId: number; events: IO
         <label htmlFor='order-note' className='text-sm font-medium text-foreground'>{t("addNote")}</label>
         <textarea id='order-note' value={note} onChange={(event) => setNote(event.target.value)} maxLength={1000} rows={2}
           placeholder={t("notePlaceholder")}
-          className='w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring' />
+          className='w-full field-control px-3 py-2 text-sm' />
         <div className='flex justify-end'>
-          <Buttons type='button' size='sm' className='rounded-full' loading={saving} disabled={!note.trim()} onClick={addNote}>
+          <Buttons type='button' size='sm' loading={saving} disabled={!note.trim()} onClick={addNote}>
             {t("saveNote")}
           </Buttons>
         </div>
@@ -130,28 +131,22 @@ export const OrderTimeline = ({ orderId, events }: { orderId: number; events: IO
       {ordered.length === 0 ? (
         <p className='col-span-12 text-sm text-muted-foreground'>{t("empty")}</p>
       ) : (
-        <ol className='col-span-12 grid gap-0'>
-          {ordered.map((event, index) => {
+        <Timeline
+          label={t("title")}
+          className='col-span-12'
+          items={ordered.map((event, index) => {
             const type = pick(ORDER_EVENT_TYPES, event.type, "NOTE");
-            const Icon = ICONS[type];
             const detail = detailOf(event);
-            return (
-              <li key={event.id ?? index} className='relative flex gap-3 pb-4 last:pb-0'>
-                {index < ordered.length - 1 ? <span className='absolute left-4 top-8 h-[calc(100%-2rem)] w-px bg-border' aria-hidden='true' /> : null}
-                <span className={cn("relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground", TONE[type])}>
-                  <Icon className='h-4 w-4' aria-hidden='true' />
-                </span>
-                <div className='min-w-0 flex-1 pt-1'>
-                  <p className={cn("text-sm text-foreground", type === "NOTE" && "whitespace-pre-line")}>{describe(event)}</p>
-                  {detail ? <p className='mt-0.5 text-xs text-muted-foreground'>{detail}</p> : null}
-                  <p className='mt-0.5 text-xs text-muted-foreground'>
-                    {[event.created_at ? formatApiDate(event.created_at) : null, event.actor ?? t("system")].filter(Boolean).join(" · ")}
-                  </p>
-                </div>
-              </li>
-            );
+            return {
+              id: event.id ?? index,
+              icon: ICONS[type],
+              tone: TONE[type],
+              title: <span className={cn(type === "NOTE" && "whitespace-pre-line")}>{describe(event)}</span>,
+              detail: detail ? <span className='text-xs'>{detail}</span> : undefined,
+              meta: [event.created_at ? formatApiDate(event.created_at) : null, event.actor ?? t("system")].filter(Boolean).join(" · "),
+            };
           })}
-        </ol>
+        />
       )}
     </SectionCard>
   );

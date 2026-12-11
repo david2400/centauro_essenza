@@ -59,7 +59,7 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
             <span
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-lg",
-                row.original.open_session_id ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground",
+                row.original.open_session_id ? "bg-success/10 text-success" : "bg-muted text-muted-foreground",
               )}>
               <HiOutlineComputerDesktop className='h-5 w-5' aria-hidden='true' />
             </span>
@@ -122,7 +122,7 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
               {formatMoney(row.original.expected_cash)}
               {row.original.over_cash_limit ? (
                 <HiOutlineExclamationTriangle
-                  className='h-4 w-4 text-amber-600'
+                  className='h-4 w-4 text-warning'
                   aria-label={t("overLimit", { amount: formatMoney(row.original.cash_limit) })}
                 />
               ) : null}
@@ -153,7 +153,7 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
             </div>
           ) : row.original.active ? (
             <div className='flex justify-end'>
-              <Buttons type='button' size='sm' className='rounded-full' onClick={() => setOpening(row.original)}>
+              <Buttons type='button' size='sm' onClick={() => setOpening(row.original)}>
                 <HiOutlineLockOpen className='h-4 w-4' aria-hidden='true' />
                 {t("openSession")}
               </Buttons>
@@ -214,7 +214,7 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
         const diff = row.original.cash_difference;
         if (diff == null) return <span className='text-muted-foreground'>—</span>;
         return (
-          <span className={cn("font-medium tabular-nums", diff < 0 ? "text-destructive" : diff > 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400")}>
+          <span className={cn("font-medium tabular-nums", diff < 0 ? "text-destructive" : diff > 0 ? "text-warning" : "text-success")}>
             {diff > 0 ? "+" : ""}
             {formatMoney(diff)}
           </span>

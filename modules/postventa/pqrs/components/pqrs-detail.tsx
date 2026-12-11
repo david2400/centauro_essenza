@@ -38,7 +38,7 @@ import {
   type IPqrsThread,
 } from "../models/pqrs.interface";
 
-const INPUT = "w-full rounded-lg border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const INPUT = "w-full field-control px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 const DAY = 86_400_000;
 
 type Entry = { kind: "request"; at: string } | { kind: "response"; at: string } | { kind: "message"; at: string; index: number };
@@ -170,17 +170,17 @@ export const PqrsDetail = ({ pqrs, thread: initialThread }: { pqrs: IPqrsDetail;
             <Badge variant={PQRS_STATUS_VARIANT[pqrs.status] ?? "outline"}>{tStatus(pqrs.status)}</Badge>
             {pqrs.overdue ? <Badge variant='destructive'>{t("overdue")}</Badge> : null}
             {next.includes("EN_TRAMITE") ? (
-              <Buttons type='button' variant='outline' className='rounded-full' disabled={pending} onClick={() => changeStatus("EN_TRAMITE")}>
+              <Buttons type='button' variant='outline' disabled={pending} onClick={() => changeStatus("EN_TRAMITE")}>
                 {pqrs.status === "RESPONDIDA" ? t("actions.reopen") : t("actions.take")}
               </Buttons>
             ) : null}
             {next.includes("CERRADA") ? (
-              <Buttons type='button' variant='outline' className='rounded-full' disabled={pending} onClick={() => changeStatus("CERRADA")}>
+              <Buttons type='button' variant='outline' disabled={pending} onClick={() => changeStatus("CERRADA")}>
                 {t("actions.close")}
               </Buttons>
             ) : null}
             {next.includes("RESPONDIDA") ? (
-              <Buttons type='button' className='rounded-full' disabled={pending} onClick={() => setRespondOpen(true)}>
+              <Buttons type='button' disabled={pending} onClick={() => setRespondOpen(true)}>
                 {t("actions.respond")}
               </Buttons>
             ) : null}
@@ -270,14 +270,14 @@ export const PqrsDetail = ({ pqrs, thread: initialThread }: { pqrs: IPqrsDetail;
                 {files.length ? (
                   <ul className='flex flex-wrap gap-2'>
                     {files.map((f, i) => (
-                      <li key={`${f.name}-${i}`} className='inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1 text-xs'>
+                      <li key={`${f.name}-${i}`} className='inline-flex items-center gap-2 rounded-lg bg-muted px-3 py-1 text-xs'>
                         <span className='max-w-[14rem] truncate'>{f.name}</span>
                         <span className='text-muted-foreground'>{size(f.size)}</span>
                         <button
                           type='button'
                           aria-label={t("files.remove", { name: f.name })}
                           onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                          className='rounded-full p-0.5 hover:bg-background'>
+                          className='rounded-md p-0.5 hover:bg-background'>
                           <HiOutlineXMark className='h-3.5 w-3.5' aria-hidden='true' />
                         </button>
                       </li>
@@ -286,7 +286,7 @@ export const PqrsDetail = ({ pqrs, thread: initialThread }: { pqrs: IPqrsDetail;
                 ) : null}
                 <div className='flex items-center justify-between gap-3'>
                   <span className='text-xs tabular-nums text-muted-foreground'>{text.length}/2000</span>
-                  <Buttons type='button' className='rounded-full' loading={pending} disabled={!text.trim() && files.length === 0} onClick={sendMessage}>
+                  <Buttons type='button' loading={pending} disabled={!text.trim() && files.length === 0} onClick={sendMessage}>
                     {t("compose.send")}
                   </Buttons>
                 </div>
@@ -349,8 +349,8 @@ export const PqrsDetail = ({ pqrs, thread: initialThread }: { pqrs: IPqrsDetail;
             <span className='text-xs text-muted-foreground'>{t("respond.hint")}</span>
           </label>
           <div className='flex justify-end gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setRespondOpen(false)}>{tCommon("cancel")}</Buttons>
-            <Buttons type='submit' className='rounded-full' loading={pending}>{t("respond.submit")}</Buttons>
+            <Buttons type='button' variant='outline' onClick={() => setRespondOpen(false)}>{tCommon("cancel")}</Buttons>
+            <Buttons type='submit' loading={pending}>{t("respond.submit")}</Buttons>
           </div>
         </form>
       </Modal>
@@ -384,7 +384,7 @@ function Files({ pqrsId, files, label }: { pqrsId: number; files: IPqrsAttachmen
           <a
             href={`/api/pqrs/${pqrsId}/files/${f.id}`}
             aria-label={`${label}: ${f.file_name}`}
-            className='inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-xs hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
+            className='inline-flex max-w-full items-center gap-2 rounded-lg border border-border bg-background px-3 py-1 text-xs hover:border-foreground/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'>
             <HiOutlineArrowDownTray className='h-3.5 w-3.5 shrink-0' aria-hidden='true' />
             <span className='max-w-[14rem] truncate'>{f.file_name}</span>
             <span className='text-muted-foreground'>{size(f.size)}</span>

@@ -86,7 +86,7 @@ export const RefundForm = ({
         />
         <div className='col-span-12' aria-live='polite'>
           {storeCredit > 0 ? (
-            <p role='status' className='rounded-lg bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300'>
+            <p role='status' className='rounded-lg bg-warning/10 p-3 text-sm text-warning'>
               {tf("storeCredit", { amount: formatMoney(storeCredit) })}
             </p>
           ) : null}

@@ -203,7 +203,7 @@ export const PlanForm = ({ plan }: { plan?: IPlan | null }) => {
           className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{isNew ? t("create") : tCommon("save")}</Buttons>
+        <Buttons type='submit' loading={isSubmitting}>{isNew ? t("create") : tCommon("save")}</Buttons>
       </ActionBar>
     </form>
   );

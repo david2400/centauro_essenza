@@ -33,7 +33,7 @@ export const BreakdownList = ({
   const max = Math.max(...items.map((item) => item.value), 0);
 
   return (
-    <div className={`rounded-2xl border border-border bg-card p-5 shadow-sm ${className}`}>
+    <div className={`rounded-2xl border border-border bg-card p-5 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] ${className}`}>
       <h3 className='text-base font-semibold text-foreground'>{title}</h3>
       {items.length === 0 || max === 0 ? (
         <p className='mt-4 text-sm text-muted-foreground'>{emptyLabel}</p>

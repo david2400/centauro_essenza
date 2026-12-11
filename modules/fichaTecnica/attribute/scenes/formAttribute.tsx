@@ -271,7 +271,7 @@ export const FormAttribute = ({
                       aria-checked={dimension === value}
                       onClick={() => chooseDimension(value)}
                       className={cn(
-                        "rounded-full border px-3 py-1.5 text-sm",
+                        "rounded-lg border px-3 py-1.5 text-sm",
                         dimension === value ? "border-primary bg-primary/10 font-medium text-primary" : "border-border hover:bg-muted/40",
                       )}>
                       {value === "NONE" ? t("noUnit") : tUnits(`dimensions.${value}`)}
@@ -398,13 +398,13 @@ export const FormAttribute = ({
                     value={bulk}
                     onChange={(event) => setBulk(event.target.value)}
                     placeholder={te("bulkPlaceholder")}
-                    className='w-full rounded-md border border-gray-300 bg-white p-2 text-sm outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800'
+                    className='field-control w-full p-2 text-sm'
                   />
                   <div className='flex justify-end gap-2'>
-                    <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setBulk(null)}>
+                    <Buttons type='button' variant='outline' onClick={() => setBulk(null)}>
                       {tCommon("cancel")}
                     </Buttons>
-                    <Buttons type='button' className='rounded-full' onClick={addBulk}>
+                    <Buttons type='button' onClick={addBulk}>
                       {te("bulkAdd")}
                     </Buttons>
                   </div>
@@ -412,12 +412,12 @@ export const FormAttribute = ({
               ) : null}
 
               <div className='flex flex-wrap items-center gap-2'>
-                <Buttons type='button' variant='outline' className='rounded-full' onClick={() => append({ value: "" })}>
+                <Buttons type='button' variant='outline' onClick={() => append({ value: "" })}>
                   <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                   {t("addOption")}
                 </Buttons>
                 {bulk == null ? (
-                  <Buttons type='button' variant='ghost' className='rounded-full' onClick={() => setBulk("")}>
+                  <Buttons type='button' variant='ghost' onClick={() => setBulk("")}>
                     <HiOutlineClipboardDocumentList className='h-4 w-4' aria-hidden='true' />
                     {te("bulkOpen")}
                   </Buttons>
@@ -441,7 +441,7 @@ export const FormAttribute = ({
                         <span
                           key={`${option.value}-${index}`}
                           className={cn(
-                            "rounded-full border px-2.5 py-0.5 text-xs",
+                            "rounded-md border px-2.5 py-0.5 text-xs",
                             index === 0 ? "border-primary bg-primary/10 text-primary" : "border-border",
                           )}>
                           {option.value}
@@ -520,7 +520,7 @@ export const FormAttribute = ({
           className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {submitLabel ?? tCommon("save")}
         </Buttons>
       </div>

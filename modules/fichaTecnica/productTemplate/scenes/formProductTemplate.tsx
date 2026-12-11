@@ -72,6 +72,7 @@ export const FormProductTemplate = ({
   attributes,
   mode = "create",
   onCancel,
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- crear y editar envían formas distintas.
 }: IFormProps<any> & { attributes: IAttributeOption[]; mode?: "create" | "edit"; onCancel?: () => void }) => {
   const t = useTranslations("Administre.productTemplate");
   const tForm = useTranslations("Administre.productTemplate.form");
@@ -111,7 +112,7 @@ export const FormProductTemplate = ({
   const addAttribute = () =>
     append({ attribute_id: undefined as unknown as number, required: false, variant_axis: false, filterable: true });
   const addButton = (
-    <Buttons type='button' variant='outline' size='sm' className='rounded-full' onClick={addAttribute}>
+    <Buttons type='button' variant='outline' size='sm' onClick={addAttribute}>
       <HiOutlinePlus className='mr-1 h-4 w-4' aria-hidden='true' />
       {t("addAttribute")}
     </Buttons>

@@ -21,6 +21,7 @@ export interface TaxonomyFormScene {
   initialValues: Record<string, unknown>;
   validationSchema: z.ZodTypeAny;
   /** Devuelve el resultado para poder marcar errores del backend en los campos. */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- categorías, subcategorías y marcas envían formas distintas.
   onSubmit: (values: any) => Promise<ActionResult<unknown>>;
   onCancel?: () => void;
   /** Opciones de categoría (solo subcategorías). */
@@ -55,6 +56,7 @@ export const FormTaxonomy = ({
   const t = useTranslations(namespace);
   const tForm = useTranslations("Administre.taxonomy");
   const tCommon = useTranslations("Administre.common");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- ver onSubmit.
   type Inputs = Record<string, any>;
 
   const {
@@ -149,15 +151,14 @@ export const FormTaxonomy = ({
 
       <div className='flex flex-col-reverse gap-2 border-t border-border/70 pt-4 sm:flex-row sm:justify-end'>
         {onCancel ? (
-          <Buttons type='button' variant='outline' onClick={onCancel} disabled={isSubmitting} className='rounded-full'>
+          <Buttons type='button' variant='outline' onClick={onCancel} disabled={isSubmitting}>
             {tCommon("cancel")}
           </Buttons>
         ) : null}
         <Buttons
           type='submit'
           loading={isSubmitting}
-          disabled={!isDirty && !!initialValues.name}
-          className='rounded-full'>
+          disabled={!isDirty && !!initialValues.name}>
           {tCommon("save")}
         </Buttons>
       </div>

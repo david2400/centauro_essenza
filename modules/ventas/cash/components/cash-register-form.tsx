@@ -204,7 +204,7 @@ export const CashRegisterForm = ({ register, stores, warehouses, methods, billin
                 onChange={(checked) => setValue("active", checked, dirty)} />
             </div>
             {stores.length === 0 ? (
-              <p className='col-span-12 text-sm text-amber-700 dark:text-amber-400'>
+              <p className='col-span-12 text-sm font-medium text-warning'>
                 {tf("noStores")}{" "}
                 <Link href='/ventas/stores/new' className='font-medium text-primary underline-offset-4 hover:underline'>{tf("createStore")}</Link>
               </p>
@@ -353,7 +353,7 @@ export const CashRegisterForm = ({ register, stores, warehouses, methods, billin
           className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
-        <Buttons type='submit' loading={isSubmitting} className='rounded-full'>
+        <Buttons type='submit' loading={isSubmitting}>
           {isNew ? tf("create") : tCommon("save")}
         </Buttons>
       </ActionBar>

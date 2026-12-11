@@ -109,7 +109,7 @@ export const ProductEditorLayout = ({
                               <span
                                 className={cn(
                                   "absolute -right-1 -top-1 h-2 w-2 rounded-full ring-2 ring-card",
-                                  item.alert === "danger" ? "bg-destructive" : "bg-amber-500",
+                                  item.alert === "danger" ? "bg-destructive" : "bg-warning",
                                 )}
                                 aria-hidden='true'
                               />

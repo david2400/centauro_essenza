@@ -246,8 +246,8 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
       ) : null}
       {checkout ? (
         <div className='grid gap-4'>
-          <div className='flex gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4'>
-            <HiOutlineCheckCircle className='mt-0.5 h-5 w-5 shrink-0 text-emerald-600' aria-hidden='true' />
+          <div className='flex gap-3 rounded-xl border border-success/25 bg-success/5 p-4'>
+            <HiOutlineCheckCircle className='mt-0.5 h-5 w-5 shrink-0 text-success' aria-hidden='true' />
             <div className='grid gap-1 text-sm'>
               <p className='font-semibold text-foreground'>
                 {t("checkout.ready", { amount: formatMoney(checkout.payment?.amount), method: checkout.payment?.method_name ?? "" })}
@@ -263,10 +263,10 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
             </span>
           </div>
           <div className='flex flex-wrap justify-end gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={close}>
+            <Buttons type='button' variant='outline' onClick={close}>
               {tr("done")}
             </Buttons>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={copyLink}>
+            <Buttons type='button' variant='outline' onClick={copyLink}>
               <HiOutlineClipboardDocument className='h-4 w-4' aria-hidden='true' />
               {t("checkout.copy")}
             </Buttons>
@@ -373,14 +373,14 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
                       <button
                         type='button'
                         onClick={() => setValue("amount", collectable, { shouldValidate: true })}
-                        className='rounded-full border border-border px-2.5 py-0.5 text-xs hover:bg-muted'>
+                        className='h-7 rounded-md border border-border bg-card px-2.5 text-xs font-medium transition-colors hover:bg-muted'>
                         {tr("fullBalance")}
                       </button>
                       {collectable > 1 ? (
                         <button
                           type='button'
                           onClick={() => setValue("amount", Math.round(collectable / 2), { shouldValidate: true })}
-                          className='rounded-full border border-border px-2.5 py-0.5 text-xs hover:bg-muted'>
+                          className='h-7 rounded-md border border-border bg-card px-2.5 text-xs font-medium transition-colors hover:bg-muted'>
                           {tr("half")}
                         </button>
                       ) : null}
@@ -405,7 +405,7 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
                             key={value}
                             type='button'
                             onClick={() => setValue("tendered_amount", value, { shouldValidate: true })}
-                            className='rounded-full border border-border px-2.5 py-0.5 text-xs tabular-nums hover:bg-muted'>
+                            className='h-7 rounded-md border border-border bg-card px-2.5 text-xs font-medium tabular-nums transition-colors hover:bg-muted'>
                             {value === amount ? tr("exact") : formatMoney(value)}
                           </button>
                         ))}
@@ -439,9 +439,9 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
                   ) : null}
 
                   {change != null && change > 0 ? (
-                    <div className='col-span-12 flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3'>
+                    <div className='col-span-12 flex items-center justify-between rounded-xl border border-success/25 bg-success/5 px-4 py-3'>
                       <span className='text-sm font-medium'>{tr("change")}</span>
-                      <span className='text-xl font-semibold tabular-nums text-emerald-700 dark:text-emerald-400'>{formatMoney(change)}</span>
+                      <span className='text-xl font-semibold tabular-nums text-success'>{formatMoney(change)}</span>
                     </div>
                   ) : null}
 
@@ -486,7 +486,7 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
                     </div>
                   </dl>
                   {outOfLimits ? (
-                    <p className='col-span-12 text-sm text-amber-700 dark:text-amber-400'>
+                    <p className='col-span-12 text-sm font-medium text-warning'>
                       {tr("outOfLimits", {
                         min: method.min_amount != null ? formatMoney(method.min_amount) : "—",
                         max: method.max_amount != null ? formatMoney(method.max_amount) : "—",
@@ -499,10 +499,10 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
           )}
 
           <div className='flex justify-end gap-2'>
-            <Buttons type='button' variant='outline' className='rounded-full' onClick={close}>
+            <Buttons type='button' variant='outline' onClick={close}>
               {tCommon("cancel")}
             </Buttons>
-            <Buttons type='submit' loading={isSubmitting} disabled={!method} className='rounded-full'>
+            <Buttons type='submit' loading={isSubmitting} disabled={!method}>
               {gateway ? tr("generateLink") : tr("submit")}
             </Buttons>
           </div>

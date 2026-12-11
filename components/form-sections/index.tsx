@@ -47,7 +47,7 @@ export const SectionCard = ({
     id={id}
     aria-labelledby={`${id}-title`}
     className={cn(
-      "scroll-mt-[calc(var(--sticky-offset,5rem)+0.5rem)] rounded-2xl border bg-card shadow-sm transition-colors",
+      "scroll-mt-[calc(var(--sticky-offset,5rem)+0.5rem)] rounded-2xl border bg-card shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] transition-colors",
       state === "error" ? "border-destructive/50" : "border-border",
     )}>
     <header className='flex items-start gap-3 border-b border-border px-5 py-4'>
@@ -78,9 +78,9 @@ const StateDot = ({ state, label }: { state: SectionState; label: string }) => (
   <span
     className={cn(
       "inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
-      state === "complete" && "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
+      state === "complete" && "bg-success/10 text-success",
       state === "error" && "bg-destructive/10 text-destructive",
-      state === "pending" && "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+      state === "pending" && "bg-warning/12 text-warning",
       state === "optional" && "bg-muted text-muted-foreground",
     )}>
     {state === "complete" ? <HiCheck className='h-3.5 w-3.5' aria-hidden='true' /> : null}
@@ -129,7 +129,7 @@ export const SectionNav = ({
   };
 
   return (
-    <nav aria-label={title} className='grid gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm'>
+    <nav aria-label={title} className='grid gap-4 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]'>
       <div>
         <p className='text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground'>{title}</p>
         <div className='mt-3 flex items-center justify-between text-xs text-muted-foreground'>
@@ -159,7 +159,7 @@ export const SectionNav = ({
               <span
                 className={cn(
                   "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold",
-                  item.state === "complete" && "bg-emerald-500 text-white",
+                  item.state === "complete" && "bg-success text-white",
                   item.state === "error" && "bg-destructive text-white",
                   (item.state === "pending" || item.state === "optional") && "border border-border bg-background text-muted-foreground",
                 )}
@@ -296,7 +296,7 @@ export const KpiStrip = ({
 }: {
   items: { label: string; value: string; hint?: string; tone?: "good" | "warn" | "bad"; icon?: IconType }[];
 }) => (
-  <dl className='grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-sm md:grid-cols-4'>
+  <dl className='grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] md:grid-cols-4'>
     {items.map(({ label, value, hint, tone, icon: Icon }) => (
       <div key={label} className='flex items-start gap-3 bg-card px-4 py-3'>
         {Icon ? (
@@ -309,8 +309,8 @@ export const KpiStrip = ({
           <dd
             className={cn(
               "truncate text-lg font-semibold tabular-nums text-foreground",
-              tone === "good" && "text-emerald-700 dark:text-emerald-400",
-              tone === "warn" && "text-amber-700 dark:text-amber-400",
+              tone === "good" && "text-success",
+              tone === "warn" && "text-warning",
               tone === "bad" && "text-destructive",
             )}>
             {value}

@@ -29,7 +29,7 @@ import {
   type IPurchaseSuggestions,
 } from "../models/purchase-order.interface";
 
-const INPUT = "h-9 w-24 rounded-lg border border-input bg-background px-2 text-right text-sm tabular-nums";
+const INPUT = "h-9 w-24 field-control px-2 text-right text-sm tabular-nums";
 const groupKey = (group: IPurchaseSuggestionGroup) => `${group.warehouse_id}:${group.supplier_id ?? "-"}`;
 
 /**
@@ -87,7 +87,7 @@ export const PurchaseSuggestions = ({ data, options, warehouseId, canManage }: {
             <label className='flex items-center gap-2 text-sm'>
               <span className='text-muted-foreground'>{t("warehouse")}</span>
               <select value={warehouseId ?? ""} onChange={(event) => changeWarehouse(event.target.value)}
-                className='h-10 rounded-lg border border-input bg-background px-3 text-sm'>
+                className='h-10 field-control px-3 text-sm'>
                 <option value=''>{t("allWarehouses")}</option>
                 {options.warehouses.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
               </select>
@@ -127,7 +127,7 @@ export const PurchaseSuggestions = ({ data, options, warehouseId, canManage }: {
             hint={group.lead_time_days != null ? t("leadTime", { days: group.lead_time_days }) : undefined}
             contentClassName='p-0'
             actions={canManage ? (
-              <Buttons type='button' className='rounded-full' loading={busy === key} disabled={busy != null && busy !== key}
+              <Buttons type='button' loading={busy === key} disabled={busy != null && busy !== key}
                 onClick={() => void createDraft(group)}>
                 {t("createDraft")}
               </Buttons>

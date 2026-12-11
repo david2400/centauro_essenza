@@ -20,7 +20,7 @@ import { PAYOUTS_HREF, PAYOUT_STATUS_VARIANT, type IBank, type IPayoutBatchSumma
 import { BankCatalog } from "./bank-catalog";
 import { PayoutFormatEditor } from "./payout-format-editor";
 
-const INPUT = "h-9 w-32 rounded-lg border border-input bg-background px-2 text-right text-sm tabular-nums";
+const INPUT = "h-9 w-32 field-control px-2 text-right text-sm tabular-nums";
 const money = (value: number | null | undefined) => formatCurrency(value, "COP");
 
 /**
@@ -147,9 +147,9 @@ export const PayoutManager = ({ preview, batches, banks = [], formats = [], canM
         {canManage && preview.payees.length > 0 ? (
           <div className='col-span-12 flex flex-wrap items-center gap-3 border-t border-border p-4'>
             <input value={note} onChange={(event) => setNote(event.target.value)} placeholder={t("notePlaceholder")} maxLength={500}
-              className='h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm' />
+              className='h-10 min-w-0 flex-1 field-control px-3 text-sm' />
             <span className='text-sm text-muted-foreground'>{t("selection", { count: chosen.length, amount: money(total) })}</span>
-            <Buttons type='button' className='rounded-full' loading={busy} disabled={chosen.length === 0} onClick={() => void create()}>
+            <Buttons type='button' loading={busy} disabled={chosen.length === 0} onClick={() => void create()}>
               {t("createBatch")}
             </Buttons>
           </div>

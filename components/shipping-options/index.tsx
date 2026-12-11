@@ -61,7 +61,7 @@ export const ShippingOptionsList = ({ options, selectedCardId, onSelect, disable
               <p className='text-xs text-muted-foreground'>
                 {t("chargeable", { kg: formatNumber(option.chargeable_kg) })}
                 {option.weight_estimated ? (
-                  <span className='ml-2 text-amber-700 dark:text-amber-400' title={t("estimatedHint")}>
+                  <span className='ml-2 text-warning' title={t("estimatedHint")}>
                     {t("estimated")}
                   </span>
                 ) : null}

@@ -42,7 +42,7 @@ export const NAV_SECTIONS: NavSection[] = [
           { key: "purchases", href: "/ventas/purchases", keywords: ["multivendedor", "checkout"] },
           { key: "dispatch", href: "/ventas/dispatch", keywords: ["despachos", "alistamiento"] },
           { key: "customers", href: "/ventas/customers", keywords: ["clientes", "compradores"] },
-          { key: "cashRegisters", href: "/ventas/cash-registers", keywords: ["turnos", "arqueo"] },
+          { key: "cashRegisters", href: "/ventas/cash-registers", matches: ["/ventas/cash-sessions"], keywords: ["turnos", "arqueo"] },
           { key: "stores", href: "/ventas/stores", keywords: ["sedes", "sucursales"] },
           { key: "payments", href: "/ventas/payments", keywords: ["cobros", "wompi"] },
           { key: "paymentMethods", href: "/ventas/payment-methods", keywords: ["medios", "efectivo", "tarjeta"] },
