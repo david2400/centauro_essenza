@@ -41,7 +41,7 @@ import dynamic from "next/dynamic";
 import { FormSkeleton } from "@/components/feedback/form-skeleton";
 
 // Se descargan al abrirse (no viajan con la página).
-const SplitPaymentForm = dynamic(() => import("./split-payment-form").then((m) => m.SplitPaymentForm), { loading: () => <FormSkeleton /> });
+const SplitPaymentForm = dynamic(() => import("../scenes/split-payment-form").then((m) => m.SplitPaymentForm), { loading: () => <FormSkeleton /> });
 
 type PayMode = "single" | "split";
 
@@ -274,7 +274,7 @@ export const RegisterPaymentDialog = ({ open, onClose, orderId, collectable, met
               href={checkout.checkout_url}
               target='_blank'
               rel='noopener noreferrer'
-              className='inline-flex h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
               <HiOutlineArrowTopRightOnSquare className='h-4 w-4' aria-hidden='true' />
               {t("checkout.open")}
             </a>

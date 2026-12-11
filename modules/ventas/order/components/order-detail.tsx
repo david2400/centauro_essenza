@@ -254,7 +254,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
   const primaryActions: ReactNode[] = [];
   if (pending && next.has("PAID")) {
     primaryActions.push(
-      <Buttons key='pay' disabled={busy} onClick={() => changeState("PAID")} className='rounded-full'>
+      <Buttons key='pay' disabled={busy} onClick={() => changeState("PAID")}>
         <HiOutlineBanknotes className='h-4 w-4' aria-hidden='true' />
         {t("transitions.PAID")}
       </Buttons>,
@@ -262,7 +262,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
   }
   if (preparing && !allPicked) {
     primaryActions.push(
-      <Buttons key='pickall' variant='outline' disabled={busy} onClick={pickAll} className='rounded-full'>
+      <Buttons key='pickall' variant='outline' disabled={busy} onClick={pickAll}>
         <HiOutlineClipboardDocumentCheck className='h-4 w-4' aria-hidden='true' />
         {td("pickAll")}
       </Buttons>,
@@ -270,7 +270,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
   }
   if (preparing && next.has("READY")) {
     primaryActions.push(
-      <Buttons key='ready' variant={pickup ? "default" : "outline"} disabled={busy || !allPicked} onClick={markReady} className='rounded-full'
+      <Buttons key='ready' variant={pickup ? "default" : "outline"} disabled={busy || !allPicked} onClick={markReady}
         title={!allPicked ? td("pickFirst") : undefined}>
         <HiOutlineCheck className='h-4 w-4' aria-hidden='true' />
         {pickup ? td("readyPickup") : td("ready")}
@@ -279,7 +279,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
   }
   if (!pickup && (preparing || state === "READY") && next.has("SHIPPED")) {
     primaryActions.push(
-      <Buttons key='ship' disabled={busy || !allPicked} onClick={() => setShipOpen(true)} className='rounded-full'
+      <Buttons key='ship' disabled={busy || !allPicked} onClick={() => setShipOpen(true)}
         title={!allPicked ? td("pickFirst") : undefined}>
         <HiOutlineTruck className='h-4 w-4' aria-hidden='true' />
         {td("ship")}
@@ -288,7 +288,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
   }
   if ((state === "SHIPPED" || (state === "READY" && pickup)) && next.has("DELIVERED")) {
     primaryActions.push(
-      <Buttons key='deliver' disabled={busy} onClick={deliver} className='rounded-full'>
+      <Buttons key='deliver' disabled={busy} onClick={deliver}>
         <HiOutlineCheck className='h-4 w-4' aria-hidden='true' />
         {td("deliver")}
       </Buttons>,
@@ -305,7 +305,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
             {t("backToList")}
           </Link>
           <div className='flex flex-wrap items-center gap-2'>
-            <h2 className='text-xl font-semibold tracking-tight text-foreground sm:text-2xl'>{order.order_number ?? t("orderLabel", { id })}</h2>
+            <h2 className='text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]'>{order.order_number ?? t("orderLabel", { id })}</h2>
             <OrderStatusBadge state={order.state} />
             {order.payment_status ? (
               <Badge variant={PAYMENT_VARIANT[order.payment_status] ?? "outline"}>{tOpt(`paymentStatuses.${order.payment_status as "PAID"}`)}</Badge>
@@ -329,25 +329,25 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
         <div className='flex flex-wrap gap-2'>
           {primaryActions}
           {pending && !order.third_party_sale ? (
-            <Buttons variant='outline' onClick={() => setItemModal({ open: true, item: null })} className='rounded-full'>
+            <Buttons variant='outline' onClick={() => setItemModal({ open: true, item: null })}>
               <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
               {tItems("create")}
             </Buttons>
           ) : null}
           {editable ? (
             <Link href={`${ORDERS_HREF}/${id}/edit`}
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40'>
               <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
               {td("edit")}
             </Link>
           ) : null}
           <Link href={`${ORDERS_HREF}/${id}/print`} target='_blank'
-            className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+            className='inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40'>
             <HiOutlinePrinter className='h-4 w-4' aria-hidden='true' />
             {td("print")}
           </Link>
           {next.has("CANCELLED") ? (
-            <Buttons variant='ghost' disabled={busy} onClick={() => changeState("CANCELLED")} className='rounded-full text-destructive'>
+            <Buttons variant='ghost' disabled={busy} onClick={() => changeState("CANCELLED")} className='text-destructive hover:bg-destructive/10'>
               <HiOutlineXCircle className='h-4 w-4' aria-hidden='true' />
               {t("transitions.CANCELLED")}
             </Buttons>
@@ -364,7 +364,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
           <p>{order.cancel_reason ? t("cancelledWithReason", { reason: order.cancel_reason }) : t("cancelledStock")}</p>
         </div>
       ) : (
-        <ol className='grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card p-3 shadow-sm sm:flex sm:items-center' aria-label={td("progress")}>
+        <ol className='grid grid-cols-2 gap-2 rounded-2xl border border-border bg-card p-3 shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] sm:flex sm:items-center' aria-label={td("progress")}>
           {steps.map((step, index) => {
             const doneStep = reached >= ORDER_STATES.indexOf(step);
             const current = state === step;
@@ -428,7 +428,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
             ) : (
               <div className='col-span-12 overflow-x-auto'>
                 <table className='w-full min-w-[720px] text-sm'>
-                  <thead className='bg-muted/40 text-left text-xs text-muted-foreground'>
+                  <thead className='bg-muted/40 text-left text-[11px] uppercase tracking-[0.06em] text-muted-foreground'>
                     <tr>
                       <th className='px-4 py-2 font-medium'>{tItems("fields.productId")}</th>
                       <th className='px-3 py-2 text-right font-medium'>{tItems("fields.unitPrice")}</th>
@@ -476,7 +476,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
                                   aria-label={td("pickLess", { name: lineName(item) })} onClick={() => setPicked(item, (item.picked_quantity ?? 0) - 1)}>
                                   <HiOutlineMinus className='h-3.5 w-3.5' aria-hidden='true' />
                                 </Buttons>
-                                <span className={cn("w-14 text-center text-sm tabular-nums", lineDone && "font-semibold text-emerald-700 dark:text-emerald-400")}>
+                                <span className={cn("w-14 text-center text-sm tabular-nums", lineDone && "font-semibold text-success")}>
                                   {item.picked_quantity ?? 0}/{quantity}
                                 </span>
                                 <Buttons type='button' variant='outline' size='icon' className='h-8 w-8' disabled={busy || lineDone}
@@ -485,7 +485,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
                                 </Buttons>
                               </div>
                             ) : (
-                              <span className={cn("text-sm tabular-nums", lineDone ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground")}>
+                              <span className={cn("text-sm tabular-nums", lineDone ? "text-success" : "text-muted-foreground")}>
                                 {item.picked_quantity ?? 0}/{quantity}
                               </span>
                             )}
@@ -658,7 +658,7 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
               <dd className='text-right'>{tOpt(`priorities.${(order.priority ?? "NORMAL") as "NORMAL"}`)}</dd>
             </dl>
             {order.internal_notes ? (
-              <div className='col-span-12 rounded-lg border border-amber-500/30 bg-amber-500/5 p-2 text-xs'>
+              <div className='col-span-12 rounded-lg border border-warning/30 bg-warning/5 p-2.5 text-xs'>
                 <p className='font-medium text-foreground'>{t("fields.internalNotes")}</p>
                 <p className='whitespace-pre-line text-muted-foreground'>{order.internal_notes}</p>
               </div>
@@ -710,8 +710,8 @@ export const OrderDetail = ({ order, items, reservations, warehouses, carriers, 
                 className='rounded-lg border border-input bg-background px-3 py-2 text-sm' />
             </label>
             <div className='flex justify-end gap-2'>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setShipOpen(false)}>{tCommon("cancel")}</Buttons>
-              <Buttons type='submit' className='rounded-full' loading={busy}>
+              <Buttons type='button' variant='outline' onClick={() => setShipOpen(false)}>{tCommon("cancel")}</Buttons>
+              <Buttons type='submit' loading={busy}>
                 <HiOutlineTruck className='h-4 w-4' aria-hidden='true' />
                 {td("ship")}
               </Buttons>

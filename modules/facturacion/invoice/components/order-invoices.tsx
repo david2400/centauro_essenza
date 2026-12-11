@@ -119,7 +119,7 @@ export const OrderInvoices = ({ orderId, orderState, orderTotal, invoices, setti
                   ) : null}
                   <Link
                     href={`/facturacion/invoices/${invoice.id}`}
-                    className='inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium hover:bg-muted'>
+                    className='inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted'>
                     <HiOutlineEye className='h-4 w-4' aria-hidden='true' />
                     {t("actions.view")}
                   </Link>

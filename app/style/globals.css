@@ -40,53 +40,56 @@
  */
 :root {
   color-scheme: light;
-  --background: 220 35% 97%;
-  --foreground: 224 21% 18%;
-  --muted: 215 31% 92%;
-  --muted-foreground: 223 13% 40%;
+  /* Lienzo neutro cálido, superficies blancas y bordes finos; el índigo solo marca acción y estado. */
+  --background: 60 9% 97%;
+  --foreground: 225 15% 14%;
+  --muted: 60 6% 93.5%;
+  --muted-foreground: 223 9% 40%;
   --card: 0 0% 100%;
-  --card-foreground: 225 20% 16%;
+  --card-foreground: 225 15% 14%;
   --popover: 0 0% 100%;
-  --popover-foreground: 225 20% 16%;
-  --border: 214 31% 90%;
-  --input: 214 31% 90%;
-  --ring: 221 44% 46%;
-  --accent: 221 65% 97%;
-  --accent-foreground: 225 25% 20%;
-  --primary: 221 74% 58%;
+  --popover-foreground: 225 15% 14%;
+  --border: 60 5% 89%;
+  --input: 60 4% 85%;
+  --ring: 234 67% 54%;
+  --accent: 234 70% 97%;
+  --accent-foreground: 234 45% 30%;
+  --primary: 234 67% 54%;
   --primary-foreground: 0 0% 100%;
-  --primary-border: 221 74% 40%;
-  --secondary: 220 18% 95%;
-  --secondary-foreground: 223 15% 32%;
-  --secondary-border: 220 18% 70%;
-  --destructive: 0 84% 60%;
+  --primary-border: 234 60% 44%;
+  --secondary: 60 6% 94%;
+  --secondary-foreground: 225 12% 28%;
+  --secondary-border: 60 5% 82%;
+  --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --destructive-border: 0 84% 42%;
-  --success: 152 62% 38%;
+  --destructive-border: 0 72% 42%;
+  --success: 158 64% 32%;
   --success-foreground: 0 0% 100%;
-  --warning: 38 92% 50%;
-  --warning-foreground: 30 45% 16%;
-  --radius: 0.9rem;
+  --warning: 35 92% 44%;
+  --warning-foreground: 30 45% 14%;
+  --radius: 0.75rem;
+  /* Controles (botones, campos, selects): un radio menor que las superficies. */
+  --radius-control: 0.5rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: 220 15% 10%;
-  --foreground: 216 15% 88%;
-  --muted: 218 15% 17%;
-  --muted-foreground: 222 12% 66%;
-  --card: 220 15% 12%;
-  --card-foreground: 216 15% 88%;
-  --popover: 220 15% 14%;
-  --popover-foreground: 216 15% 88%;
-  --border: 220 15% 18%;
-  --input: 220 15% 18%;
-  --ring: 221 60% 60%;
-  --accent: 220 15% 18%;
+  --background: 225 12% 8%;
+  --foreground: 220 14% 90%;
+  --muted: 225 10% 15%;
+  --muted-foreground: 222 9% 64%;
+  --card: 225 11% 11%;
+  --card-foreground: 220 14% 90%;
+  --popover: 225 11% 13%;
+  --popover-foreground: 220 14% 90%;
+  --border: 225 9% 19%;
+  --input: 225 9% 23%;
+  --ring: 234 75% 68%;
+  --accent: 234 30% 18%;
   --accent-foreground: 0 0% 100%;
-  --primary: 221 68% 58%;
+  --primary: 234 75% 64%;
   --primary-foreground: 0 0% 100%;
-  --primary-border: 221 68% 42%;
+  --primary-border: 234 60% 50%;
   --secondary: 218 18% 20%;
   --secondary-foreground: 218 15% 82%;
   --secondary-border: 218 18% 12%;
@@ -159,7 +162,9 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
+  /* Superficies (tarjetas, tablas, paneles): las pantallas usan rounded-2xl; se lleva a un radio sobrio. */
+  --radius-2xl: calc(var(--radius) + 2px);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
@@ -167,8 +172,14 @@
     monospace;
 }
 
-* {
-  border-color: hsl(var(--border));
+/*
+ * Color de borde por defecto en la capa base: fuera de capa pisaba las utilidades (`border-transparent`,
+ * `border-primary/40`…) y los componentes no podían cambiar el color de su borde.
+ */
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
 }
 
 body {
@@ -179,12 +190,7 @@ body {
    * El resultado era un `body` transparente que dejaba ver el lienzo del
    * navegador (blanco o negro según el tema del sistema).
    */
-  background: radial-gradient(
-      circle at top left,
-      hsl(var(--primary) / 0.12),
-      transparent 55%
-    ),
-    hsl(var(--background));
+  background: hsl(var(--background));
   color: hsl(var(--foreground));
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     'Segoe UI', sans-serif;
@@ -193,9 +199,87 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Área de contenido: margen y ancho máximo comunes a todas las pantallas (antes cada una lo resolvía o no). */
 .main-content {
-  padding-top: 1rem;
-  min-height: calc(100vh - 5rem);
+  min-height: calc(100dvh - 3.5rem);
+}
+
+/*
+ * ============================================================================
+ * PIEL DEL PANEL SOBRE @repo/ui
+ * ============================================================================
+ * El paquete compartido lo usan otras apps del monorepo, así que no se cambia:
+ * aquí se ajustan geometría, tipografía y sombras de sus piezas solo dentro de
+ * este panel, por su `data-slot`. Va fuera de @layer a propósito: así pesa más
+ * que las utilidades del componente. Los colores siguen saliendo de las variantes.
+ */
+[data-slot='button'] {
+  border-radius: var(--radius-control);
+  letter-spacing: 0;
+  translate: none;
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+}
+/* `Buttons` mete ícono y texto en un mismo <span>: sin esto quedan pegados ("⊕Nueva"). */
+[data-slot='button'] > span.flex {
+  gap: 0.375rem;
+}
+[data-slot='button']:not(:focus-visible) {
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.05);
+}
+[data-slot='button'][class*='text-[hsl(var(--primary))]']:not(:focus-visible),
+[data-slot='button'][class*='border-transparent text-']:not(:focus-visible) {
+  box-shadow: none;
+}
+
+[data-slot='badge'] {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  padding: 0.125rem 0.5rem;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+[data-slot='input'],
+[data-slot='input-group'],
+[data-slot='select-trigger'],
+[data-slot='textarea'] {
+  border-radius: var(--radius-control);
+}
+
+/* Input de @repo/ui: sin sombra de color ni salto al enfocar (el anillo de foco sí se conserva). */
+[data-slot='input']:not(:focus-visible) {
+  box-shadow: none;
+}
+[data-slot='input']:focus-visible {
+  transform: none;
+}
+
+/* Card y Panel de @repo/ui: superficie del panel (sin sombra de color ni desenfoque, radio sobrio). */
+[data-slot='card'],
+[data-slot='panel'] {
+  border-radius: var(--radius-2xl);
+  border-color: hsl(var(--border));
+  background-color: hsl(var(--card));
+  box-shadow: 0 1px 2px hsl(var(--foreground) / 0.04);
+  backdrop-filter: none;
+}
+
+/*
+ * Las celdas de las tablas no parten nombres ni códigos en varias líneas (la tabla se desplaza en horizontal);
+ * los textos largos que ya usan line-clamp siguen recortándose en sus líneas.
+ */
+[class*='line-clamp-'] {
+  white-space: normal;
+}
+
+/* Números de tablas, KPIs y montos: misma anchura por dígito. */
+.tabular-nums,
+td,
+[data-slot='badge'] {
+  font-variant-numeric: tabular-nums;
 }
 
 .menu-content {

@@ -20,31 +20,35 @@ const TONE: Record<NonNullable<StatCardItem["tone"]>, string> = {
 };
 
 /**
- * Fila de indicadores (KPI). Es una lista de definiciones (`dl`) para que
- * los lectores de pantalla asocien cada valor con su etiqueta.
+ * Fila de indicadores (KPI) en una sola superficie, separados por líneas finas (no una tarjeta por cifra). Es
+ * una lista de definiciones (`dl`) para que los lectores de pantalla asocien cada valor con su etiqueta.
  */
 export const StatCards = ({ items, className }: { items: StatCardItem[]; className?: string }) => (
-  <dl
+  <div
     className={cn(
-      "grid gap-4",
-      items.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+      "overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]",
       className,
     )}>
+    {/* Líneas por celda (izquierda y arriba) y la rejilla corrida 1px: el borde exterior oculta las de los bordes. */}
+    <dl
+      className={cn(
+        "-ml-px -mt-px grid",
+        items.length >= 4 ? "sm:grid-cols-2 xl:grid-cols-4" : items.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2",
+      )}>
     {items.map(({ label, value, icon: Icon, hint, tone = "default" }) => (
-      <div
-        key={label}
-        className='rounded-xl border border-border/70 bg-background/60 p-4'>
-        <div className='flex items-start justify-between gap-3'>
-          <dt className='text-sm font-medium text-muted-foreground'>{label}</dt>
+      <div key={label} className='min-w-0 border-l border-t border-border px-5 py-4'>
+        <div className='flex items-center gap-2'>
           {Icon ? (
-            <span className={cn("rounded-xl p-2", TONE[tone])}>
-              <Icon className='h-4 w-4' aria-hidden='true' />
+            <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-md", TONE[tone])}>
+              <Icon className='h-3.5 w-3.5' aria-hidden='true' />
             </span>
           ) : null}
+          <dt className='truncate text-[13px] font-medium text-muted-foreground'>{label}</dt>
         </div>
-        <dd className='mt-2 text-2xl font-semibold tabular-nums tracking-tight text-foreground'>{value}</dd>
-        {hint ? <dd className='mt-1 text-xs text-muted-foreground'>{hint}</dd> : null}
+        <dd className='mt-2 truncate text-2xl font-semibold tabular-nums tracking-tight text-foreground'>{value}</dd>
+        {hint ? <dd className='mt-0.5 line-clamp-2 text-xs text-muted-foreground'>{hint}</dd> : null}
       </div>
     ))}
-  </dl>
+    </dl>
+  </div>
 );

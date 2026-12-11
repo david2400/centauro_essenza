@@ -120,21 +120,21 @@ export const SellerDetail = ({ seller, access, account, bankAccount, banks = [] 
             <SellerStatusBadge status={seller.status} />
             {editable ? (
               <Link href={`${SELLERS_HREF}/${seller.id}/edit`}
-                className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                 <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
                 {t("edit")}
               </Link>
             ) : null}
             {seller.kind === "EXTERNAL" && access.offersView ? (
               <Link href={`${OFFERS_HREF}?sellerId=${seller.id}`}
-                className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                 <HiOutlineTag className='h-4 w-4' aria-hidden='true' />
                 {td("offers")}
               </Link>
             ) : null}
             {seller.kind === "EXTERNAL" && access.offersManage && seller.status !== "CLOSED" ? (
               <Link href={`${OFFERS_HREF}/new?sellerId=${seller.id}`}
-                className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                 {td("newOffer")}
               </Link>
             ) : null}
@@ -352,7 +352,7 @@ const SellerDocuments = ({ seller, access }: { seller: ISellerDetail; access: IM
               <div className='flex flex-wrap items-center gap-2'>
                 <DocumentReviewBadge status={doc.review_status} />
                 <a href={`/api/marketplace/sellers/${seller.id}/documents/${doc.id}`}
-                  className='inline-flex h-8 items-center gap-1 rounded-full border border-border px-3 text-xs font-medium hover:bg-muted'>
+                  className='inline-flex h-8 items-center gap-1 rounded-lg border border-border px-3 text-xs font-medium hover:bg-muted'>
                   <HiOutlineArrowDownTray className='h-4 w-4' aria-hidden='true' />
                   {td("download")}
                 </a>

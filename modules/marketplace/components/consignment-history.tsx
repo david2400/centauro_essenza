@@ -27,7 +27,7 @@ const BackToStock = () => {
   const t = useTranslations("Administre.marketplace.consignment");
   return (
     <Link href={CONSIGNMENT_HREF}
-      className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+      className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
       <HiOutlineArchiveBox className='h-4 w-4' aria-hidden='true' />
       {t("backToStock")}
     </Link>

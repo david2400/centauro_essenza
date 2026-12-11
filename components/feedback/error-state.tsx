@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Buttons } from "@repo/ui/buttons/scenes";
+import { HiOutlineArrowPath, HiOutlineExclamationTriangle } from "react-icons/hi2";
 
 interface ErrorStateProps {
   /** Título en lenguaje del usuario, no el mensaje técnico. */
@@ -31,10 +32,13 @@ export function ErrorState({
   return (
     <div
       role='alert'
-      className='mx-auto flex w-full max-w-2xl flex-col items-center gap-4 rounded-xl border border-destructive/30 bg-destructive/5 px-6 py-12 text-center'>
-      <div className='space-y-2'>
-        <h2 className='text-lg font-semibold text-foreground'>{title}</h2>
-        <p className='text-sm text-muted-foreground'>{description}</p>
+      className='mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-2xl border border-border bg-card px-6 py-12 text-center shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]'>
+      <span className='flex h-11 w-11 items-center justify-center rounded-xl bg-destructive/10 text-destructive'>
+        <HiOutlineExclamationTriangle className='h-5 w-5' aria-hidden='true' />
+      </span>
+      <div className='space-y-1.5'>
+        <h2 className='text-base font-semibold text-foreground'>{title}</h2>
+        <p className='mx-auto max-w-md text-sm text-muted-foreground'>{description}</p>
       </div>
 
       {/* NODE_ENV lo fija Next.js en el build; no es una variable de entorno del pipeline de Turborepo. */}
@@ -51,7 +55,9 @@ export function ErrorState({
         </p>
       ) : null}
 
-      <Buttons onClick={reset}>Reintentar</Buttons>
+      <Buttons onClick={reset} leftIcon={<HiOutlineArrowPath className='h-4 w-4' aria-hidden='true' />}>
+        Reintentar
+      </Buttons>
     </div>
   );
 }

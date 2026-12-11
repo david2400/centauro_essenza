@@ -2,11 +2,17 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ComponentProps } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Buttons } from "@repo/ui/buttons/scenes";
 import { Badge } from "@repo/ui/badges/scenes/badge";
+import { Input } from "@repo/ui/inputs/scenes/input";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@repo/ui/inputs/scenes/input-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@repo/ui/inputs/scenes/select";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "@repo/ui/items/scenes/item";
+import { Switch } from "@repo/ui/switches/scenes/switch";
+import { ToggleGroup, ToggleGroupItem } from "@repo/ui/toggles/scenes/toggle-group";
 import {
   HiOutlineCheckCircle,
   HiOutlineComputerDesktop,
@@ -22,6 +28,7 @@ import {
   HiOutlineTrash,
 } from "react-icons/hi2";
 import { AsyncCombobox, type ComboOption } from "@/components/async-combobox";
+import { EmptyState } from "@/components/feedback/empty-state";
 import { notify } from "@/components/notifications";
 import { PageHeader } from "@/components/page-header";
 import { formatMoney } from "@/lib/format";
@@ -62,8 +69,40 @@ interface PaymentLine {
   reference: string;
 }
 
-const inputClass =
-  "h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
+/** Superficie de los bloques del punto de venta (misma línea que `Card` / `Panel`). */
+const SURFACE = "rounded-2xl border border-border bg-card shadow-[0_1px_2px_hsl(var(--foreground)/0.04)]";
+const DOC_TYPES = ["CC", "NIT", "CE", "PP", "TI", "PEP", "NIT_EXT"];
+/** Enlace con aspecto de botón secundario. */
+const LINK_BUTTON =
+  "inline-flex h-9 items-center justify-center rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40";
+
+/** Monto en pesos: `$` fijo a la izquierda y cifras tabulares. */
+const MoneyInput = ({ className, ...props }: ComponentProps<"input">) => (
+  <InputGroup className={cn("h-9 bg-card", className)}>
+    <InputGroupAddon>
+      <InputGroupText>$</InputGroupText>
+    </InputGroupAddon>
+    <InputGroupInput type='number' inputMode='decimal' min={0} className='h-9 px-1 tabular-nums md:text-sm' {...props} />
+  </InputGroup>
+);
+
+/** Tipo de documento del comprador (CC, NIT…). */
+const DocTypeSelect = ({ value, onChange, label }: { value: string; onChange: (value: string) => void; label: string }) => (
+  <Select value={value} onValueChange={onChange}>
+    <SelectTrigger aria-label={label} className='h-9 w-full'>
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      {DOC_TYPES.map((type) => (
+        <SelectItem key={type} value={type}>
+          {type}
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+);
+
+const FIELD_INPUT = "h-9 px-3 md:text-sm";
 
 const round = (value: number) => Math.round(value * 100) / 100;
 
@@ -273,36 +312,51 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
     return (
       <section className='flex w-full flex-col gap-6'>
         <PageHeader title={t("title")} description={t("description")} icon={HiOutlineShoppingCart} eyebrow={tCrud("domains.sales")} />
-        <div className='grid gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm'>
+        <div className={cn(SURFACE, "grid gap-5 p-5 sm:p-6")}>
           <div>
-            <h3 className='text-base font-semibold'>{openRegisters.length > 0 ? t("chooseSession") : t("noSession")}</h3>
+            <h3 className='text-[15px] font-semibold'>{openRegisters.length > 0 ? t("chooseSession") : t("noSession")}</h3>
             <p className='text-sm text-muted-foreground'>{openRegisters.length > 0 ? t("chooseSessionHint") : t("noSessionHint")}</p>
           </div>
           <ul className='grid gap-3 sm:grid-cols-2 lg:grid-cols-3'>
             {registers
               .filter((r) => r.active !== false)
               .map((r) => (
-                <li key={r.id} className='flex flex-col gap-3 rounded-xl border border-border p-4'>
-                  <div className='flex items-center gap-3'>
-                    <HiOutlineComputerDesktop className='h-6 w-6 text-muted-foreground' aria-hidden='true' />
-                    <div>
-                      <p className='font-semibold'>{r.name}</p>
-                      {r.store_name ? <p className='text-xs text-muted-foreground'>{r.store_name}</p> : null}
-                      <p className='text-xs text-muted-foreground'>
-                        {r.open_session_id ? t("openBy", { name: r.opened_by ?? "" }) : t("closedRegister")}
-                      </p>
+                <li key={r.id}>
+                  <Item variant='outline' className='h-full flex-col items-stretch gap-4 rounded-xl p-4'>
+                    <div className='flex items-start gap-3'>
+                      <ItemMedia
+                        variant='icon'
+                        className={cn(
+                          "size-10 rounded-lg border-0",
+                          r.open_session_id ? "bg-success/10 text-success" : "bg-muted text-muted-foreground",
+                        )}>
+                        <HiOutlineComputerDesktop className='size-5' aria-hidden='true' />
+                      </ItemMedia>
+                      <ItemContent className='min-w-0 gap-0.5'>
+                        <ItemTitle className='truncate'>{r.name}</ItemTitle>
+                        {r.store_name ? <ItemDescription className='text-xs'>{r.store_name}</ItemDescription> : null}
+                        <ItemDescription className='flex items-center gap-1.5 text-xs'>
+                          <span
+                            aria-hidden='true'
+                            className={cn("size-1.5 rounded-full", r.open_session_id ? "bg-success" : "bg-muted-foreground/40")}
+                          />
+                          {r.open_session_id ? t("openBy", { name: r.opened_by ?? "" }) : t("closedRegister")}
+                        </ItemDescription>
+                      </ItemContent>
                     </div>
-                  </div>
-                  {r.open_session_id ? (
-                    <Buttons type='button' className='rounded-full' onClick={() => chooseSession(r.open_session_id!)}>
-                      {t("useSession")}
-                    </Buttons>
-                  ) : (
-                    <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setOpening(r)}>
-                      <HiOutlineLockOpen className='h-4 w-4' aria-hidden='true' />
-                      {t("openRegister")}
-                    </Buttons>
-                  )}
+                    <ItemActions className='mt-auto'>
+                      {r.open_session_id ? (
+                        <Buttons type='button' className='w-full' onClick={() => chooseSession(r.open_session_id!)}>
+                          {t("useSession")}
+                        </Buttons>
+                      ) : (
+                        <Buttons type='button' variant='outline' className='w-full' onClick={() => setOpening(r)}>
+                          <HiOutlineLockOpen className='h-4 w-4' aria-hidden='true' />
+                          {t("openRegister")}
+                        </Buttons>
+                      )}
+                    </ItemActions>
+                  </Item>
                 </li>
               ))}
           </ul>
@@ -321,14 +375,16 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
   if (result) {
     return (
       <section className='mx-auto flex w-full max-w-2xl flex-col gap-6'>
-        <div className='grid justify-items-center gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-8 text-center'>
-          <HiOutlineCheckCircle className='h-12 w-12 text-emerald-600' aria-hidden='true' />
+        <div role='status' className='grid justify-items-center gap-3 rounded-2xl border border-success/25 bg-success/5 p-8 text-center'>
+          <span className='flex size-14 items-center justify-center rounded-full bg-success/10 text-success'>
+            <HiOutlineCheckCircle className='size-8' aria-hidden='true' />
+          </span>
           <h2 className='text-xl font-semibold'>{t("done")}</h2>
           <p className='text-sm text-muted-foreground'>
             {t("doneDetail", { order: result.order_id ?? "", total: formatMoney(result.total) })}
           </p>
           {(result.change_amount ?? 0) > 0 ? (
-            <p className='rounded-xl bg-background px-6 py-3 text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400'>
+            <p className='rounded-xl border border-success/20 bg-card px-6 py-3 text-2xl font-bold tabular-nums text-success'>
               {t("change", { amount: formatMoney(result.change_amount) })}
             </p>
           ) : null}
@@ -337,9 +393,9 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
           </p>
         </div>
 
-        <section className='grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm'>
-          <h3 className='flex items-center gap-2 text-base font-semibold'>
-            <HiOutlineDocumentText className='h-5 w-5' aria-hidden='true' />
+        <section className={cn(SURFACE, "grid gap-4 p-5")}>
+          <h3 className='flex items-center gap-2 text-[15px] font-semibold'>
+            <HiOutlineDocumentText className='h-5 w-5 text-muted-foreground' aria-hidden='true' />
             {t("invoiceTitle")}
           </h3>
           {invoice ? (
@@ -348,9 +404,7 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                 {t("invoiceResult", { number: invoice.number ?? "" })}{" "}
                 <Badge variant={invoice.status === "ISSUED" ? "default" : "outline"}>{invoice.status}</Badge>
               </p>
-              <Link
-                href={`/facturacion/invoices/${invoice.id}`}
-                className='inline-flex h-9 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              <Link href={`/facturacion/invoices/${invoice.id}`} className={LINK_BUTTON}>
                 {t("viewInvoice")}
               </Link>
             </div>
@@ -368,43 +422,52 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                 event.preventDefault();
                 void issue(true);
               }}>
-              <label className='grid gap-1 text-sm'>
+              <div className='grid gap-1.5 text-sm'>
                 <span className='font-medium'>{t("docType")}</span>
-                <select className={inputClass} value={buyer.doc_type} onChange={(e) => setBuyer({ ...buyer, doc_type: e.target.value })}>
-                  {["CC", "NIT", "CE", "PP", "TI", "PEP", "NIT_EXT"].map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className='grid gap-1 text-sm'>
+                <DocTypeSelect label={t("docType")} value={buyer.doc_type} onChange={(doc_type) => setBuyer({ ...buyer, doc_type })} />
+              </div>
+              <label className='grid gap-1.5 text-sm'>
                 <span className='font-medium'>{t("docNumber")} *</span>
-                <input className={inputClass} value={buyer.doc_number} onChange={(e) => setBuyer({ ...buyer, doc_number: e.target.value })} required />
+                <Input
+                  className={FIELD_INPUT}
+                  inputMode='numeric'
+                  autoComplete='off'
+                  value={buyer.doc_number}
+                  onChange={(e) => setBuyer({ ...buyer, doc_number: e.target.value })}
+                  required
+                  autoFocus
+                />
               </label>
-              <label className='grid gap-1 text-sm sm:col-span-2'>
+              <label className='grid gap-1.5 text-sm sm:col-span-2'>
                 <span className='font-medium'>{t("buyerName")} *</span>
-                <input className={inputClass} value={buyer.name} onChange={(e) => setBuyer({ ...buyer, name: e.target.value })} required />
+                <Input className={FIELD_INPUT} autoComplete='name' value={buyer.name} onChange={(e) => setBuyer({ ...buyer, name: e.target.value })} required />
               </label>
-              <label className='grid gap-1 text-sm sm:col-span-2'>
+              <label className='grid gap-1.5 text-sm sm:col-span-2'>
                 <span className='font-medium'>{t("buyerEmail")}</span>
-                <input className={inputClass} type='email' value={buyer.email} onChange={(e) => setBuyer({ ...buyer, email: e.target.value })} />
+                <Input
+                  className={FIELD_INPUT}
+                  type='email'
+                  inputMode='email'
+                  autoComplete='email'
+                  value={buyer.email}
+                  onChange={(e) => setBuyer({ ...buyer, email: e.target.value })}
+                />
               </label>
-              <div className='flex justify-end gap-2 sm:col-span-2'>
-                <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setBuyerMode(null)}>
+              <div className='flex justify-end gap-2 border-t border-border pt-3 sm:col-span-2'>
+                <Buttons type='button' variant='outline' onClick={() => setBuyerMode(null)}>
                   {tCommon("cancel")}
                 </Buttons>
-                <Buttons type='submit' loading={invoicing} className='rounded-full'>
+                <Buttons type='submit' loading={invoicing}>
                   {t("issueInvoice")}
                 </Buttons>
               </div>
             </form>
           ) : (
             <div className='flex flex-wrap gap-2'>
-              <Buttons type='button' className='rounded-full' loading={invoicing} onClick={() => issue(false)}>
+              <Buttons type='button' loading={invoicing} onClick={() => issue(false)}>
                 {t("invoiceFinalConsumer")}
               </Buttons>
-              <Buttons type='button' variant='outline' className='rounded-full' onClick={() => setBuyerMode("data")}>
+              <Buttons type='button' variant='outline' onClick={() => setBuyerMode("data")}>
                 {t("invoiceWithData")}
               </Buttons>
             </div>
@@ -445,16 +508,14 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
         <TicketPrintStyles width={register.receipt_width === "58MM" ? "58MM" : "80MM"} />
 
         <div className='flex flex-wrap justify-center gap-3'>
-          <Buttons type='button' variant='outline' className='rounded-full' onClick={() => window.print()}>
+          <Buttons type='button' variant='outline' onClick={() => window.print()}>
             <HiOutlinePrinter className='h-4 w-4' aria-hidden='true' />
             {t("printTicket")}
           </Buttons>
-          <Link
-            href={`/ventas/orders/${result.order_id}`}
-            className='inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-medium hover:bg-muted'>
+          <Link href={`/ventas/orders/${result.order_id}`} className={LINK_BUTTON}>
             {t("viewOrder")}
           </Link>
-          <Buttons type='button' className='rounded-full' onClick={reset}>
+          <Buttons type='button' onClick={reset} autoFocus>
             <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
             {t("newSale")}
           </Buttons>
@@ -476,21 +537,21 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
         actions={
           <div className='flex flex-wrap items-center gap-2'>
             {openRegisters.length > 1 ? (
-              <select
-                aria-label={t("chooseSession")}
-                className={cn(inputClass, "w-auto")}
-                value={sessionId ?? ""}
-                onChange={(e) => chooseSession(Number(e.target.value))}>
-                {openRegisters.map((r) => (
-                  <option key={r.id} value={r.open_session_id ?? ""}>
-                    {r.name}
-                  </option>
-                ))}
-              </select>
+              <Select value={sessionId != null ? String(sessionId) : ""} onValueChange={(value) => chooseSession(Number(value))}>
+                <SelectTrigger aria-label={t("chooseSession")} className='h-9 min-w-[11rem]'>
+                  <HiOutlineComputerDesktop aria-hidden='true' />
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align='end'>
+                  {openRegisters.map((r) => (
+                    <SelectItem key={r.id} value={String(r.open_session_id ?? "")}>
+                      {r.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             ) : null}
-            <Link
-              href={`/ventas/cash-sessions/${sessionId}`}
-              className='inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+            <Link href={`/ventas/cash-sessions/${sessionId}`} className={LINK_BUTTON}>
               {t("viewSession")}
             </Link>
           </div>
@@ -498,9 +559,9 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
       />
 
       {register.over_cash_limit ? (
-        <div role='status' className='flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm'>
-          <p className='flex items-center gap-2 text-amber-900 dark:text-amber-200'>
-            <HiOutlineExclamationTriangle className='h-5 w-5 shrink-0' aria-hidden='true' />
+        <div role='status' className='flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/30 bg-warning/10 px-4 py-3 text-sm'>
+          <p className='flex items-center gap-2 font-medium text-foreground'>
+            <HiOutlineExclamationTriangle className='h-5 w-5 shrink-0 text-warning' aria-hidden='true' />
             {t("overLimit", { limit: formatMoney(register.cash_limit) })}
           </p>
           <Link href={`/ventas/cash-sessions/${sessionId}`} className='font-medium text-primary underline-offset-4 hover:underline'>
@@ -510,7 +571,7 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
       ) : null}
 
       <div className='grid gap-6 xl:grid-cols-[minmax(0,1fr)_400px]'>
-        <section className='grid content-start gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5'>
+        <section aria-label={t("title")} className={cn(SURFACE, "grid content-start gap-4 self-start p-4 sm:p-5")}>
           <AsyncCombobox<ISku>
             value={null}
             onChange={(_, option) => addSku(option?.data)}
@@ -521,20 +582,22 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
             clearable={false}
           />
           {cart.length === 0 ? (
-            <div className='flex flex-col items-center gap-2 rounded-xl border border-dashed border-border px-6 py-12 text-center'>
-              <HiOutlineShoppingCart className='h-8 w-8 text-muted-foreground' aria-hidden='true' />
-              <p className='text-sm font-medium'>{t("emptyCart")}</p>
-              <p className='text-xs text-muted-foreground'>{t("emptyCartHint")}</p>
-            </div>
+            <EmptyState
+              icon={<HiOutlineShoppingCart className='size-5' aria-hidden='true' />}
+              title={t("emptyCart")}
+              description={t("emptyCartHint")}
+            />
           ) : (
-            <ul className='grid gap-2'>
+            <ul className='grid divide-y divide-border overflow-hidden rounded-xl border border-border'>
               {cart.map((line) => {
                 const subtotal = (line.sku.unit_price ?? 0) * line.quantity;
                 return (
-                  <li key={line.sku.sku_id} className='grid gap-3 rounded-xl border border-border p-3 sm:grid-cols-[minmax(0,1fr)_auto_7rem_7rem_auto] sm:items-center'>
-                    <div className='min-w-0'>
-                      <p className='truncate font-medium'>{line.sku.name}</p>
-                      <p className='text-xs text-muted-foreground'>
+                  <li
+                    key={line.sku.sku_id}
+                    className='grid grid-cols-[auto_minmax(0,1fr)] items-end gap-3 bg-card p-3 transition-colors hover:bg-muted/30 sm:grid-cols-[minmax(0,1fr)_auto_9rem_7rem_auto]'>
+                    <div className='col-span-2 min-w-0 self-center sm:col-span-1'>
+                      <p className='truncate text-sm font-medium'>{line.sku.name}</p>
+                      <p className='truncate text-xs text-muted-foreground tabular-nums'>
                         {line.sku.code} · {formatMoney(line.sku.unit_price)} ·{" "}
                         {line.sku.tax_kind === "EXCLUDED" ? t("excluded") : `${line.sku.tax_code ?? ""} ${Number(line.sku.tax_rate ?? 0)} %`}
                       </p>
@@ -549,8 +612,8 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                         onClick={() => updateLine(line.sku.sku_id, { quantity: line.quantity - 1 })}>
                         <HiOutlineMinus className='h-4 w-4' aria-hidden='true' />
                       </Buttons>
-                      <input
-                        className={cn(inputClass, "h-9 w-14 text-center")}
+                      <Input
+                        className='h-9 w-14 px-1 text-center tabular-nums md:text-sm'
                         type='number'
                         inputMode='decimal'
                         min={1}
@@ -567,37 +630,40 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                         <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
                       </Buttons>
                     </div>
-                    <label className='grid gap-0.5 text-xs text-muted-foreground'>
+                    <label className='grid gap-1 whitespace-nowrap text-xs text-muted-foreground'>
                       {maxDiscountPercent != null ? t("discountMax", { percent: maxDiscountPercent }) : t("discount")}
-                      <input
-                        className={cn(inputClass, "h-9")}
-                        type='number'
-                        inputMode='decimal'
-                        min={0}
+                      <MoneyInput
                         max={maxDiscountFor(subtotal)}
+                        placeholder='0'
                         value={line.discount || ""}
                         onChange={(e) =>
                           updateLine(line.sku.sku_id, { discount: Math.min(maxDiscountFor(subtotal), Math.max(0, Number(e.target.value) || 0)) })
                         }
                       />
                     </label>
-                    <p className='text-right font-semibold tabular-nums'>{formatMoney(Math.max(0, subtotal - line.discount))}</p>
-                    <Buttons type='button' size='icon' variant='ghost' aria-label={t("remove")} onClick={() => removeLine(line.sku.sku_id)}>
-                      <HiOutlineTrash className='h-4 w-4 text-destructive' aria-hidden='true' />
+                    <p className='self-center text-sm font-semibold tabular-nums sm:self-end sm:pb-2 sm:text-right'>{formatMoney(Math.max(0, subtotal - line.discount))}</p>
+                    <Buttons
+                      type='button'
+                      size='icon'
+                      variant='ghost'
+                      aria-label={`${t("remove")}: ${line.sku.name ?? ""}`}
+                      className='justify-self-end text-muted-foreground hover:bg-destructive/10 hover:text-destructive'
+                      onClick={() => removeLine(line.sku.sku_id)}>
+                      <HiOutlineTrash className='h-4 w-4' aria-hidden='true' />
                     </Buttons>
                   </li>
                 );
               })}
             </ul>
           )}
-          <label className='grid gap-1 text-sm'>
+          <label className='grid gap-1.5 text-sm'>
             <span className='font-medium'>{t("reference")}</span>
-            <input className={inputClass} value={reference} onChange={(e) => setReference(e.target.value)} maxLength={200} placeholder={t("referencePlaceholder")} />
+            <Input className={FIELD_INPUT} value={reference} onChange={(e) => setReference(e.target.value)} maxLength={200} placeholder={t("referencePlaceholder")} />
           </label>
         </section>
 
         <aside className='grid content-start gap-4 xl:sticky xl:top-20'>
-          <section className='grid gap-2 rounded-2xl border border-border bg-card p-4 shadow-sm'>
+          <section className={cn(SURFACE, "grid gap-2 p-5")} aria-live='polite'>
             <div className='flex justify-between text-sm'>
               <span className='text-muted-foreground'>{t("subtotal")}</span>
               <span className='tabular-nums'>{formatMoney(totals.gross)}</span>
@@ -608,24 +674,23 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                 <span className='tabular-nums'>−{formatMoney(totals.discount)}</span>
               </div>
             ) : null}
-            <div className='flex items-end justify-between border-t border-border pt-2'>
-              <span className='font-semibold'>{t("total")}</span>
-              <span className='text-3xl font-bold tabular-nums'>{formatMoney(totals.total)}</span>
+            <div className='mt-1 flex items-end justify-between border-t border-border pt-3'>
+              <span className='text-sm font-semibold'>{t("total")}</span>
+              <span className='text-3xl font-semibold tracking-tight tabular-nums'>{formatMoney(totals.total)}</span>
             </div>
             <p className='text-xs text-muted-foreground'>{t("taxIncluded", { tax: formatMoney(totals.tax), base: formatMoney(totals.base) })}</p>
           </section>
 
-          <section className='grid gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm'>
+          <section className={cn(SURFACE, "grid gap-3 p-5")}>
             <div className='flex items-center justify-between'>
-              <h3 className='flex items-center gap-2 text-sm font-semibold'>
-                <HiOutlineCreditCard className='h-4 w-4' aria-hidden='true' />
+              <h3 className='flex items-center gap-2 text-[15px] font-semibold'>
+                <HiOutlineCreditCard className='h-4 w-4 text-muted-foreground' aria-hidden='true' />
                 {t("payments")}
               </h3>
               <Buttons
                 type='button'
                 size='sm'
                 variant='ghost'
-                className='rounded-full'
                 disabled={remaining <= 0}
                 onClick={() => setPayments((current) => [...current, newPayment(Date.now(), remaining > 0 ? String(remaining) : "")])}>
                 <HiOutlinePlus className='h-4 w-4' aria-hidden='true' />
@@ -639,58 +704,59 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
               const tendered = Number(p.tendered) || 0;
               const amount = Number(p.amount) || 0;
               return (
-                <div key={p.key} className='grid gap-2 rounded-xl border border-border p-3'>
-                  <div className='flex flex-wrap gap-1.5' role='radiogroup' aria-label={t("method")}>
-                    {counterMethods.map((m) => (
-                      <button
-                        key={m.id}
-                        type='button'
-                        role='radio'
-                        aria-checked={String(m.id) === p.methodId}
-                        onClick={() =>
-                          setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, methodId: String(m.id), tendered: "" } : x)))
-                        }
-                        className={cn(
-                          "rounded-full border px-3 py-1 text-xs font-medium",
-                          String(m.id) === p.methodId ? "border-primary bg-primary text-primary-foreground" : "border-border hover:bg-muted",
-                        )}>
-                        {m.name}
-                      </button>
-                    ))}
-                  </div>
+                <div key={p.key} className='grid gap-3 rounded-xl border border-border bg-muted/20 p-3'>
+                  <ToggleGroup
+                    type='single'
+                    aria-label={t("method")}
+                    value={p.methodId}
+                    onValueChange={(value) =>
+                      value &&
+                      setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, methodId: value, tendered: "" } : x)))
+                    }
+                    className='w-full flex-wrap gap-1.5'>
+                    {counterMethods.map((m) => {
+                      const MethodIcon = isPaymentKind(m.kind) ? KIND_ICONS[m.kind] : HiOutlineCreditCard;
+                      return (
+                        <ToggleGroupItem
+                          key={m.id}
+                          value={String(m.id)}
+                          variant='outline'
+                          size='sm'
+                          className='flex-none gap-1.5 rounded-lg border bg-card px-2.5 text-xs first:rounded-lg last:rounded-lg data-[variant=outline]:border-l data-[state=on]:border-primary data-[state=on]:bg-primary/10 data-[state=on]:text-primary'>
+                          <MethodIcon aria-hidden='true' />
+                          {m.name}
+                        </ToggleGroupItem>
+                      );
+                    })}
+                  </ToggleGroup>
                   <div className='grid grid-cols-2 gap-2'>
-                    <label className='grid gap-0.5 text-xs text-muted-foreground'>
+                    <label className='grid gap-1 text-xs text-muted-foreground'>
                       <span className='flex items-center gap-1'>
                         <Icon className='h-3.5 w-3.5' aria-hidden='true' />
                         {t("amount")}
                       </span>
-                      <input
-                        className={cn(inputClass, "h-9")}
-                        type='number'
-                        inputMode='decimal'
-                        min={0}
+                      <MoneyInput
                         value={p.amount}
                         onChange={(e) => setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, amount: e.target.value } : x)))}
                       />
                     </label>
                     {method?.allows_change ? (
-                      <label className='grid gap-0.5 text-xs text-muted-foreground'>
+                      <label className='grid gap-1 text-xs text-muted-foreground'>
                         {t("tendered")}
-                        <input
-                          className={cn(inputClass, "h-9")}
-                          type='number'
-                          inputMode='decimal'
-                          min={0}
+                        <MoneyInput
                           value={p.tendered}
                           onChange={(e) => setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, tendered: e.target.value } : x)))}
                         />
                       </label>
                     ) : (
-                      <label className='grid gap-0.5 text-xs text-muted-foreground'>
-                        {t("paymentReference")}
-                        {method?.requires_reference ? " *" : ""}
-                        <input
-                          className={cn(inputClass, "h-9")}
+                      <label className='grid gap-1 text-xs text-muted-foreground'>
+                        <span>
+                          {t("paymentReference")}
+                          {method?.requires_reference ? " *" : ""}
+                        </span>
+                        <Input
+                          className={FIELD_INPUT}
+                          aria-invalid={method?.requires_reference && !p.reference.trim() ? true : undefined}
                           value={p.reference}
                           onChange={(e) => setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, reference: e.target.value } : x)))}
                         />
@@ -706,14 +772,17 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                             key={value}
                             type='button'
                             onClick={() => setPayments((current) => current.map((x) => (x.key === p.key ? { ...x, tendered: String(value) } : x)))}
-                            className='rounded-full border border-border px-2.5 py-0.5 text-xs tabular-nums hover:bg-muted'>
+                            className={cn(
+                              "h-7 rounded-md border px-2.5 text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40",
+                              Number(p.tendered) === value ? "border-primary bg-primary/10 text-primary" : "border-border bg-card hover:bg-muted",
+                            )}>
                             {value === amount ? t("exact") : formatMoney(value)}
                           </button>
                         ))}
                     </div>
                   ) : null}
                   {method?.allows_change && tendered > amount ? (
-                    <p className='text-sm font-semibold text-emerald-700 dark:text-emerald-400'>{t("changeShort", { amount: formatMoney(tendered - amount) })}</p>
+                    <p className='text-sm font-semibold text-success'>{t("changeShort", { amount: formatMoney(tendered - amount) })}</p>
                   ) : null}
                   {payments.length > 1 ? (
                     <button
@@ -726,65 +795,62 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                 </div>
               );
             })}
-            <div className='grid grid-cols-2 gap-2 rounded-lg bg-muted/40 p-3 text-sm'>
-              <div>
+            <div className='grid grid-cols-2 divide-x divide-border rounded-xl border border-border text-sm'>
+              <div className='px-3 py-2.5'>
                 <p className='text-xs text-muted-foreground'>{t("paid")}</p>
                 <p className='font-semibold tabular-nums'>{formatMoney(paid)}</p>
               </div>
-              <div>
+              <div className='px-3 py-2.5'>
                 <p className='text-xs text-muted-foreground'>{remaining >= 0 ? t("remaining") : t("over")}</p>
-                <p className={cn("font-semibold tabular-nums", remaining !== 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400")}>
+                <p className={cn("font-semibold tabular-nums", remaining !== 0 ? "text-warning" : "text-success")}>
                   {formatMoney(Math.abs(remaining))}
                 </p>
               </div>
             </div>
-            {change > 0 ? <p className='text-center text-lg font-bold text-emerald-700 dark:text-emerald-400'>{t("change", { amount: formatMoney(change) })}</p> : null}
+            {change > 0 ? <p className='rounded-xl bg-success/10 py-2 text-center text-lg font-semibold tabular-nums text-success'>{t("change", { amount: formatMoney(change) })}</p> : null}
             {autoInvoice ? (
               <div className='grid gap-2 rounded-xl border border-border p-3'>
-                <label className='flex items-center justify-between gap-3 text-sm'>
-                  <span>
+                <div className='flex items-center justify-between gap-3 text-sm'>
+                  <label htmlFor='pos-sale-buyer'>
                     <span className='font-medium'>{t("buyerToggle")}</span>
                     <span className='block text-xs text-muted-foreground'>{t("autoInvoiceHint")}</span>
-                  </span>
-                  <input
-                    type='checkbox'
-                    className='h-4 w-4 accent-primary'
+                  </label>
+                  <Switch
+                    id='pos-sale-buyer'
                     checked={saleBuyer.enabled}
-                    onChange={(e) => setSaleBuyer({ ...saleBuyer, enabled: e.target.checked })}
+                    onCheckedChange={(enabled) => setSaleBuyer({ ...saleBuyer, enabled })}
                   />
-                </label>
+                </div>
                 {saleBuyer.enabled ? (
                   <div className='grid grid-cols-[6rem_minmax(0,1fr)] gap-2'>
-                    <select
-                      aria-label={t("docType")}
-                      className={cn(inputClass, "h-9")}
+                    <DocTypeSelect
+                      label={t("docType")}
                       value={saleBuyer.doc_type}
-                      onChange={(e) => setSaleBuyer({ ...saleBuyer, doc_type: e.target.value })}>
-                      {["CC", "NIT", "CE", "PP", "TI", "PEP", "NIT_EXT"].map((type) => (
-                        <option key={type} value={type}>
-                          {type}
-                        </option>
-                      ))}
-                    </select>
-                    <input
+                      onChange={(doc_type) => setSaleBuyer({ ...saleBuyer, doc_type })}
+                    />
+                    <Input
                       aria-label={t("docNumber")}
                       placeholder={t("docNumber")}
-                      className={cn(inputClass, "h-9")}
+                      inputMode='numeric'
+                      className={FIELD_INPUT}
                       value={saleBuyer.doc_number}
                       onChange={(e) => setSaleBuyer({ ...saleBuyer, doc_number: e.target.value })}
                     />
-                    <input
+                    <Input
                       aria-label={t("buyerName")}
                       placeholder={t("buyerName")}
-                      className={cn(inputClass, "col-span-2 h-9")}
+                      autoComplete='name'
+                      className={cn(FIELD_INPUT, "col-span-2")}
                       value={saleBuyer.name}
                       onChange={(e) => setSaleBuyer({ ...saleBuyer, name: e.target.value })}
                     />
-                    <input
+                    <Input
                       aria-label={t("buyerEmail")}
                       placeholder={t("buyerEmail")}
                       type='email'
-                      className={cn(inputClass, "col-span-2 h-9")}
+                      inputMode='email'
+                      autoComplete='email'
+                      className={cn(FIELD_INPUT, "col-span-2")}
                       value={saleBuyer.email}
                       onChange={(e) => setSaleBuyer({ ...saleBuyer, email: e.target.value })}
                     />
@@ -792,10 +858,10 @@ export const PosScreen = ({ registers, methods, initialSessionId, billingReady }
                 ) : null}
               </div>
             ) : null}
-            <Buttons type='button' className='h-12 rounded-full text-base' disabled={!canCharge} loading={busy} onClick={charge}>
+            <Buttons type='button' className='h-12 w-full text-base font-semibold' disabled={!canCharge} loading={busy} onClick={charge}>
               {t("charge", { amount: formatMoney(totals.total) })}
             </Buttons>
-            {missingReference ? <p className='text-xs text-amber-700 dark:text-amber-400'>{t("referenceRequired")}</p> : null}
+            {missingReference ? <p role='alert' className='text-xs font-medium text-warning'>{t("referenceRequired")}</p> : null}
             {payments.some((p) => CASH_KINDS.includes(methodOf(p)?.kind ?? "") && methodOf(p)?.kind === "CASH_ON_DELIVERY") ? (
               <p className='text-xs text-muted-foreground'>{tm("kindHints.CASH_ON_DELIVERY")}</p>
             ) : null}

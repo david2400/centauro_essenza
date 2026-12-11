@@ -213,7 +213,7 @@ export const SellerForm = ({ seller }: { seller?: ISellerDetail | null }) => {
 
       <ActionBar message={submitError ?? (isDirty ? tf("unsaved") : undefined)}>
         <Link href={isNew ? SELLERS_HREF : `${SELLERS_HREF}/${seller!.id}`}
-          className='inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' className='rounded-full' loading={isSubmitting}>

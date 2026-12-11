@@ -20,7 +20,9 @@ import { activeEntryKey, entryIsActive, isActive } from "../utils/nav.utils";
 
 const rowBase =
   "group/row relative flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40";
-const rowActive = "bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary";
+// Activo: pastilla blanca sobre el lienzo del menú (como Linear/Stripe), con el ícono en el color de marca.
+const rowActive =
+  "bg-card text-foreground shadow-[0_1px_2px_hsl(var(--foreground)/0.06)] ring-1 ring-border hover:bg-card hover:text-foreground [&>svg:first-child]:text-primary";
 const iconBase = "h-[1.15rem] w-[1.15rem] shrink-0";
 
 interface NavTreeProps {
@@ -129,7 +131,7 @@ function ExpandedEntry({
         />
       </CollapsibleTrigger>
       <CollapsibleContent className='overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down'>
-        <ul className='ml-[1.3rem] mt-0.5 flex flex-col gap-0.5 border-l border-border/70 py-0.5 pl-2.5'>
+        <ul className='ml-[1.3rem] mt-0.5 flex flex-col gap-0.5 border-l border-border py-0.5 pl-2.5'>
           {items.map((leaf) => {
             const leafActive = isActive(pathname, leaf.href);
             return (
@@ -141,7 +143,7 @@ function ExpandedEntry({
                   className={cn(
                     "relative block truncate rounded-md px-2.5 py-1.5 text-[13px] text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40",
                     leafActive &&
-                      "bg-primary/10 font-medium text-primary hover:bg-primary/15 hover:text-primary before:absolute before:-left-[11px] before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-primary",
+                      "font-medium text-foreground hover:bg-muted hover:text-foreground before:absolute before:-left-[11px] before:top-1.5 before:bottom-1.5 before:w-[2px] before:rounded-full before:bg-primary",
                   )}>
                   {t(`items.${entry.key}.${leaf.key}`)}
                 </Link>

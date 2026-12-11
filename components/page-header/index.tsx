@@ -17,19 +17,19 @@ interface PageHeaderProps {
  * acciones. Mantiene la misma jerarquía visual en todas las pantallas.
  */
 export const PageHeader = ({ title, description, icon: Icon, eyebrow, actions }: PageHeaderProps) => (
-  <header className='flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between'>
-    <div className='flex min-w-0 items-center gap-4'>
+  <header className='flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between'>
+    <div className='flex min-w-0 items-start gap-3.5'>
       {Icon ? (
-        <div className='shrink-0 rounded-2xl bg-primary/10 p-3 ring-1 ring-primary/15'>
-          <Icon className='h-7 w-7 text-primary' aria-hidden='true' />
+        <div className='mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-[0_1px_2px_hsl(var(--foreground)/0.05)]'>
+          <Icon className='h-5 w-5' aria-hidden='true' />
         </div>
       ) : null}
       <div className='min-w-0'>
         {eyebrow ? (
-          <p className='text-xs font-semibold uppercase tracking-[0.14em] text-primary'>{eyebrow}</p>
+          <p className='mb-0.5 text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground'>{eyebrow}</p>
         ) : null}
-        <h2 className='truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl'>{title}</h2>
-        {description ? <p className='mt-1 text-sm text-muted-foreground sm:text-base'>{description}</p> : null}
+        <h2 className='truncate text-xl font-semibold tracking-tight text-foreground sm:text-[1.625rem] sm:leading-8'>{title}</h2>
+        {description ? <p className='mt-1 max-w-3xl text-sm text-muted-foreground'>{description}</p> : null}
       </div>
     </div>
     {actions ? <div className='flex shrink-0 flex-wrap items-center gap-2'>{actions}</div> : null}

@@ -1,6 +1,14 @@
 /** @format */
 
 import type { ReactNode } from "react";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@repo/ui/empties/scenes/empty";
 
 interface EmptyStateProps {
   /** Icono opcional; se marca como decorativo. */
@@ -12,34 +20,25 @@ interface EmptyStateProps {
 }
 
 /**
- * Estado vacío común para tablas y listados.
+ * Estado vacío común para tablas y listados, sobre las primitivas `Empty` de `@repo/ui`.
  *
  * Antes, cuando el backend devolvía cero registros, las pantallas mostraban
  * una tabla con sólo la fila de encabezados, sin explicar qué pasaba ni qué
  * podía hacer el usuario.
  */
-export function EmptyState({
-  icon,
-  title,
-  description,
-  action,
-}: EmptyStateProps) {
+export function EmptyState({ icon, title, description, action }: EmptyStateProps) {
   return (
-    <div className='flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-6 py-12 text-center'>
-      {icon ? (
-        <span aria-hidden='true' className='text-muted-foreground'>
-          {icon}
-        </span>
-      ) : null}
-      <div className='space-y-1'>
-        <p className='text-sm font-semibold text-foreground'>{title}</p>
-        {description ? (
-          <p className='mx-auto max-w-md text-sm text-muted-foreground'>
-            {description}
-          </p>
+    <Empty className='gap-4 rounded-xl border border-dashed border-input bg-muted/40 px-6 py-12 md:p-12'>
+      <EmptyHeader>
+        {icon ? (
+          <EmptyMedia variant='icon' aria-hidden='true' className='border border-border bg-card text-muted-foreground'>
+            {icon}
+          </EmptyMedia>
         ) : null}
-      </div>
-      {action ? <div className='pt-1'>{action}</div> : null}
-    </div>
+        <EmptyTitle className='text-sm font-semibold text-foreground'>{title}</EmptyTitle>
+        {description ? <EmptyDescription className='max-w-md'>{description}</EmptyDescription> : null}
+      </EmptyHeader>
+      {action ? <EmptyContent>{action}</EmptyContent> : null}
+    </Empty>
   );
 }

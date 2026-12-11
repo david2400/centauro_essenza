@@ -144,7 +144,7 @@ export const CashSessionDetail = ({ session }: { session: ICashSession }) => {
               <>
                 <Link
                   href={`/ventas/pos?session=${session.id}`}
-                  className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                  className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                   <HiOutlineShoppingCart className='h-4 w-4' aria-hidden='true' />
                   {t("goPos")}
                 </Link>

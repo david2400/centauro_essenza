@@ -212,7 +212,7 @@ export function CrudManager<T extends { id?: number }>(props: CrudManagerProps<T
   };
 
   const createButton = renderForm ? (
-    <Buttons onClick={() => setModal({ open: true, item: null })} className='rounded-full'>
+    <Buttons onClick={() => setModal({ open: true, item: null })}>
       <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
       {t("create")}
     </Buttons>
@@ -250,7 +250,8 @@ export function CrudManager<T extends { id?: number }>(props: CrudManagerProps<T
         }
       />
 
-      <div className='flex flex-col gap-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6'>
+      {/* Indicadores, contenido propio y tabla como bloques separados sobre el lienzo (sin tarjeta que lo envuelva todo). */}
+      <div className='flex flex-col gap-5'>
         {stats && stats.length > 0 ? <StatCards items={stats} /> : null}
 
         {children}
@@ -258,13 +259,12 @@ export function CrudManager<T extends { id?: number }>(props: CrudManagerProps<T
         {props.mode === "server" ? (
           <ServerGrid
             {...shared}
-            embedded
             page={props.page}
             onExportAll={props.onExportAll}
             truncatedLabel={tc("exportTruncated")}
           />
         ) : (
-          <DataGrid<T> {...shared} embedded mode='client' data={props.data} searchText={props.searchText} />
+          <DataGrid<T> {...shared} mode='client' data={props.data} searchText={props.searchText} />
         )}
       </div>
 

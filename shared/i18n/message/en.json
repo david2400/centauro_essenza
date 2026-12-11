@@ -6417,7 +6417,13 @@
     "lowStockTitle": "Low stock products",
     "lowStockEmpty": "No product is below 5 units.",
     "registerEntry": "Record entry",
-    "units": "{count} u."
+    "units": "{count} u.",
+    "trendsHint": "Daily revenue for the last {days} days.",
+    "attentionTitle": "Needs attention",
+    "attentionHint": "What is worth resolving today.",
+    "lowStockHint": "Products with 5 units or fewer.",
+    "allClear": "All caught up: nothing pending.",
+    "vsPreviousShort": "vs. prior"
   },
   "Geo": {
     "country": "Country",
@@ -6464,7 +6470,9 @@
     "bulkRegion": "Bulk actions",
     "clearSelection": "Clear selection",
     "noResultsTitle": "No results",
-    "noResultsDescription": "No records match your search or filters."
+    "noResultsDescription": "No records match your search or filters.",
+    "all": "All",
+    "moreFilters": "{count, plural, one {# more filter} other {# more filters}}"
   },
   "Notifications": {
     "close": "Dismiss notification",
@@ -6645,7 +6653,9 @@
       "newProduct": "New product",
       "newCustomer": "New customer",
       "newPurchaseOrder": "New purchase order"
-    }
+    },
+    "brandTagline": "Admin panel",
+    "breadcrumb": "Breadcrumb"
   },
   "Login": {
     "signIn": "Sign in",

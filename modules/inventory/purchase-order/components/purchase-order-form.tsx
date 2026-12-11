@@ -154,7 +154,7 @@ export const PurchaseOrderForm = ({ order, options, supplierId }: { order?: IPur
 
       <ActionBar message={submitError ?? undefined}>
         <Link href={isNew ? PURCHASE_ORDERS_HREF : `${PURCHASE_ORDERS_HREF}/${order!.summary.id}`}
-          className='inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{isNew ? tf("saveDraft") : tCommon("save")}</Buttons>

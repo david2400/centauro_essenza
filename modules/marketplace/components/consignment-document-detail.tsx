@@ -40,7 +40,7 @@ export const ConsignmentDocumentDetail = ({ document }: { document: IConsignment
         eyebrow={tCrud("domains.marketplace")}
         actions={
           <button type='button' onClick={() => window.print()}
-            className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted print:hidden'>
+            className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted print:hidden'>
             <HiOutlinePrinter className='h-4 w-4' aria-hidden='true' />
             {t("print")}
           </button>

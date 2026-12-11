@@ -6463,7 +6463,13 @@
     "lowStockTitle": "Productos con bajo stock",
     "lowStockEmpty": "Ningún producto está por debajo de 5 unidades.",
     "registerEntry": "Registrar entrada",
-    "units": "{count} u."
+    "units": "{count} u.",
+    "trendsHint": "Ingresos diarios de los últimos {days} días.",
+    "attentionTitle": "Requiere atención",
+    "attentionHint": "Lo que conviene resolver hoy.",
+    "lowStockHint": "Productos con 5 unidades o menos.",
+    "allClear": "Todo al día: no hay pendientes.",
+    "vsPreviousShort": "vs. anterior"
   },
   "Geo": {
     "country": "País",
@@ -6510,7 +6516,9 @@
     "bulkRegion": "Acciones en lote",
     "clearSelection": "Quitar selección",
     "noResultsTitle": "Sin resultados",
-    "noResultsDescription": "Ningún registro coincide con la búsqueda o los filtros aplicados."
+    "noResultsDescription": "Ningún registro coincide con la búsqueda o los filtros aplicados.",
+    "all": "Todos",
+    "moreFilters": "{count, plural, one {# filtro más} other {# filtros más}}"
   },
   "Notifications": {
     "close": "Cerrar notificación",
@@ -6691,6 +6699,8 @@
       "newProduct": "Nuevo producto",
       "newCustomer": "Nuevo cliente",
       "newPurchaseOrder": "Nueva orden de compra"
-    }
+    },
+    "brandTagline": "Panel de administración",
+    "breadcrumb": "Ruta de navegación"
   }
 }

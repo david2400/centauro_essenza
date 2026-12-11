@@ -240,7 +240,7 @@ export function TaxonomyManager<T extends TaxonomyItem>({
     <section className='flex w-full flex-col gap-6'>
       <PageHeader title={t("title")} description={t("description")} icon={icon} eyebrow={tx("eyebrow")} actions={createButton} />
 
-      <div className='flex flex-col gap-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6'>
+      <div className='flex flex-col gap-5'>
         <StatCards
           items={[
             { label: t("total"), value: stats.total, icon },
@@ -257,7 +257,6 @@ export function TaxonomyManager<T extends TaxonomyItem>({
 
         <DataGrid<T>
           mode='server'
-          embedded
           id={gridId}
           caption={t("title")}
           data={page.items}

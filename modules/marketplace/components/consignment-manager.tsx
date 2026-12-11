@@ -202,24 +202,24 @@ export const ConsignmentManager = ({ page, stats, options, canManage }: IConsign
         headerActions={
           <div className='flex flex-wrap gap-2'>
             <Link href={CONSIGNMENT_MOVEMENTS_HREF}
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               <HiOutlineListBullet className='h-4 w-4' aria-hidden='true' />
               {t("movements")}
             </Link>
             <Link href={CONSIGNMENT_DOCUMENTS_HREF}
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               <HiOutlineClipboardDocumentList className='h-4 w-4' aria-hidden='true' />
               {t("documents")}
             </Link>
             {canManage ? (
               <>
                 <Link href={`${CONSIGNMENT_HREF}/new?kind=RETURN_TO_SELLER`}
-                  className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                  className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                   <HiOutlineArrowUturnLeft className='h-4 w-4' aria-hidden='true' />
                   {t("returnToSeller")}
                 </Link>
                 <Link href={`${CONSIGNMENT_HREF}/new?kind=RECEIPT`}
-                  className='inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
+                  className='inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
                   <HiOutlineArrowDownTray className='h-4 w-4' aria-hidden='true' />
                   {t("receive")}
                 </Link>

@@ -350,7 +350,7 @@ export const ProductManager = ({
     <section className='flex w-full flex-col gap-6'>
       <PageHeader title={t("title")} description={t("description")} icon={HiOutlineCube} eyebrow={tp("eyebrow")} actions={createButton} />
 
-      <div className='flex flex-col gap-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6'>
+      <div className='flex flex-col gap-5'>
         <StatCards
           items={[
             { label: t("total"), value: numberFormatter.format(stats.total), icon: HiOutlineCube },
@@ -379,7 +379,6 @@ export const ProductManager = ({
 
         <DataGrid<IProduct>
           mode='server'
-          embedded
           id='productos'
         caption={t("title")}
         data={page.items}

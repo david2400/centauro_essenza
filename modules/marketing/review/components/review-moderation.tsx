@@ -249,7 +249,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
         eyebrow={tCrud("domains.marketing")}
       />
 
-      <div className='flex flex-col gap-5 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6'>
+      <div className='flex flex-col gap-5'>
         <StatCards
           items={[
             {
@@ -277,7 +277,7 @@ export const ReviewModeration = ({ initialData, products }: IReviewModerationPro
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("searchPlaceholder")}
-                className='h-9 w-full rounded-full border border-border bg-background pl-9 pr-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30'
+                className='h-9 w-full rounded-lg border border-border bg-background pl-9 pr-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30'
               />
             </label>
             <div role='group' aria-label={t("ratingFilter")} className='flex flex-wrap gap-2'>

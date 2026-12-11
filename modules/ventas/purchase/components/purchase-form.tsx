@@ -209,7 +209,7 @@ export const PurchaseForm = () => {
 
       <ActionBar message={submitError ?? tf("notice")}>
         <Link href={PURCHASES_HREF}
-          className='inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{t("create")}</Buttons>

@@ -69,7 +69,7 @@ export const PurchaseCheckout = ({ purchaseId, methods, defaultEmail, pendingTot
                 {t("copy")}
               </Buttons>
               <a href={result.checkout_url} target='_blank' rel='noopener noreferrer'
-                className='inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
+                className='inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
                 <HiOutlineArrowTopRightOnSquare className='h-4 w-4' aria-hidden='true' />
                 {t("open")}
               </a>

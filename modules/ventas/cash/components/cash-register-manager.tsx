@@ -141,13 +141,13 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
             <div className='flex justify-end gap-2'>
               <Link
                 href={`/ventas/pos?session=${row.original.open_session_id}`}
-                className='inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
+                className='inline-flex h-8 items-center gap-1.5 rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
                 <HiOutlineShoppingCart className='h-4 w-4' aria-hidden='true' />
                 {t("goPos")}
               </Link>
               <Link
                 href={`/ventas/cash-sessions/${row.original.open_session_id}`}
-                className='inline-flex h-8 items-center gap-1.5 rounded-full border border-border px-3 text-sm font-medium hover:bg-muted'>
+                className='inline-flex h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-sm font-medium hover:bg-muted'>
                 {t("closeSession")}
               </Link>
             </div>
@@ -259,19 +259,19 @@ export const CashRegisterManager = ({ registers, sessions }: { registers: ICashR
           <div className='flex flex-wrap gap-2'>
             <Link
               href={STORES_HREF}
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               <HiOutlineBuildingStorefront className='h-4 w-4' aria-hidden='true' />
               {t("stores")}
             </Link>
             <Link
               href='/ventas/pos'
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               <HiOutlineShoppingCart className='h-4 w-4' aria-hidden='true' />
               {t("goPos")}
             </Link>
             <Link
               href={`${REGISTERS_HREF}/new`}
-              className='inline-flex h-10 items-center gap-2 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90'>
               <HiOutlinePlusCircle className='h-4 w-4' aria-hidden='true' />
               {t("create")}
             </Link>

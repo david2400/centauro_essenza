@@ -164,7 +164,7 @@ export const StockTab = ({
         actions={
           <Link
             href='/inventory/inventory-movements'
-            className='inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-sm font-medium text-foreground hover:bg-muted'>
+            className='inline-flex h-9 items-center gap-1.5 rounded-lg border border-border px-4 text-sm font-medium text-foreground hover:bg-muted'>
             <HiOutlineArrowsRightLeft className='h-4 w-4' aria-hidden='true' />
             {t("goToKardex")}
           </Link>

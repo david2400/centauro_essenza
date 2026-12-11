@@ -32,7 +32,7 @@ export function GridPagination({ pagination, onPage, onSize, selected = 0 }: Gri
   return (
     <nav
       aria-label={t("pagination")}
-      className='flex flex-col gap-3 border-t border-border/70 px-1 pt-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
+      className='flex flex-col gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between'>
       <p aria-live='polite'>
         {t("showing", { from: numberFormat.format(from), to: numberFormat.format(to), total: numberFormat.format(total) })}
         {selected > 0 ? <span className='ml-2 font-medium text-foreground'>· {t("selectedCount", { count: selected })}</span> : null}
@@ -44,7 +44,7 @@ export function GridPagination({ pagination, onPage, onSize, selected = 0 }: Gri
           <select
             value={size}
             onChange={(event) => onSize(Number(event.target.value))}
-            className='h-8 rounded-full border border-border/70 bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30'>
+            className='h-8 rounded-md border border-input bg-card px-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/30'>
             {PAGE_SIZE_OPTIONS.map((option) => (
               <option key={option} value={option}>
                 {option}
@@ -62,7 +62,7 @@ export function GridPagination({ pagination, onPage, onSize, selected = 0 }: Gri
             onClick={() => onPage(0)}
             disabled={page <= 0}
             aria-label={t("first")}
-            className='rounded-full'>
+            className='h-8'>
             <HiChevronDoubleLeft className='h-4 w-4' aria-hidden='true' />
           </Buttons>
           <Buttons
@@ -70,17 +70,19 @@ export function GridPagination({ pagination, onPage, onSize, selected = 0 }: Gri
             size='sm'
             onClick={() => onPage(page - 1)}
             disabled={page <= 0}
-            className='rounded-full'>
+            aria-label={t("previous")}
+            className='h-8'>
             <HiChevronLeft className='h-4 w-4' aria-hidden='true' />
-            {t("previous")}
+            <span className='hidden sm:inline'>{t("previous")}</span>
           </Buttons>
           <Buttons
             variant='outline'
             size='sm'
             onClick={() => onPage(page + 1)}
             disabled={page >= lastPage}
-            className='rounded-full'>
-            {t("next")}
+            aria-label={t("next")}
+            className='h-8'>
+            <span className='hidden sm:inline'>{t("next")}</span>
             <HiChevronRight className='h-4 w-4' aria-hidden='true' />
           </Buttons>
           <Buttons
@@ -89,7 +91,7 @@ export function GridPagination({ pagination, onPage, onSize, selected = 0 }: Gri
             onClick={() => onPage(lastPage)}
             disabled={page >= lastPage}
             aria-label={t("last")}
-            className='rounded-full'>
+            className='h-8'>
             <HiChevronDoubleRight className='h-4 w-4' aria-hidden='true' />
           </Buttons>
         </div>

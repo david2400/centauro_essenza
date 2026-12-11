@@ -350,7 +350,7 @@ export const CashRegisterForm = ({ register, stores, warehouses, methods, billin
 
       <ActionBar message={isDirty ? tf("unsaved") : undefined}>
         <Link href={REGISTERS_HREF}
-          className='inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' loading={isSubmitting} className='rounded-full'>

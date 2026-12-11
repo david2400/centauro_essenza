@@ -135,7 +135,7 @@ export const OfferForm = ({ offer, sellerId, sellerName }: { offer?: IOfferDetai
 
       <ActionBar message={submitError ?? (isDirty ? tf("unsaved") : isNew ? tf("draftNotice") : undefined)}>
         <Link href={isNew ? OFFERS_HREF : `${OFFERS_HREF}/${offer!.id}`}
-          className='inline-flex h-10 items-center rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' className='rounded-full' loading={isSubmitting}>{isNew ? t("create") : tCommon("save")}</Buttons>

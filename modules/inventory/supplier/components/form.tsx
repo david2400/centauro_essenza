@@ -489,7 +489,7 @@ export const SupplierForm = ({ supplier }: { supplier?: ISupplier | null }) => {
 
       <ActionBar message={isDirty ? tf("unsaved") : undefined}>
         <Link href={isNew ? SUPPLIERS_HREF : `${SUPPLIERS_HREF}/${supplier!.id}`}
-          className='inline-flex h-10 items-center rounded-full border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
+          className='inline-flex h-10 items-center rounded-lg border border-border px-5 text-sm font-medium text-foreground hover:bg-muted'>
           {tCommon("cancel")}
         </Link>
         <Buttons type='submit' loading={isSubmitting} className='rounded-full'>

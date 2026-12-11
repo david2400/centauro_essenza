@@ -261,7 +261,7 @@ export const PqrsDetail = ({ pqrs, thread: initialThread }: { pqrs: IPqrsDetail;
                   />
                   <label
                     htmlFor='pqrs-files'
-                    className='inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-border px-3 text-sm hover:bg-muted peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50'>
+                    className='inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border px-3 text-sm hover:bg-muted peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-disabled:cursor-not-allowed peer-disabled:opacity-50'>
                     <HiOutlinePaperClip className='h-4 w-4' aria-hidden='true' />
                     {t("files.attach")}
                   </label>

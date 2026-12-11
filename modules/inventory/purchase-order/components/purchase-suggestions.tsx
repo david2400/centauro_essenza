@@ -93,7 +93,7 @@ export const PurchaseSuggestions = ({ data, options, warehouseId, canManage }: {
               </select>
             </label>
             <Link href={PURCHASE_ORDERS_HREF}
-              className='inline-flex h-10 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+              className='inline-flex h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
               <HiOutlineArrowLeft className='h-4 w-4' aria-hidden='true' />
               {t("back")}
             </Link>

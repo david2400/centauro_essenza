@@ -88,7 +88,7 @@ export const PlanDetail = ({ plan, access }: { plan: IPlan; access: IMarketplace
             {access.plansManage && plan.status === "DRAFT" ? (
               <>
                 <Link href={`${PLANS_HREF}/${plan.id}/edit`}
-                  className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                  className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                   <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
                   {t("edit")}
                 </Link>

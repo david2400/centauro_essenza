@@ -115,7 +115,7 @@ export const OfferDetail = ({ offer, access }: { offer: IOfferDetail; access: IM
             <OfferStatusBadge status={offer.status} />
             {editable ? (
               <Link href={`${OFFERS_HREF}/${offer.id}/edit`}
-                className='inline-flex h-9 items-center gap-2 rounded-full border border-border px-4 text-sm font-medium hover:bg-muted'>
+                className='inline-flex h-9 items-center gap-2 rounded-lg border border-border px-4 text-sm font-medium hover:bg-muted'>
                 <HiOutlinePencilSquare className='h-4 w-4' aria-hidden='true' />
                 {t("edit")}
               </Link>
