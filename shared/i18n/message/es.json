@@ -197,7 +197,8 @@
     "payouts": "Pagos a vendedores",
     "sellerInvoices": "Facturas a vendedores",
     "onlineStore": "Tienda en línea",
-    "pqrs": "PQRS"
+    "pqrs": "PQRS",
+    "promotion": "Promoción"
   },
   "Administre": {
     "marketplace": {
@@ -3107,6 +3108,146 @@
           "label": "Visible en la tienda",
           "description": "Los públicos pueden mostrarse a los clientes; los privados solo funcionan con el código."
         }
+      }
+    },
+    "promotion": {
+      "title": "Promociones",
+      "description": "Ofertas automáticas de la tienda: precio por tiempo, lleva X paga Y, descuento por cantidad y packs.",
+      "create": "Nueva promoción",
+      "createTitle": "Nueva promoción",
+      "editTitle": "Editar promoción",
+      "emptyTitle": "Aún no hay promociones",
+      "emptyDescription": "Crea una oferta y se aplicará sola en el carrito de los productos que elijas.",
+      "searchPlaceholder": "Buscar por nombre o tipo…",
+      "total": "Promociones",
+      "runningCount": "En curso",
+      "scheduledCount": "Programadas",
+      "packsCount": "Packs activos",
+      "validityOpen": "Desde {from}, sin fecha de fin",
+      "fields": {
+        "name": "Nombre",
+        "description": "Descripción",
+        "type": "Tipo",
+        "rule": "Regla",
+        "targets": "Aplica a",
+        "validity": "Vigencia",
+        "discountType": "Descuento en",
+        "discountPercent": "Descuento",
+        "discountAmount": "Descuento por unidad",
+        "minQuantity": "Desde",
+        "buyQuantity": "Lleva",
+        "payQuantity": "Paga",
+        "packPrice": "Precio del pack",
+        "packItems": "Productos del pack",
+        "products": "Productos",
+        "categories": "Categorías",
+        "startsAt": "Empieza",
+        "endsAt": "Termina",
+        "combinable": "Se combina con cupones"
+      },
+      "types": {
+        "TIMED_PRICE": "Precio por tiempo",
+        "BUY_X_PAY_Y": "Lleva X, paga Y",
+        "QUANTITY_DISCOUNT": "Descuento por cantidad",
+        "PACK": "Pack"
+      },
+      "discountTypes": {
+        "PERCENT": "Porcentaje",
+        "AMOUNT": "Valor fijo"
+      },
+      "statuses": {
+        "RUNNING": "En curso",
+        "SCHEDULED": "Programada",
+        "ENDED": "Finalizada",
+        "INACTIVE": "Inactiva"
+      },
+      "targets": {
+        "pack": "{count, plural, one {# producto} other {# productos}} en el pack",
+        "products": "{count, plural, one {# producto} other {# productos}}",
+        "categories": "{count, plural, one {# categoría} other {# categorías}}"
+      },
+      "summary": {
+        "percentOff": "{value} % menos",
+        "amountOff": "{value} menos por unidad",
+        "timed": "{discount} hasta el {until}.",
+        "timedNoEnd": "{discount} mientras esté vigente.",
+        "quantity": "Desde {min} unidades del mismo producto: {discount}.",
+        "buyPay": "Lleva {buy}, paga {pay}: ahorra {saving} %.",
+        "pack": "{units} unidades de {products, plural, one {# producto} other {# productos}} por {price}."
+      },
+      "form": {
+        "optional": "Opcional",
+        "requiredHint": "Los campos con * son obligatorios.",
+        "submitCreate": "Crear promoción",
+        "submitEdit": "Guardar cambios",
+        "units": "unidades",
+        "perUnit": "por unidad",
+        "summaryMissing": "Completa la regla para ver cómo queda la oferta.",
+        "kind": {
+          "title": "Tipo y nombre",
+          "hint": "El tipo define cómo se calcula el descuento en el carrito.",
+          "locked": "El tipo no se puede cambiar después de crear la promoción; crea una nueva si necesitas otro."
+        },
+        "typeDescriptions": {
+          "TIMED_PRICE": "Rebaja el precio durante unas fechas. Ideal para fechas especiales.",
+          "BUY_X_PAY_Y": "Al llevar varias unidades del mismo producto, las más baratas salen gratis.",
+          "QUANTITY_DISCOUNT": "Descuento a partir de cierta cantidad del mismo producto.",
+          "PACK": "Varios productos juntos por un precio fijo."
+        },
+        "placeholders": {
+          "name": {
+            "TIMED_PRICE": "Ej.: Black Friday 20 %",
+            "BUY_X_PAY_Y": "Ej.: 3x2 en fragancias",
+            "QUANTITY_DISCOUNT": "Ej.: 10 % desde 2 unidades",
+            "PACK": "Ej.: Kit regalo de Navidad"
+          },
+          "description": "Nota interna o texto para el cliente"
+        },
+        "rule": {
+          "title": "Regla",
+          "hints": {
+            "TIMED_PRICE": "Porcentaje o valor que se descuenta a cada unidad.",
+            "BUY_X_PAY_Y": "Por cada grupo de X unidades del mismo producto el cliente paga Y; el resto sale gratis.",
+            "QUANTITY_DISCOUNT": "Se aplica a todas las unidades cuando el cliente lleva la cantidad mínima o más.",
+            "PACK": "Elige de 2 a 10 productos con su cantidad y el precio del conjunto."
+          }
+        },
+        "packProduct": "Producto",
+        "packProductPlaceholder": "Busca un producto…",
+        "packQuantity": "Cantidad",
+        "packAdd": "Agregar producto",
+        "packRemove": "Quitar el producto {index}",
+        "packCount": "{count} de {max}",
+        "targets": {
+          "title": "A qué aplica",
+          "hint": "Elige categorías completas, productos sueltos o ambos. Solo cuentan los productos que vende la tienda."
+        },
+        "validity": {
+          "title": "Vigencia",
+          "hint": "Fuera de estas fechas la promoción no se aplica.",
+          "timezone": "Las fechas se guardan en hora de Colombia."
+        },
+        "behavior": {
+          "title": "Comportamiento",
+          "combinable": "Si está apagado, el cliente elige entre esta promoción o su cupón: se aplica el mayor descuento.",
+          "active": "Apágala para pausarla sin borrarla."
+        }
+      },
+      "validation": {
+        "nameLength": "Máximo 160 caracteres.",
+        "descriptionLength": "Máximo 500 caracteres.",
+        "dateRange": "La fecha de fin debe ser posterior al inicio.",
+        "endsRequired": "El precio por tiempo necesita fecha de fin.",
+        "discountPositive": "Escribe un descuento mayor que cero.",
+        "percentMax": "El porcentaje no puede pasar de 100.",
+        "minQuantity": "Usa un número entero entre 2 y 999.",
+        "buyPay": "Lleva debe ser de 2 a 99 y paga, de 1 a uno menos que lleva.",
+        "packPrice": "Escribe el precio del pack.",
+        "packUnits": "Cada producto lleva de 1 a 99 unidades.",
+        "packMinUnits": "El pack necesita al menos 2 unidades en total.",
+        "packDuplicate": "No repitas productos en el pack.",
+        "packMaxItems": "Máximo 10 productos distintos.",
+        "targetsRequired": "Elige al menos un producto o una categoría."
       }
     },
     "review": {
@@ -6692,7 +6833,8 @@
       },
       "marketing": {
         "coupons": "Cupones",
-        "reviews": "Reseñas"
+        "reviews": "Reseñas",
+        "promotions": "Promociones"
       },
       "content": {
         "pages": "Páginas (CMS)",

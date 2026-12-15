@@ -23,6 +23,11 @@ export const coupons_tags = {
   calculation: (code: string) => `coupons:calculation:${code}` as const,
 } as const;
 
+export const promotions_tags = {
+  list: () => 'promotions:list' as const,
+  promotion: (id: number | string) => `promotions:promotion:${id}` as const,
+} as const;
+
 export const shipping_costs_tags = {
   list: () => 'shipping-costs:list' as const,
   item: (id: number | string) => `shipping-costs:item:${id}` as const,

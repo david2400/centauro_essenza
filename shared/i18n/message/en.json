@@ -151,7 +151,8 @@
     "payouts": "Seller payouts",
     "sellerInvoices": "Seller invoices",
     "onlineStore": "Online store",
-    "pqrs": "Customer requests"
+    "pqrs": "Customer requests",
+    "promotion": "Promotion"
   },
   "Administre": {
     "marketplace": {
@@ -3061,6 +3062,146 @@
           "label": "Visible in the store",
           "description": "Public coupons may be shown to customers; private ones only work with the code."
         }
+      }
+    },
+    "promotion": {
+      "title": "Promotions",
+      "description": "Automatic store offers: timed price, buy X pay Y, quantity discount and bundles.",
+      "create": "New promotion",
+      "createTitle": "New promotion",
+      "editTitle": "Edit promotion",
+      "emptyTitle": "No promotions yet",
+      "emptyDescription": "Create an offer and it will apply automatically in the cart for the products you choose.",
+      "searchPlaceholder": "Search by name or type…",
+      "total": "Promotions",
+      "runningCount": "Running",
+      "scheduledCount": "Scheduled",
+      "packsCount": "Active bundles",
+      "validityOpen": "From {from}, no end date",
+      "fields": {
+        "name": "Name",
+        "description": "Description",
+        "type": "Type",
+        "rule": "Rule",
+        "targets": "Applies to",
+        "validity": "Validity",
+        "discountType": "Discount in",
+        "discountPercent": "Discount",
+        "discountAmount": "Discount per unit",
+        "minQuantity": "From",
+        "buyQuantity": "Buy",
+        "payQuantity": "Pay",
+        "packPrice": "Bundle price",
+        "packItems": "Bundle products",
+        "products": "Products",
+        "categories": "Categories",
+        "startsAt": "Starts",
+        "endsAt": "Ends",
+        "combinable": "Stacks with coupons"
+      },
+      "types": {
+        "TIMED_PRICE": "Timed price",
+        "BUY_X_PAY_Y": "Buy X, pay Y",
+        "QUANTITY_DISCOUNT": "Quantity discount",
+        "PACK": "Bundle"
+      },
+      "discountTypes": {
+        "PERCENT": "Percentage",
+        "AMOUNT": "Fixed amount"
+      },
+      "statuses": {
+        "RUNNING": "Running",
+        "SCHEDULED": "Scheduled",
+        "ENDED": "Ended",
+        "INACTIVE": "Inactive"
+      },
+      "targets": {
+        "pack": "{count, plural, one {# product} other {# products}} in the bundle",
+        "products": "{count, plural, one {# product} other {# products}}",
+        "categories": "{count, plural, one {# category} other {# categories}}"
+      },
+      "summary": {
+        "percentOff": "{value}% off",
+        "amountOff": "{value} off per unit",
+        "timed": "{discount} until {until}.",
+        "timedNoEnd": "{discount} while active.",
+        "quantity": "From {min} units of the same product: {discount}.",
+        "buyPay": "Buy {buy}, pay {pay}: save {saving}%.",
+        "pack": "{units} units of {products, plural, one {# product} other {# products}} for {price}."
+      },
+      "form": {
+        "optional": "Optional",
+        "requiredHint": "Fields marked with * are required.",
+        "submitCreate": "Create promotion",
+        "submitEdit": "Save changes",
+        "units": "units",
+        "perUnit": "per unit",
+        "summaryMissing": "Fill in the rule to preview the offer.",
+        "kind": {
+          "title": "Type and name",
+          "hint": "The type defines how the discount is calculated in the cart.",
+          "locked": "The type can't be changed after the promotion is created; create a new one if you need another."
+        },
+        "typeDescriptions": {
+          "TIMED_PRICE": "Lowers the price between two dates. Great for special dates.",
+          "BUY_X_PAY_Y": "When buying several units of the same product, the cheapest ones are free.",
+          "QUANTITY_DISCOUNT": "Discount from a minimum quantity of the same product.",
+          "PACK": "Several products together for a fixed price."
+        },
+        "placeholders": {
+          "name": {
+            "TIMED_PRICE": "E.g.: Black Friday 20%",
+            "BUY_X_PAY_Y": "E.g.: 3 for 2 on fragrances",
+            "QUANTITY_DISCOUNT": "E.g.: 10% from 2 units",
+            "PACK": "E.g.: Christmas gift kit"
+          },
+          "description": "Internal note or text for the customer"
+        },
+        "rule": {
+          "title": "Rule",
+          "hints": {
+            "TIMED_PRICE": "Percentage or amount taken off each unit.",
+            "BUY_X_PAY_Y": "For every group of X units of the same product the customer pays Y; the rest are free.",
+            "QUANTITY_DISCOUNT": "Applies to every unit when the customer buys the minimum quantity or more.",
+            "PACK": "Pick 2 to 10 products with their quantity and the bundle price."
+          }
+        },
+        "packProduct": "Product",
+        "packProductPlaceholder": "Search a product…",
+        "packQuantity": "Quantity",
+        "packAdd": "Add product",
+        "packRemove": "Remove product {index}",
+        "packCount": "{count} of {max}",
+        "targets": {
+          "title": "Applies to",
+          "hint": "Pick whole categories, single products or both. Only products sold by the store count."
+        },
+        "validity": {
+          "title": "Validity",
+          "hint": "Outside these dates the promotion doesn't apply.",
+          "timezone": "Dates are stored in Colombia time."
+        },
+        "behavior": {
+          "title": "Behavior",
+          "combinable": "When off, the customer gets either this promotion or their coupon: the larger discount applies.",
+          "active": "Turn it off to pause it without deleting it."
+        }
+      },
+      "validation": {
+        "nameLength": "Up to 160 characters.",
+        "descriptionLength": "Up to 500 characters.",
+        "dateRange": "The end date must be after the start.",
+        "endsRequired": "A timed price needs an end date.",
+        "discountPositive": "Enter a discount greater than zero.",
+        "percentMax": "The percentage can't exceed 100.",
+        "minQuantity": "Use a whole number between 2 and 999.",
+        "buyPay": "Buy must be 2 to 99 and pay, 1 to one less than buy.",
+        "packPrice": "Enter the bundle price.",
+        "packUnits": "Each product takes 1 to 99 units.",
+        "packMinUnits": "The bundle needs at least 2 units in total.",
+        "packDuplicate": "Don't repeat products in the bundle.",
+        "packMaxItems": "Up to 10 different products.",
+        "targetsRequired": "Pick at least one product or category."
       }
     },
     "review": {
@@ -6646,7 +6787,8 @@
       },
       "marketing": {
         "coupons": "Coupons",
-        "reviews": "Reviews"
+        "reviews": "Reviews",
+        "promotions": "Promotions"
       },
       "content": {
         "pages": "Pages (CMS)",

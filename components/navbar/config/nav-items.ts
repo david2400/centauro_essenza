@@ -142,6 +142,7 @@ export const NAV_SECTIONS: NavSection[] = [
         icon: BiPurchaseTag,
         items: [
           { key: "coupons", href: "/marketing/coupons", keywords: ["cupones", "descuentos"] },
+          { key: "promotions", href: "/marketing/promotions", keywords: ["promociones", "ofertas", "packs", "2x1"] },
           { key: "reviews", href: "/marketing/reviews", keywords: ["reseñas", "calificaciones"] },
         ],
       },
